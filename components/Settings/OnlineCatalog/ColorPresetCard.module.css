@@ -1,0 +1,106 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-sm);
+  background: var(--md-card-background);
+  border: 2px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  cursor: pointer;
+  transition: all var(--md-duration-short1) var(--md-transition-standard);
+  text-align: left;
+  width: 100%;
+  box-shadow: var(--md-elevation-1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--md-primary-500);
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-2px);
+}
+
+.cardSelected {
+  border-color: var(--md-primary-600);
+  background: var(--md-primary-50);
+  box-shadow: 0 0 0 3px var(--md-primary-100), var(--md-elevation-2);
+}
+
+.colorPreview {
+  display: flex;
+  width: 100%;
+  height: 60px;
+  border-radius: var(--md-radius-small);
+  overflow: hidden;
+  box-shadow: var(--md-elevation-1);
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.primaryColor {
+  flex: 1;
+  background-color: var(--md-primary-600);
+  transition: background-color var(--md-duration-short1) var(--md-transition-standard);
+}
+
+.secondaryColor {
+  flex: 1;
+  background-color: var(--md-secondary-600);
+  transition: background-color var(--md-duration-short1) var(--md-transition-standard);
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-spacing-xs);
+  min-height: 24px;
+}
+
+.presetName {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  flex: 1;
+  text-align: left;
+}
+
+.checkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--md-primary-600);
+  color: white;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: var(--md-elevation-1);
+}
+
+/* Dark mode */
+[data-theme="dark"] .card {
+  background: var(--md-card-background);
+  border-color: var(--md-card-border);
+}
+
+[data-theme="dark"] .cardSelected {
+  background: rgba(var(--md-primary-rgb), 0.15);
+  border-color: var(--md-primary-500);
+}
+
+[data-theme="dark"] .secondaryColor {
+  border-left-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .colorPreview {
+    height: 50px;
+  }
+
+  .presetName {
+    font-size: 0.75rem;
+  }
+}

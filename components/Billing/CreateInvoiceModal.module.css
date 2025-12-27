@@ -1,0 +1,191 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--md-spacing-lg);
+}
+
+.modalContent {
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-large);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modalContentFull {
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-large);
+  width: 100%;
+  max-width: 95vw;
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-border-color);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--md-text-secondary);
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  background: var(--md-neutral-100);
+  color: var(--md-text-primary);
+}
+
+.modalBody {
+  flex: 1;
+  padding: var(--md-spacing-lg);
+  overflow-y: auto;
+}
+
+.modalBodyFull {
+  flex: 1;
+  padding: 0;
+  overflow-y: auto;
+  max-height: calc(95vh - 60px);
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md);
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-lg);
+  font-size: 0.875rem;
+}
+
+.infoMessage {
+  padding: var(--md-spacing-md);
+  background: var(--md-info-50);
+  color: var(--md-info-700);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-lg);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.infoMessage p {
+  margin: 0 0 var(--md-spacing-sm) 0;
+}
+
+.infoMessage p:last-child {
+  margin-bottom: 0;
+}
+
+.formPlaceholder {
+  padding: var(--md-spacing-xl);
+  text-align: center;
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+  background: var(--md-neutral-50);
+  border-radius: var(--md-radius-small);
+  border: 2px dashed var(--md-border-color);
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-lg);
+  border-top: 1px solid var(--md-border-color);
+}
+
+.cancelButton,
+.createButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.cancelButton {
+  background: var(--md-background-primary);
+  color: var(--md-text-secondary);
+  border: 1px solid var(--md-border-color);
+}
+
+.cancelButton:hover {
+  background: var(--md-neutral-100);
+  color: var(--md-text-primary);
+}
+
+.createButton {
+  background: var(--md-primary-500);
+  color: white;
+}
+
+.createButton:hover:not(:disabled) {
+  background: var(--md-primary-600);
+}
+
+.createButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dark Theme */
+[data-theme="dark"] .modalContent {
+  background: var(--md-background-primary);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .closeButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .formPlaceholder {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .cancelButton {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .cancelButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,296 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 1400;
+  padding: var(--md-spacing-md);
+}
+
+.modal {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-large);
+  box-shadow: var(--md-elevation-8);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-lg) var(--md-spacing-xl) var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.closeButton:hover {
+  background-color: var(--md-surface-200);
+  color: var(--md-text-primary);
+}
+
+.body {
+  padding: var(--md-spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  overflow-y: auto;
+}
+
+.modeToggle {
+  display: flex;
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-medium);
+  padding: 4px;
+  background-color: var(--md-surface-100);
+}
+
+.modeButton {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border-radius: var(--md-radius-small);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.modeButton:hover {
+  background-color: var(--md-surface-200);
+  color: var(--md-text-primary);
+}
+
+.modeButton.active {
+  background-color: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  box-shadow: var(--md-elevation-1);
+}
+
+.inputLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-text-secondary);
+}
+
+.valueInput {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  background-color: var(--md-input-background);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  transition: border-color var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.valueInput:focus-within {
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.valueInput.invalid {
+  border-color: var(--md-error-400);
+  box-shadow: 0 0 0 2px var(--md-error-100);
+}
+
+.valuePrefix {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--md-primary-600);
+}
+
+.valueControl {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  outline: none;
+  width: 100%;
+}
+
+.valueControl::-webkit-inner-spin-button,
+.valueControl::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.textArea {
+  width: 100%;
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-md);
+  background-color: var(--md-input-background);
+  color: var(--md-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 88px;
+  transition: border-color var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.textArea:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.errorMessage {
+  color: var(--md-error-600);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.summaryCard {
+  background-color: var(--md-surface-100);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-medium);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summaryLabel {
+  font-size: 13px;
+  color: var(--md-text-secondary);
+}
+
+.summaryLabelStrong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.summaryValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.summaryValueDanger {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-error-600);
+}
+
+.summaryValueStrong {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--md-primary-700);
+}
+
+.summaryTotal {
+  padding-top: var(--md-spacing-sm);
+  border-top: 1px solid var(--md-divider);
+  margin-top: var(--md-spacing-sm);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md) var(--md-spacing-xl) var(--md-spacing-lg);
+  border-top: 1px solid var(--md-divider);
+}
+
+.removeButton {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--md-error-600);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.removeButton:hover {
+  text-decoration-color: currentColor;
+}
+
+.footerButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--md-spacing-sm);
+}
+
+.secondaryButton {
+  background-color: var(--md-button-secondary);
+  color: var(--md-text-primary);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.secondaryButton:hover {
+  background-color: var(--md-button-secondary-hover);
+  border-color: var(--md-primary-300);
+}
+
+.primaryButton {
+  background-color: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-xl);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  min-width: 160px;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background-color: var(--md-primary-600);
+  box-shadow: var(--md-elevation-3);
+}
+
+.primaryButton:disabled {
+  background-color: var(--md-primary-200);
+  color: var(--md-primary-400);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+

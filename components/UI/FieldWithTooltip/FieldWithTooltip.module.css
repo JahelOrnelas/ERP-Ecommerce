@@ -1,0 +1,259 @@
+.fieldContainer {
+  margin-bottom: var(--md-spacing-lg);
+  position: relative;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  margin-bottom: var(--md-spacing-sm);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.required {
+  color: var(--md-error-600);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.optional {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--md-text-secondary);
+  margin-left: var(--md-spacing-xs);
+}
+
+.tooltipTrigger {
+  position: relative;
+  cursor: help;
+  display: flex;
+  align-items: center;
+}
+
+.infoIcon {
+  color: var(--md-info-600);
+  transition: color var(--md-duration-short1) var(--md-transition-standard);
+}
+
+.tooltipTrigger:hover .infoIcon {
+  color: var(--md-info-700);
+}
+
+.tooltipContent {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-md);
+  box-shadow: var(--md-elevation-4);
+  z-index: 1000;
+  min-width: 250px;
+  max-width: 350px;
+  animation: tooltipFadeIn 0.2s var(--md-transition-standard);
+}
+
+.tooltipArrow {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: var(--md-card-background);
+  border-left: 1px solid var(--md-card-border);
+  border-top: 1px solid var(--md-card-border);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltipText {
+  position: relative;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--md-text-primary);
+}
+
+.tooltipText p {
+  margin: 0 0 var(--md-spacing-sm);
+}
+
+.tooltipText p:last-child {
+  margin-bottom: 0;
+}
+
+.tooltipText ul {
+  margin: var(--md-spacing-xs) 0;
+  padding-left: var(--md-spacing-lg);
+}
+
+.tooltipText li {
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.tooltipText strong {
+  color: var(--md-text-primary);
+  font-weight: 600;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.fieldWrapper {
+  position: relative;
+}
+
+.fieldWrapper.hasValidation {
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.characterCount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--md-spacing-xs);
+  font-size: 0.75rem;
+}
+
+.countNormal {
+  color: var(--md-text-secondary);
+}
+
+.countError {
+  color: var(--md-error-600);
+  font-weight: 600;
+}
+
+.countWarning {
+  color: var(--md-warning-600);
+  font-size: 0.7rem;
+}
+
+.validationMessage {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  margin-top: var(--md-spacing-xs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: var(--md-radius-sm);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.validationMessage[data-type="error"] {
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+  border: 1px solid var(--md-error-200);
+  border-left: 3px solid var(--md-error-600);
+  box-shadow: var(--md-elevation-1);
+}
+
+.validationMessage[data-type="error"] svg {
+  color: var(--md-error-600);
+  flex-shrink: 0;
+}
+
+.validationMessage[data-type="warning"] {
+  background: var(--md-warning-50);
+  color: var(--md-warning-700);
+  border: 1px solid var(--md-warning-200);
+  border-left: 3px solid var(--md-warning-600);
+  box-shadow: var(--md-elevation-1);
+}
+
+.validationMessage[data-type="warning"] svg {
+  color: var(--md-warning-600);
+  flex-shrink: 0;
+}
+
+.validationMessage[data-type="success"] {
+  background: var(--md-success-50);
+  color: var(--md-success-700);
+  border: 1px solid var(--md-success-200);
+  border-left: 3px solid var(--md-success-600);
+  box-shadow: var(--md-elevation-1);
+}
+
+.validationMessage[data-type="success"] svg {
+  color: var(--md-success-600);
+  flex-shrink: 0;
+}
+
+.helpText {
+  margin-top: var(--md-spacing-xs);
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  line-height: 1.4;
+}
+
+.exampleText {
+  margin-top: var(--md-spacing-xs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  background: var(--md-info-50);
+  border: 1px solid var(--md-info-200);
+  border-left: 3px solid var(--md-info-500);
+  border-radius: var(--md-radius-medium);
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  box-shadow: var(--md-elevation-1);
+}
+
+.exampleText strong {
+  color: var(--md-text-primary);
+  font-weight: 600;
+}
+
+/* Dark mode */
+[data-theme="dark"] .tooltipContent {
+  background: var(--md-card-background);
+  border-color: var(--md-card-border);
+}
+
+[data-theme="dark"] .tooltipArrow {
+  background: var(--md-card-background);
+  border-color: var(--md-card-border);
+}
+
+[data-theme="dark"] .validationMessage[data-type="error"] {
+  background: rgba(211, 47, 47, 0.15);
+}
+
+[data-theme="dark"] .validationMessage[data-type="warning"] {
+  background: rgba(237, 108, 2, 0.15);
+}
+
+[data-theme="dark"] .validationMessage[data-type="success"] {
+  background: rgba(46, 125, 50, 0.15);
+}
+
+[data-theme="dark"] .exampleText {
+  background: rgba(2, 136, 209, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tooltipContent {
+    min-width: 200px;
+    max-width: 280px;
+    font-size: 0.75rem;
+  }
+}

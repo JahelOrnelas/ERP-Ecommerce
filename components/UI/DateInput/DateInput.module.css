@@ -1,0 +1,105 @@
+.wrapper {
+    margin-bottom: var(--md-spacing-md);
+    width: 100%;
+}
+
+.container {
+    position: relative;
+}
+
+.inputContainer {
+    position: relative;
+    background-color: var(--md-input-background);
+    border-radius: var(--md-radius-small);
+    display: flex;
+    align-items: center;
+}
+
+.input {
+    width: 100%;
+    padding: var(--md-spacing-md) var(--md-spacing-sm) var(--md-spacing-md) 40px;
+    border: 1px solid var(--md-input-border);
+    border-radius: var(--md-radius-small);
+    background-color: transparent;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--md-text-primary);
+    outline: none;
+    transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.input:focus {
+    border-color: var(--md-primary-500);
+    box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.input.focused {
+    border-color: var(--md-primary-500);
+}
+
+.input.error {
+    border-color: var(--md-error-500);
+}
+
+.input.error:focus {
+    box-shadow: 0 0 0 2px var(--md-error-100);
+}
+
+.input.disabled {
+    background-color: var(--md-surface-100);
+    color: var(--md-text-disabled);
+    cursor: not-allowed;
+}
+
+.calendarIcon {
+    position: absolute;
+    left: var(--md-spacing-sm);
+    color: var(--md-text-secondary);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.label {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--md-text-secondary);
+    pointer-events: none;
+    transition: all var(--md-duration-medium1) var(--md-transition-standard);
+    background-color: var(--md-input-background);
+    padding: 0 var(--md-spacing-xs);
+    border-radius: var(--md-radius-small);
+}
+
+.labelFloating {
+    top: 0;
+    left: var(--md-spacing-sm);
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--md-primary-500);
+}
+
+.labelError {
+    color: var(--md-error-500);
+}
+
+.labelDisabled {
+    color: var(--md-text-disabled);
+}
+
+.required {
+    color: var(--md-error-500);
+}
+
+.helperText {
+    font-size: 12px;
+    color: var(--md-text-secondary);
+    margin-top: var(--md-spacing-xs);
+    padding-left: var(--md-spacing-sm);
+}
+
+.helperError {
+    color: var(--md-error-500);
+}

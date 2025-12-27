@@ -1,0 +1,188 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "",
+    "Folio": "",
+    "Fecha": "",
+    "FormaPago": "",
+    "NoCertificado": "",
+    "SubTotal": "",
+    "Descuento": "",
+    "Moneda": "",
+    "TipoCambio": "",
+    "Total": "",
+    "TipoDeComprobante": "",
+    "MetodoPago": "",
+    "LugarExpedicion": "",
+    "Confirmacion": "",
+    "CfdiRelacionados": {
+      "TipoRelacion": "",
+      "CfdiRelacionado": [
+        "UUID-1",
+        "UUID-2",
+        "UUID-N"
+      ]
+    },
+    "Emisor": {
+      "Rfc": "",
+      "Nombre": "",
+      "RegimenFiscal": ""
+    },
+    "Receptor": {
+      "Rfc": "",
+      "Nombre": "",
+      "ResidenciaFiscal": "",
+      "NumRegIdTrib": "",
+      "UsoCFDI": ""
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "",
+        "NoIdentificacion": "",
+        "Cantidad": "",
+        "ClaveUnidad": "",
+        "Unidad": "",
+        "Descripcion": "",
+        "ValorUnitario": "",
+        "Importe": "",
+        "Descuento": "",
+        "Impuestos": {
+          "Traslados": [
+            {
+              "Base": "",
+              "Impuesto": "",
+              "TipoFactor": "",
+              "TasaOCuota": "",
+              "Importe": ""
+            }
+          ],
+          "Retenciones": [
+            {
+              "Base": "",
+              "Impuesto": "",
+              "TipoFactor": "",
+              "TasaOCuota": "",
+              "Importe": ""
+            }
+          ]
+        }
+      }
+    ],
+    "Impuestos": {
+      "TotalImpuestosRetenidos": "",
+      "TotalImpuestosTrasladados": "",
+      "Retenciones": [
+        {
+          "Impuesto": "",
+          "Importe": ""
+        }
+      ],
+      "Traslados": [
+        {
+          "Impuesto": "",
+          "TipoFactor": "",
+          "TasaOCuota": "",
+          "Importe": ""
+        }
+      ]
+    },
+    "Complemento": [
+      {
+        "ComercioExterior": {
+          "Version": "1.1",
+          "MotivoTraslado": "",
+          "TipoOperacion": "",
+          "ClaveDePedimento": "",
+          "CertificadoOrigen": "",
+          "NumCertificadoOrigen": "",
+          "NumeroExportadorConfiable": "",
+          "Incoterm": "",
+          "Subdivision": "",
+          "Observaciones": "",
+          "TipoCambioUSD": "",
+          "TotalUSD": "",
+          "Emisor": {
+            "Curp": "",
+            "Domicilio": {
+              "Calle": "",
+              "NumeroExterior": "",
+              "NumeroInterior": "",
+              "Colonia": "",
+              "Localidad": "",
+              "Referencia": "",
+              "Municipio": "",
+              "Estado": "",
+              "Pais": "",
+              "CodigoPostal": ""
+            }
+          },
+          "Propietario": [
+            {
+              "NumRegIdTrib": "",
+              "ResidenciaFiscal": ""
+            }
+          ],
+          "Receptor": {
+            "NumRegIdTrib": "",
+            "Domicilio": {
+              "Calle": "",
+              "NumeroExterior": "",
+              "NumeroInterior": "",
+              "Colonia": "",
+              "Localidad": "",
+              "Referencia": "",
+              "Municipio": "",
+              "Estado": "",
+              "Pais": "",
+              "CodigoPostal": ""
+            }
+          },
+          "Destinatario": [
+            {
+              "NumRegIdTrib": "",
+              "Nombre": "",
+              "Domicilio": [
+                {
+                  "Calle": "",
+                  "NumeroExterior": "",
+                  "NumeroInterior": "",
+                  "Colonia": "",
+                  "Localidad": "",
+                  "Referencia": "",
+                  "Municipio": "",
+                  "Estado": "",
+                  "Pais": "",
+                  "CodigoPostal": ""
+                }
+              ]
+            }
+          ],
+          "Mercancias": {
+            "Mercancia": [
+              {
+                "NoIdentificacion": "",
+                "FraccionArancelaria": "",
+                "CantidadAduana": "",
+                "UnidadAduana": "",
+                "ValorUnitarioAduana": "",
+                "ValorDolares": "",
+                "DescripcionesEspecificas": [
+                  {
+                    "Marca": "",
+                    "Modelo": "",
+                    "SubModelo": "",
+                    "NumeroSerie": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "",
+    "Comentarios": ""
+  }
+}

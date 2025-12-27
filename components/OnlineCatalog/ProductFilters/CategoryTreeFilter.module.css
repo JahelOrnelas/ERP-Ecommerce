@@ -1,0 +1,157 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.header h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.clearButton {
+  background: none;
+  border: none;
+  color: var(--primary-color, #007bff);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.clearButton:hover {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.tree {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: white;
+}
+
+.categoryNode {
+  width: 100%;
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-bottom: 1px solid #f5f5f5;
+  position: relative;
+}
+
+.categoryItem:hover {
+  background: #f8f9fa;
+}
+
+.categoryItem.selected {
+  background: rgba(0, 123, 255, 0.1);
+  font-weight: 600;
+}
+
+.categoryItem.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--primary-color, #007bff);
+}
+
+.expandButton {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s ease;
+  min-width: 20px;
+}
+
+.expandButton:hover {
+  color: #333;
+}
+
+.categoryName {
+  flex: 1;
+  font-size: 0.938rem;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.productCount {
+  font-size: 0.813rem;
+  color: #999;
+  font-weight: normal;
+}
+
+.children {
+  background: #fafafa;
+}
+
+.emptyState {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+  font-size: 0.938rem;
+}
+
+.emptyState p {
+  margin: 0;
+}
+
+/* Scrollbar personalizado */
+.tree::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tree::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+.tree::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.tree::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tree {
+    max-height: 300px;
+  }
+
+  .categoryItem {
+    padding: 8px 10px;
+  }
+
+  .categoryName {
+    font-size: 0.875rem;
+  }
+}

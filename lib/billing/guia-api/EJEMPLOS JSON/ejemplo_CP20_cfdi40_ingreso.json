@@ -1,0 +1,221 @@
+{
+  "Comprobante": {
+    "Version":"4.0",
+    "Serie": "LC-CPi",
+    "Folio": "LC-100",
+    "Fecha": "2022-02-01T11:54:21",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "1954.16",
+    "Moneda": "MXN",
+    "FormaPago":"02",
+    "MetodoPago":"PUE",
+    "Total": "2188.66",
+    "TipoDeComprobante": "I",
+    "Exportacion":"01",
+    "LugarExpedicion": "54900",
+    "Emisor": {
+        "Rfc": "EKU9003173C9",
+        "Nombre": "ESCUELA KEMPER URGATE",
+        "RegimenFiscal": "601"
+    },
+    "Receptor": {
+        "Rfc": "URE180429TM6",
+        "Nombre": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+        "DomicilioFiscalReceptor":"65000",
+        "RegimenFiscalReceptor":"601",
+        "UsoCFDI": "S01"
+    },
+    "Conceptos": [
+        {
+            "ClaveProdServ": "78101802",
+            "NoIdentificacion": "78101802",
+            "Cantidad": "1",
+            "ClaveUnidad": "E48",
+            "Unidad": "SERVICIO",
+            "Descripcion": "Variable",
+            "ValorUnitario": "1954.16",
+            "Importe": "1954.16",
+            "ObjetoImp":"02",
+            "Impuestos":{
+              "Traslados": [
+                {
+                  "Base": "1954.16",
+                  "Impuesto": "002",
+                  "TipoFactor": "Tasa",
+                  "TasaOCuota": "0.160000",
+                  "Importe": "312.6656"
+                }
+              ],
+              "Retenciones":[
+                {
+                  "Base": "1954.16",
+                  "Impuesto": "002",
+                  "TipoFactor": "Tasa",
+                  "TasaOCuota": "0.040000",
+                  "Importe": "78.1664"
+                }
+              ]
+           }
+        }
+    ],
+    "Impuestos": {
+      "TotalImpuestosRetenidos": "78.16",
+      "TotalImpuestosTrasladados": "312.66",
+        "Retenciones": [
+          {
+            "Impuesto": "002",
+            "Importe": "78.16"
+          }
+        ],
+        "Traslados": [
+          {
+            "Base": "1954.16",
+            "Impuesto": "002",
+            "TipoFactor": "Tasa",
+            "TasaOCuota": "0.160000",
+            "Importe": "312.66"
+          }
+        ]
+    },
+    "Complemento": [
+      {
+        "CartaPorte20": {
+          "Version": "2.0",
+          "TranspInternac": "No",
+          "TotalDistRec": "176.7",
+          "Ubicaciones": {
+            "Ubicacion": [
+              {
+                "TipoUbicacion": "Origen",
+                "IDUbicacion": "OR749400",
+                "RFCRemitenteDestinatario": "NWM9709244W4",
+                "NombreRemitenteDestinatario": "NUEVA WALMART DE MEXICO, S DE R.L. DE C.V.",
+                "FechaHoraSalidaLlegada": "2021-11-22T05:00:00",
+                "Domicilio": {
+                  "Localidad": "11",
+                  "Municipio": "035",
+                  "Estado": "COA",
+                  "Pais": "MEX",
+                  "CodigoPostal": "27277"
+                }
+              },
+              {
+                "TipoUbicacion": "Destino",
+                "IDUbicacion": "DE318700",
+                "RFCRemitenteDestinatario": "NWM9709244W4",
+                "NombreRemitenteDestinatario": "NUEVA WALMART DE MEXICO, S DE R.L. DE C.V. 2",
+                "FechaHoraSalidaLlegada": "2021-11-22T18:00:00",
+                "DistanciaRecorrida": "176.7",
+                "Domicilio": {
+                  "Localidad": "01",
+                  "Municipio": "001",
+                  "Estado": "AGU",
+                  "Pais": "MEX",
+                  "CodigoPostal": "20000"
+                }
+              }
+            ]
+          },
+          "Mercancias": {
+            "PesoBrutoTotal": "453",
+            "UnidadPeso": "X4G",
+            "NumTotalMercancias": "3",
+            "Mercancia": [
+              {
+                "BienesTransp": "10111300",
+                "Descripcion": "Accesorios, equipo y tratamientos para los animales domésticos",
+                "Cantidad": "1",
+                "ClaveUnidad": "KGM",
+                "PesoEnKg": "1.0",
+                "CantidadTransporta": [
+                    {
+                     "Cantidad": "1",
+                     "IDOrigen": "OR749400",
+                     "IDDestino": "DE318700"
+                    }
+                  ]
+              },
+              {
+                "BienesTransp": "10111301",
+                "Descripcion": "Juguetes para mascotas",
+                "Cantidad": "7",
+                "ClaveUnidad": "KGM",
+                "PesoEnKg": "6.0",
+                "CantidadTransporta": [
+                    {
+                     "Cantidad": "1",
+                     "IDOrigen": "OR749400",
+                     "IDDestino": "DE318700"
+                    }
+                  ]
+              },
+              {
+                "BienesTransp": "50202200",
+                "Descripcion": "Bebidas alcohólicas",
+                "Cantidad": "32",
+                "ClaveUnidad": "KGM",
+                "MaterialPeligroso": "Sí",
+                "CveMaterialPeligroso": "0020",
+                "Embalaje": "4G",
+                "DescripEmbalaje": "4G",
+                "PesoEnKg": "446.0",
+                "CantidadTransporta": [
+                    {
+                     "Cantidad": "1",
+                     "IDOrigen": "OR749400",
+                     "IDDestino": "DE318700"
+                    }
+                  ]
+              }              
+            ],
+            "Autotransporte": {
+              "PermSCT": "TPAF01",
+              "NumPermisoSCT": "TPAF01",
+              "IdentificacionVehicular": {
+                "ConfigVehicular": "T3S2",
+                "PlacaVM": "EVM2233",
+                "AnioModeloVM": "2020"
+              },
+              "Seguros": {
+                "AseguraRespCivil": "Qualitas",
+                "PolizaRespCivil": "33-1051452",
+                "AseguraMedAmbiente": "Banorte",
+                "PolizaMedAmbiente": "854891554"
+              },
+              "Remolques": {
+                "Remolque": [
+                  {
+                    "SubTipoRem": "CTR002",
+                    "Placa": "58UD2G"
+                  }
+                ]
+              }
+            }
+          },
+          "FiguraTransporte": {
+            "TiposFigura": [
+              {
+                "TipoFigura": "01",
+                "RFCFigura": "MAMV8905215C4",
+                "NumLicencia": "DF00184473",
+                "NombreFigura": "Carlos Perez",
+                "Domicilio": {
+                  "Localidad": "16",
+                  "Referencia": "Interior",
+                  "Municipio": "109",
+                  "Estado": "MEX",
+                  "Pais": "MEX",
+                  "CodigoPostal": "54929"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "",
+    "Comentarios": ""
+  }
+}

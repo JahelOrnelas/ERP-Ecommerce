@@ -1,0 +1,77 @@
+/* Breadcrumbs Container */
+.breadcrumbs {
+  width: 100%;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-md);
+}
+
+.breadcrumbList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbItem {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.separator {
+  color: var(--md-text-disabled);
+  flex-shrink: 0;
+}
+
+.breadcrumbLink {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  white-space: nowrap;
+}
+
+.breadcrumbLink:hover {
+  background: var(--md-card-hover);
+  color: var(--md-text-primary);
+}
+
+.breadcrumbLink.current {
+  color: var(--md-primary-600);
+  font-weight: 500;
+  cursor: default;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .breadcrumbLink.current {
+  color: var(--md-primary-400);
+}
+
+.homeIcon {
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .breadcrumbs {
+    padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  }
+
+  .breadcrumbLink {
+    font-size: 0.8125rem;
+    padding: var(--md-spacing-xs);
+  }
+}

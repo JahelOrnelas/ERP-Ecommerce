@@ -1,0 +1,207 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--md-spacing-md);
+}
+
+.modal {
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-medium);
+  box-shadow: var(--md-elevation-8);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  padding: var(--md-spacing-xs);
+  background: none;
+  border: none;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  border-radius: var(--md-radius-small);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.closeButton:hover {
+  background-color: var(--md-surface-container-highest);
+  color: var(--md-text-primary);
+}
+
+.content {
+  padding: var(--md-spacing-lg);
+}
+
+.warning {
+  display: flex;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-md);
+  background-color: var(--md-warning-50);
+  border: 1px solid var(--md-warning-300);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.warningIcon {
+  color: var(--md-warning-600);
+  flex-shrink: 0;
+}
+
+.warningTitle {
+  font-weight: 600;
+  color: var(--md-warning-900);
+  margin: 0 0 var(--md-spacing-xs) 0;
+}
+
+.warningText {
+  font-size: 0.875rem;
+  color: var(--md-warning-900);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.currentInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-md);
+  background-color: var(--md-surface-container);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.infoLabel {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  font-weight: 500;
+}
+
+.infoValue {
+  font-size: 0.875rem;
+  color: var(--md-text-primary);
+  font-weight: 600;
+}
+
+.form {
+  margin-top: var(--md-spacing-lg);
+}
+
+.formGroup {
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.required {
+  color: var(--md-error-500);
+}
+
+.input {
+  width: 100%;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  color: var(--md-text-primary);
+  background-color: var(--md-surface-container);
+  transition: border-color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+}
+
+.hint {
+  display: block;
+  margin-top: var(--md-spacing-xs);
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+}
+
+.hint strong {
+  color: var(--md-primary-500);
+}
+
+.actions {
+  display: flex;
+  gap: var(--md-spacing-md);
+  justify-content: flex-end;
+  margin-top: var(--md-spacing-lg);
+  padding-top: var(--md-spacing-md);
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+.cancelButton,
+.submitButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.cancelButton {
+  background-color: var(--md-surface-container);
+  border: 1px solid var(--md-outline-variant);
+  color: var(--md-text-primary);
+}
+
+.cancelButton:hover:not(:disabled) {
+  background-color: var(--md-surface-container-highest);
+}
+
+.submitButton {
+  background-color: var(--md-error-500);
+  border: none;
+  color: var(--md-text-on-error);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--md-error-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+}
+
+.cancelButton:disabled,
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

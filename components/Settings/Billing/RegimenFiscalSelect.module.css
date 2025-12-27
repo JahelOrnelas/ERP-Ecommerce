@@ -1,0 +1,129 @@
+.selectButton {
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+}
+
+.buttonContent {
+  flex: 1 1 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.arrow {
+  color: var(--md-text-secondary);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: transparent;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--md-background-primary, #fff);
+  border: 1px solid var(--md-outline-variant, #e0e0e0);
+  border-radius: var(--md-radius-small, 8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.searchContainer {
+  padding: 8px;
+  border-bottom: 1px solid var(--md-outline-variant, #e0e0e0);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--md-outline-variant, #e0e0e0);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.searchInput:focus {
+  outline: 2px solid var(--md-primary-200, #90caf9);
+  outline-offset: 2px;
+}
+
+.optionsList {
+  overflow-y: auto;
+  max-height: 240px;
+}
+
+.option {
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  transition: background 0.2s;
+}
+
+.option:hover {
+  background: var(--md-background-secondary, #f5f5f5);
+}
+
+.option.selected {
+  background: var(--md-primary-50, #e3f2fd);
+  color: var(--md-primary-700, #1976d2);
+}
+
+.optionClave {
+  font-weight: 600;
+  min-width: 50px;
+  font-family: monospace;
+}
+
+.optionDescripcion {
+  flex: 1;
+  color: var(--md-text-primary, #333);
+}
+
+.noResults {
+  padding: 16px;
+  text-align: center;
+  color: var(--md-text-secondary, #999);
+  font-size: 0.875rem;
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: var(--md-error-500, #d32f2f);
+  margin-top: 4px;
+}
+
+.helperText {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary, #666);
+  margin-top: 4px;
+}
+

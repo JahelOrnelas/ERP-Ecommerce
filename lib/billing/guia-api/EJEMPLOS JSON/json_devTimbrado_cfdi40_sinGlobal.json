@@ -1,0 +1,153 @@
+{
+    "Comprobante":
+    {
+        "Serie": null,
+        "Folio": "LC11",
+        "Fecha": "2022-05-18T16:45:10",
+        "FormaPago": "04",
+        "NoCertificado": "30001000000400002434",
+        "CondicionesDePago": "NA",
+        "SubTotal": "1768.00",
+        "Moneda": "MXN",
+        "TipoCambio": null,
+        "Total": "2125.18",
+        "TipoDeComprobante": "I",
+        "MetodoPago": "PUE",
+        "Version": "4.0",
+        "Exportacion": "01",
+        "LugarExpedicion": "77710",
+        "InformacionGlobal":null,
+        "Emisor":
+        {
+            "Rfc": "EKU9003173C9",
+            "Nombre": "ESCUELA KEMPER URGATE",
+            "RegimenFiscal": "601"
+        },
+        "Receptor":
+        {
+            "Rfc": "XAXX010101000",
+            "Nombre": "Publico en General",
+            "UsoCFDI": "S01",
+            "DomicilioFiscalReceptor": "77710",
+            "RegimenFiscalReceptor": "616"
+        },
+        "Conceptos":
+        [
+            {
+                "ClaveProdServ": "90111501",
+                "NoIdentificacion": "1000.001",
+                "Cantidad": "1",
+                "ClaveUnidad": "E48",
+                "Unidad": null,
+                "Descripcion": "Habitacion",
+                "ValorUnitario": "1728.00",
+                "Importe": "1728.00",
+                "ObjetoImp": "02",
+                "Impuestos":
+                {
+                    "Traslados":
+                    [
+                        {
+                            "Base": "1728.00",
+                            "Impuesto": "002",
+                            "TipoFactor": "Tasa",
+                            "TasaOCuota": "0.160000",
+                            "Importe": "276.48"
+                        }
+                    ]
+                },
+                "CuentaPredial":[
+                    "1236",
+                    "1250"
+                ]
+            },
+            {
+                "ClaveProdServ": "90101501",
+                "NoIdentificacion": null,
+                "Cantidad": "1",
+                "ClaveUnidad": "E48",
+                "Unidad": "Servicio",
+                "Descripcion": "Productos Exentos",
+                "ValorUnitario": "40.00",
+                "Importe": "40.00",
+                "ObjetoImp": "01",
+                "CuentaPredial":null
+            }
+        ],
+        "Impuestos":
+        {
+            "TotalImpuestosTrasladados": "276.48",
+            "Traslados":
+            [
+                {
+                    "Impuesto": "002",
+                    "TipoFactor": "Tasa",
+                    "TasaOCuota": "0.160000",
+                    "Importe": "276.48",
+                    "Base": "1728.00"
+                }
+            ]
+        },
+        "Complemento":
+        [
+            {
+                "ImpuestosLocales":
+                {
+                    "version": "1.0",
+                    "TotaldeRetenciones": "0.00",
+                    "TotaldeTraslados": "80.70",
+                    "TrasladosLocales":
+                    [
+                        {
+                            "ImpLocTrasladado": "ISH",
+                            "TasadeTraslado": "3",
+                            "Importe": "51.84"
+                        },
+                        {
+                            "ImpLocTrasladado": "Saneamiento",
+                            "TasadeTraslado": "0",
+                            "Importe": "28.86"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "CamposPDF":
+    {
+        "tipoComprobante": "Factura Piloto, Playa del Carmen",
+        "Comentarios": "Factura Generada Automaticamente PCMPD",
+        "calleEmisor": "AVENIDA CONSTITUYENTES",
+        "noExteriorEmisor": "LOTE 100",
+        "noInteriorEmisor": "",
+        "coloniaEmisor": "CENTRO",
+        "codigoPostalEmisor": "79710",
+        "localidadEmisor": "PLAYA DEL CARMEN",
+        "municipioEmisor": "PUEBLA",
+        "estadoEmisor": "QUINTANA PUEBLA",
+        "paisEmisor": "MEXICO",
+        "telefonoEmisor": "365 365 236",
+        "emailEmisor": "soporte@timbradorxpress.mx",
+        "calleReceptor": "PUBLICO EN GENERAL.",
+        "noExteriorReceptor": "",
+        "noInteriorReceptor": "",
+        "coloniaReceptor": "Ave Constituyentes SN",
+        "codigoPostalReceptor": "77510",
+        "localidadReceptor": "",
+        "municipioReceptor": "Solidaridad",
+        "estadoReceptor": "QR",
+        "paisReceptor": "MX"
+    },
+    "EnviarCFDI":
+    {
+        "Correos":
+        [
+            "soporte@timbradorxpress.mx"
+        ],
+        "RemitenteCorreo": "soporte@timbradorxpress.mx",
+        "RemitenteNombre": " Pruebas Factura-lo ",
+        "Asunto": "Factura Automatica",
+        "Mensaje": "Se adjunta la factura generada automaticamente PDF/XML"
+    },
+    "logo": "/9j/4AAQSkZJRgABAQEAYABgAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAEAAAAAAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz"
+}

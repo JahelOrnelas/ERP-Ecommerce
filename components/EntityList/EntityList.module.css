@@ -1,0 +1,377 @@
+/* Container */
+.container {
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  overflow: hidden;
+  box-shadow: var(--md-elevation-1);
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--md-spacing-lg) var(--md-spacing-lg) var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-card-border);
+  background: var(--md-card-background);
+}
+
+.titleSection {
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin: var(--md-spacing-xs) 0 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  line-height: 1.4;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.addButton:hover {
+  background: var(--md-primary-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+}
+
+/* Search Bar */
+.searchBar {
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-card-border);
+  background: var(--md-card-background);
+}
+
+.searchInput {
+  position: relative;
+  max-width: 400px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--md-spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--md-text-secondary);
+  pointer-events: none;
+}
+
+.searchField {
+  width: 100%;
+  padding: var(--md-spacing-sm) var(--md-spacing-sm) var(--md-spacing-sm) 2.5rem;
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  background: var(--md-input-background);
+  color: var(--md-text-primary);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.searchField:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 3px var(--md-primary-100);
+}
+
+/* Items Container */
+.itemsContainer {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.itemsList {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Item Styles */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-card-border);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  background: var(--md-card-background);
+}
+
+.item:hover {
+  background: var(--md-card-hover);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.itemContent {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--md-spacing-md);
+}
+
+.itemMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  flex: 1;
+}
+
+.itemField {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  font-size: 0.875rem;
+}
+
+.fieldLabel {
+  font-weight: 500;
+  color: var(--md-text-secondary);
+  min-width: 80px;
+}
+
+.fieldValue {
+  color: var(--md-text-primary);
+  font-weight: 400;
+}
+
+/* Actions */
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  opacity: 0;
+  transition: opacity var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.item:hover .itemActions {
+  opacity: 1;
+}
+
+.defaultActions {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-card-background);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.actionButton:hover {
+  background: var(--md-card-hover);
+  border-color: var(--md-secondary-400);
+  color: var(--md-text-primary);
+}
+
+.deleteButton:hover {
+  background: var(--md-error-50);
+  border-color: var(--md-error-500);
+  color: var(--md-error-500);
+}
+
+.actionButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--md-card-background);
+  color: var(--md-text-disabled, #9ca3af);
+  border-color: var(--md-card-border);
+}
+
+.actionButton:disabled:hover {
+  background: var(--md-card-background);
+  border-color: var(--md-card-border);
+  color: var(--md-text-disabled, #9ca3af);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  color: var(--md-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.emptyMessage {
+  margin: 0 0 1.5rem;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  max-width: 300px;
+}
+
+.emptyAddButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.emptyAddButton:hover {
+  background: var(--md-primary-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+}
+
+/* Footer */
+.footer {
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  border-top: 1px solid var(--md-card-border);
+  background: var(--md-card-background);
+}
+
+.count {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem var(--md-spacing-lg);
+  text-align: center;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--md-card-border);
+  border-top: 3px solid var(--md-primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--md-spacing-md);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dark Theme Support - Las variables del sistema de diseño ya se adaptan automáticamente al branding */
+[data-theme="dark"] .header {
+  background: var(--md-surface-100);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .addButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .itemContent {
+    width: 100%;
+  }
+
+  .itemActions {
+    opacity: 1;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .itemField {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .fieldLabel {
+    min-width: auto;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .searchBar {
+    padding: 0.75rem 1rem;
+  }
+
+  .item {
+    padding: 0.75rem 1rem;
+  }
+
+  .footer {
+    padding: 0.75rem 1rem;
+  }
+}

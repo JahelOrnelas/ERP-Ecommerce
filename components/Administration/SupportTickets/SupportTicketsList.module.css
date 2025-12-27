@@ -1,0 +1,215 @@
+.container {
+  padding: var(--md-spacing-lg);
+  background: var(--md-background-secondary);
+  min-height: 100vh;
+}
+
+.errorBanner {
+  padding: var(--md-spacing-md);
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+  border: 1px solid var(--md-error-200);
+  border-radius: var(--md-radius-medium);
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.subjectCell {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.subjectText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hasImageBadge {
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.tenantName {
+  font-weight: 500;
+  color: var(--md-text-primary);
+  font-size: 0.875rem;
+}
+
+.userCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xxs);
+}
+
+.userEmail {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+}
+
+.moduleCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xxs);
+}
+
+.moduleSubtext {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+}
+
+.date {
+  font-size: 0.875rem;
+  color: var(--md-text-primary);
+}
+
+.responsesCount {
+  font-weight: 600;
+  color: var(--md-primary-600);
+  font-size: 0.875rem;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-spacing-xs);
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-card-background);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.actionButton:hover {
+  background: var(--md-primary-50);
+  border-color: var(--md-primary-500);
+  color: var(--md-primary-600);
+  transform: scale(1.05);
+}
+
+.viewButton {
+  background: var(--md-info-50);
+  border-color: var(--md-info-200);
+  color: var(--md-info-600);
+}
+
+.viewButton:hover {
+  background: var(--md-info-100);
+  border-color: var(--md-info-300);
+  color: var(--md-info-700);
+}
+
+/* Status Badges */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xxs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: var(--md-radius-small);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusOpen {
+  background: var(--md-warning-50);
+  color: var(--md-warning-700);
+  border: 1px solid var(--md-warning-200);
+}
+
+.statusInProgress {
+  background: var(--md-info-50);
+  color: var(--md-info-700);
+  border: 1px solid var(--md-info-200);
+}
+
+.statusResolved {
+  background: var(--md-success-50);
+  color: var(--md-success-700);
+  border: 1px solid var(--md-success-200);
+}
+
+.statusClosed {
+  background: var(--md-surface-100);
+  color: var(--md-text-secondary);
+  border: 1px solid var(--md-divider);
+}
+
+/* Priority Badges */
+.priorityBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: var(--md-radius-small);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.priorityLow {
+  background: var(--md-surface-100);
+  color: var(--md-text-secondary);
+}
+
+.priorityMedium {
+  background: var(--md-info-50);
+  color: var(--md-info-700);
+}
+
+.priorityHigh {
+  background: var(--md-warning-50);
+  color: var(--md-warning-700);
+}
+
+.priorityUrgent {
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+}
+
+/* Dark Theme */
+[data-theme="dark"] .statusOpen {
+  background: rgba(255, 193, 7, 0.1);
+  color: var(--md-warning-400);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+[data-theme="dark"] .statusInProgress {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--md-info-400);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .statusResolved {
+  background: rgba(76, 175, 80, 0.1);
+  color: var(--md-success-400);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+[data-theme="dark"] .statusClosed {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--md-text-secondary);
+  border-color: var(--md-divider);
+}
+
+[data-theme="dark"] .viewButton {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--md-info-500);
+  color: var(--md-info-400);
+}
+
+[data-theme="dark"] .viewButton:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--md-info-400);
+  color: var(--md-info-300);
+}

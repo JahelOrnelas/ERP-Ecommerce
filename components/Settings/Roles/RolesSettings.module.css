@@ -1,0 +1,179 @@
+/* RolesSettings.module.css */
+
+.rolesSettings {
+  padding: var(--md-spacing-lg);
+  max-width: 100%;
+}
+
+/* Error Message */
+.errorMessage {
+  background: var(--md-error-50);
+  border: 1px solid var(--md-error-200);
+  color: var(--md-error-500);
+  padding: var(--md-spacing-md);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.errorMessage button {
+  background: none;
+  border: none;
+  color: var(--md-error-500);
+  cursor: pointer;
+  padding: var(--md-spacing-xs);
+  border-radius: var(--md-radius-small);
+  transition: background-color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.errorMessage button:hover {
+  background: var(--md-error-100);
+}
+
+/* Item completo del rol */
+.roleItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  width: 100%;
+  padding: var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.roleItem:hover {
+  border-color: var(--md-primary-500);
+  box-shadow: var(--md-elevation-2);
+  background: var(--md-card-hover);
+}
+
+.roleMain {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.roleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  flex: 1;
+}
+
+.roleName {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.roleMeta {
+  display: flex;
+  gap: var(--md-spacing-lg);
+  flex-wrap: wrap;
+}
+
+.roleMetaItem {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.permissionsPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-xs);
+  margin-top: var(--md-spacing-xs);
+}
+
+.permissionTag {
+  background: var(--md-primary-50);
+  color: var(--md-primary-700);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--md-primary-200);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  cursor: default;
+}
+
+.permissionTag:hover {
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border-color: var(--md-primary-500);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-1);
+}
+
+.morePermissions {
+  background: var(--md-surface-100);
+  color: var(--md-text-secondary);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--md-input-border);
+  cursor: default;
+}
+
+.ownerBadge {
+  background: linear-gradient(135deg, var(--md-warning-400), var(--md-warning-500));
+  color: var(--md-warning-900);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--md-warning-500);
+  box-shadow: var(--md-elevation-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rolesSettings {
+    padding: var(--md-spacing-md);
+  }
+
+  .roleItem {
+    padding: var(--md-spacing-sm);
+  }
+
+  .roleMain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--md-spacing-md);
+  }
+
+  .roleMeta {
+    flex-direction: column;
+    gap: var(--md-spacing-xs);
+  }
+
+  .roleName {
+    font-size: 1rem;
+  }
+
+  .permissionsPreview {
+    margin-top: var(--md-spacing-sm);
+  }
+}
+
+/* Dark mode support - Las variables --md-* se ajustan automáticamente */
+[data-theme="dark"] .ownerBadge {
+  background: linear-gradient(135deg, var(--md-warning-600), var(--md-warning-700));
+  color: var(--md-warning-100);
+  border-color: var(--md-warning-600);
+}

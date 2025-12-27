@@ -1,0 +1,2112 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pg_trgm]
+}
+
+model Tenant {
+  id                    String                 @id @default(uuid())
+  name                  String
+  status                String
+  ownerUserId           String?
+  trialEndsAt           DateTime?
+  isInTrial             Boolean                @default(true)
+  hasUnlimitedAccess    Boolean                @default(false)
+  securityKey           String?                @unique // Clave de seguridad única para login alternativo
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  auditLogs             AuditLog[]
+  branches              Branch[]
+  brands                Brand[]
+  cashMovements         CashMovement[]
+  cashboxes             Cashbox[]
+  cashboxSessions       CashboxSession[]
+  cashboxUsers          CashboxUser[]
+  categories            Category[]
+  colors                Color[]
+  customers             Customer[]
+  models                Model[]
+  onlineCatalog         OnlineCatalog?
+  opsLogs               OpsLog[]
+  orderItems            OrderItem[]
+  orders                Order[]
+  payments              Payment[]
+  priceLists            PriceList[]
+  productBrands         ProductBrand[]
+  productColors         ProductColor[]
+  productImages         ProductImage[]
+  productModels         ProductModel[]
+  productPrices         ProductPrice[]
+  productSizes          ProductSize[]
+  productStocks         ProductStock[]
+  productYears          ProductYear[]
+  products              Product[]
+  saleItems             SaleItem[]
+  sales                 Sale[]
+  sizes                 Size[]
+  subscriptions         Subscription[]
+  subscriptionPayments  SubscriptionPayment[]
+  tenantRolePermissions TenantRolePermission[]
+  tenantRoles           TenantRole[]
+  tenantUserBranches    TenantUserBranch[]
+  tenantUserRoles       TenantUserRole[]
+  tenantUsers           TenantUser[]
+  owner                 User?                  @relation("Tenant_ownerUserId", fields: [ownerUserId], references: [id])
+  yearBrands            YearBrand[]
+  yearModels            YearModel[]
+  years                 Year[]
+  suppliers             Supplier[]
+  purchases             Purchase[]
+  purchaseItems         PurchaseItem[]
+  ticketConfiguration   TicketConfiguration?
+  branding              TenantBranding?
+  billingConfig         TenantBillingConfig?
+  emitters              TenantEmitter[]
+  invoices              Invoice[]
+  invoiceTemplates      InvoiceTemplate[]
+  folioSeries           FolioSeries[]
+  errorLogs             ErrorLog[]
+  stampCredits          StampCredit[]
+  stampConsumptions     StampConsumption[]
+  supportTickets        SupportTicket[]
+  orderPayments         OrderPayment[]
+  stripeConnectAccount  StripeConnectAccount?
+  onlinePayments        OnlinePayment[]
+
+  @@map("tenants")
+}
+
+model Plan {
+  id              String           @id @default(uuid())
+  code            String           @unique
+  name            String
+  tag             String?
+  description     String?
+  features        Json
+  benefits        Json?
+  price           Decimal          @db.Decimal(10, 2)
+  billingCycle    BillingCycle
+  displayOrder    Int              @default(0)
+  isActive        Boolean          @default(true)
+  stripeProductId String?
+  stripePriceId   String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  subscriptions   Subscription[]
+  limitValues     PlanLimitValue[]
+
+  @@map("plans")
+}
+
+model PlanLimit {
+  id           String           @id @default(uuid())
+  code         String           @unique
+  name         String
+  description  String?
+  type         LimitType
+  category     String
+  defaultValue String
+  metadata     Json?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  planValues   PlanLimitValue[]
+
+  @@map("plan_limits")
+}
+
+model PlanLimitValue {
+  id      String    @id @default(uuid())
+  planId  String
+  limitId String
+  value   String
+  plan    Plan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  limit   PlanLimit @relation(fields: [limitId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, limitId])
+  @@map("plan_limit_values")
+}
+
+model Subscription {
+  id                   String                @id @default(uuid())
+  tenantId             String
+  planId               String
+  status               SubscriptionStatus
+  startDate            DateTime
+  endDate              DateTime
+  trialEndsAt          DateTime?
+  stripeSubscriptionId String?
+  stripeCustomerId     String?
+  paymentMethodLast4   String? // Últimos 4 dígitos de la tarjeta
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean               @default(false)
+  isLifetime           Boolean               @default(false)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  plan                 Plan                  @relation(fields: [planId], references: [id])
+  tenant               Tenant                @relation(fields: [tenantId], references: [id])
+  payments             SubscriptionPayment[]
+
+  @@map("subscriptions")
+}
+
+model SubscriptionPayment {
+  id                    String        @id @default(uuid())
+  tenantId              String
+  subscriptionId        String
+  stripeInvoiceId       String?       @unique
+  stripePaymentIntentId String?
+  amount                Decimal       @db.Decimal(10, 2)
+  currency              String        @default("mxn")
+  status                PaymentStatus @default(SUCCEEDED)
+  paymentMethodLast4    String?
+  periodStart           DateTime // Inicio del periodo pagado
+  periodEnd             DateTime // Fin del periodo pagado
+  paidAt                DateTime? // Fecha en que se procesó el pago
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  subscription          Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  tenant                Tenant        @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
+  @@index([subscriptionId])
+  @@index([stripeInvoiceId])
+  @@index([paidAt])
+  @@map("subscription_payments")
+}
+
+enum PaymentStatus {
+  SUCCEEDED
+  FAILED
+  PENDING
+  REFUNDED
+}
+
+model User {
+  id               String      @id @default(uuid())
+  email            String      @unique
+  displayName      String
+  isSuperAdmin     Boolean     @default(false)
+  status           UserStatus
+  stripeCustomerId String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  loginCodes       LoginCode[]
+  Session          Session[]
+  ownedTenants     Tenant[]    @relation("Tenant_ownerUserId")
+
+  @@map("users")
+}
+
+model TenantUser {
+  id                     String                      @id @default(uuid())
+  tenantId               String
+  email                  String
+  displayName            String
+  phone                  String?
+  allBranches            Boolean                     @default(false)
+  status                 UserStatus
+  createdAt              DateTime                    @default(now())
+  updatedAt              DateTime                    @updatedAt
+  auditLogs              AuditLog[]
+  loginCodes             LoginCode[]
+  Session                Session[]
+  tenantUserBranches     TenantUserBranch[]
+  roles                  TenantUserRole[]
+  cashboxSessions        CashboxSession[]
+  cashboxUsers           CashboxUser[]
+  cashMovements          CashMovement[]
+  sales                  Sale[]
+  purchases              Purchase[]
+  supportTickets         SupportTicket[]
+  supportTicketResponses SupportTicketResponse[]
+  creditTransactions     CustomerCreditTransaction[]
+  tenant                 Tenant                      @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, email])
+  @@map("tenant_users")
+}
+
+model TenantRole {
+  id          String                 @id @default(uuid())
+  tenantId    String
+  name        String
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+  permissions TenantRolePermission[]
+  tenant      Tenant                 @relation(fields: [tenantId], references: [id])
+  assignees   TenantUserRole[]
+
+  @@unique([tenantId, name])
+  @@map("tenant_roles")
+}
+
+model TenantUserRole {
+  id           String     @id @default(uuid())
+  tenantId     String
+  tenantUserId String
+  tenantRoleId String
+  createdAt    DateTime   @default(now())
+  tenant       Tenant     @relation(fields: [tenantId], references: [id])
+  tenantRole   TenantRole @relation(fields: [tenantRoleId], references: [id])
+  tenantUser   TenantUser @relation(fields: [tenantUserId], references: [id])
+
+  @@unique([tenantId, tenantUserId, tenantRoleId])
+  @@map("tenant_user_roles")
+}
+
+model TenantUserBranch {
+  id           String     @id @default(uuid())
+  tenantId     String
+  tenantUserId String
+  branchId     String
+  createdAt    DateTime   @default(now())
+  branch       Branch     @relation(fields: [branchId], references: [id])
+  tenant       Tenant     @relation(fields: [tenantId], references: [id])
+  tenantUser   TenantUser @relation(fields: [tenantUserId], references: [id])
+
+  @@unique([tenantId, tenantUserId, branchId])
+  @@map("tenant_user_branches")
+}
+
+model Permission {
+  id                    String                 @id @default(uuid())
+  code                  String                 @unique
+  name                  String
+  description           String?
+  module                String
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  tenantRolePermissions TenantRolePermission[]
+
+  @@map("permissions")
+}
+
+model TenantRolePermission {
+  id           String     @id @default(uuid())
+  tenantId     String
+  tenantRoleId String
+  permissionId String
+  createdAt    DateTime   @default(now())
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  tenant       Tenant     @relation(fields: [tenantId], references: [id])
+  tenantRole   TenantRole @relation(fields: [tenantRoleId], references: [id])
+
+  @@unique([tenantId, tenantRoleId, permissionId])
+  @@map("tenant_role_permissions")
+}
+
+model Branch {
+  id                 String             @id @default(uuid())
+  tenantId           String
+  name               String
+  code               String
+  address            String?
+  city               String?
+  state              String?
+  postalCode         String?
+  phone              String?
+  email              String?
+  contactName        String?
+  status             BranchStatus
+  isDefault          Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  tenant             Tenant             @relation(fields: [tenantId], references: [id])
+  cashboxes          Cashbox[]
+  orders             Order[]
+  productStocks      ProductStock[]
+  sales              Sale[]
+  purchases          Purchase[]
+  tenantUserBranches TenantUserBranch[]
+  folioSeries        FolioSeries[]
+  invoices           Invoice[]
+  onlineCatalogs     OnlineCatalog[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId, status])
+  @@map("branches")
+}
+
+model Customer {
+  id             String                    @id @default(uuid())
+  tenantId       String
+  name           String
+  email          String?
+  phone          String?
+  taxId          String?
+  street         String?
+  numberExterior String?
+  numberInterior String?
+  colony         String?
+  betweenStreets String?
+  references     String?
+  city           String?
+  state          String?
+  postalCode     String?
+  regimenFiscal  String?
+  usoCFDI        String?
+  isSystem       Boolean                   @default(false)
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+  deletedAt      DateTime?
+  tenant         Tenant                    @relation(fields: [tenantId], references: [id])
+  orders         Order[]
+  sales          Sale[]
+  auth           CustomerAuth?
+  addresses      CustomerAddress[]
+  favorites      CustomerProductFavorite[]
+  reviews        CustomerProductReview[]
+  creditAccount  CustomerCreditAccount?
+  activities     CustomerActivity[]
+  orderPayments  OrderPayment[]
+
+  @@map("customers")
+}
+
+model Supplier {
+  id             String         @id @default(uuid())
+  tenantId       String
+  name           String
+  email          String?
+  phone          String?
+  contactName    String?
+  taxId          String?
+  street         String?
+  numberExterior String?
+  numberInterior String?
+  colony         String?
+  betweenStreets String?
+  references     String?
+  city           String?
+  state          String?
+  postalCode     String?
+  website        String?
+  paymentTerms   String?
+  notes          String?
+  status         SupplierStatus @default(ACTIVE)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  deletedAt      DateTime?
+  tenant         Tenant         @relation(fields: [tenantId], references: [id])
+  purchases      Purchase[]
+
+  @@map("suppliers")
+}
+
+enum SupplierStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Category {
+  id              String            @id @default(uuid())
+  tenantId        String
+  name            String
+  slug            String
+  parentId        String?
+  depth           Int               @default(0)
+  path            String
+  position        Int               @default(0)
+  isLeaf          Boolean           @default(true)
+  imageUrl        String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  parent          Category?         @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children        Category[]        @relation("CategoryHierarchy")
+  tenant          Tenant            @relation(fields: [tenantId], references: [id])
+  ancestorLinks   CategoryClosure[] @relation("CategoryAncestor")
+  descendantLinks CategoryClosure[] @relation("CategoryDescendant")
+  products        Product[]
+
+  @@unique([tenantId, slug, parentId])
+  @@index([tenantId, parentId])
+  @@index([tenantId, path])
+  @@index([tenantId, depth])
+  @@map("categories")
+}
+
+model CategoryClosure {
+  id           String   @id @default(uuid())
+  ancestorId   String
+  descendantId String
+  depth        Int
+  ancestor     Category @relation("CategoryAncestor", fields: [ancestorId], references: [id], onDelete: Cascade)
+  descendant   Category @relation("CategoryDescendant", fields: [descendantId], references: [id], onDelete: Cascade)
+
+  @@unique([ancestorId, descendantId])
+  @@index([ancestorId, depth])
+  @@index([descendantId])
+  @@map("category_closure")
+}
+
+model Product {
+  id                 String                    @id @default(uuid())
+  tenantId           String
+  sku                String
+  name               String
+  description        String?
+  cost               Decimal?                  @db.Decimal(10, 2)
+  hasTax             Boolean                   @default(false)
+  ivaRate            Decimal?                  @db.Decimal(5, 4)
+  iepsRate           Decimal?                  @db.Decimal(5, 4)
+  categoryId         String?
+  isActive           Boolean                   @default(true)
+  barcode            String?
+  weight             Decimal?                  @db.Decimal(10, 3)
+  dimensions         Json?
+  requiresOwnBox     Boolean                   @default(false)
+  imageUrl           String?
+  includeOnline      Boolean                   @default(false)
+  claveSat           String?
+  claveUnidad        String?
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+  deletedAt          DateTime?
+  auditLogs          AuditLog[]                @relation("ProductAuditLog")
+  orderItems         OrderItem[]
+  productBrands      ProductBrand[]
+  productColors      ProductColor[]
+  productModels      ProductModel[]
+  productPrices      ProductPrice[]
+  productSizes       ProductSize[]
+  productImages      ProductImage[]
+  stocks             ProductStock[]
+  productYears       ProductYear[]
+  category           Category?                 @relation(fields: [categoryId], references: [id])
+  tenant             Tenant                    @relation(fields: [tenantId], references: [id])
+  saleItems          SaleItem[]
+  purchaseItems      PurchaseItem[]
+  favorites          CustomerProductFavorite[]
+  reviews            CustomerProductReview[]
+  customerActivities CustomerActivity[]
+
+  @@unique([tenantId, sku])
+  @@index([tenantId, categoryId])
+  @@index([tenantId, barcode])
+  @@index([tenantId, includeOnline])
+  @@map("products")
+}
+
+model PriceList {
+  id            String         @id @default(uuid())
+  tenantId      String
+  name          String
+  isDefault     Boolean        @default(false)
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  productPrices ProductPrice[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId, isDefault])
+  @@map("price_lists")
+}
+
+model ProductPrice {
+  id          String    @id @default(uuid())
+  tenantId    String
+  productId   String
+  priceListId String
+  price       Decimal   @db.Decimal(10, 2)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  priceList   PriceList @relation(fields: [priceListId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant      Tenant    @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, productId, priceListId])
+  @@index([tenantId, priceListId])
+  @@map("product_prices")
+}
+
+model TicketConfiguration {
+  id              String   @id @default(uuid())
+  tenantId        String   @unique
+  paperSize       String   @default("ThermalReceipt58")
+  lineWidth       Int      @default(32)
+  logoUrl         String?
+  businessName    String?
+  businessAddress String?
+  businessPhone   String?
+  businessEmail   String?
+  footerMessage   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  tenant          Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("ticket_configurations")
+}
+
+model TenantBranding {
+  id             String   @id @default(uuid())
+  tenantId       String   @unique
+  pageTitle      String?
+  faviconUrl     String?
+  logoUrl        String?
+  primaryColor   String?  @default("#0ea5e9")
+  secondaryColor String?  @default("#64748b")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("tenant_branding")
+}
+
+model ProductStock {
+  id        String   @id @default(uuid())
+  tenantId  String
+  productId String
+  branchId  String
+  stock     Decimal  @default(0) @db.Decimal(10, 3)
+  apartado  Decimal  @default(0) @db.Decimal(10, 3)
+  minStock  Decimal? @db.Decimal(10, 3)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, productId, branchId])
+  @@index([tenantId, branchId])
+  @@map("product_stocks")
+}
+
+model Year {
+  id           String        @id @default(uuid())
+  tenantId     String
+  value        String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  productYears ProductYear[]
+  yearBrands   YearBrand[]
+  yearModels   YearModel[]
+  tenant       Tenant        @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, value])
+  @@map("years")
+}
+
+model Brand {
+  id            String         @id @default(uuid())
+  tenantId      String
+  name          String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  models        Model[]
+  productBrands ProductBrand[]
+  yearBrands    YearBrand[]
+
+  @@unique([tenantId, name])
+  @@map("brands")
+}
+
+model Model {
+  id            String         @id @default(uuid())
+  tenantId      String
+  name          String
+  brandId       String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  brand         Brand?         @relation(fields: [brandId], references: [id])
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  productModels ProductModel[]
+  yearModels    YearModel[]
+
+  @@unique([tenantId, name, brandId])
+  @@map("models")
+}
+
+model Color {
+  id            String         @id @default(uuid())
+  tenantId      String
+  name          String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  productColors ProductColor[]
+
+  @@unique([tenantId, name])
+  @@map("colors")
+}
+
+model Size {
+  id           String        @id @default(uuid())
+  tenantId     String
+  name         String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  productSizes ProductSize[]
+  tenant       Tenant        @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, name])
+  @@map("sizes")
+}
+
+model YearBrand {
+  id       String @id @default(uuid())
+  tenantId String
+  yearId   String
+  brandId  String
+  brand    Brand  @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+  year     Year   @relation(fields: [yearId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, yearId, brandId])
+  @@map("year_brands")
+}
+
+model YearModel {
+  id       String @id @default(uuid())
+  tenantId String
+  yearId   String
+  modelId  String
+  model    Model  @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+  year     Year   @relation(fields: [yearId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, yearId, modelId])
+  @@map("year_models")
+}
+
+model ProductYear {
+  id        String  @id @default(uuid())
+  tenantId  String
+  productId String
+  yearId    String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+  year      Year    @relation(fields: [yearId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, productId, yearId])
+  @@map("product_years")
+}
+
+model ProductBrand {
+  id        String  @id @default(uuid())
+  tenantId  String
+  productId String
+  brandId   String
+  brand     Brand   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, productId, brandId])
+  @@map("product_brands")
+}
+
+model ProductModel {
+  id        String  @id @default(uuid())
+  tenantId  String
+  productId String
+  modelId   String
+  model     Model   @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, productId, modelId])
+  @@map("product_models")
+}
+
+model ProductColor {
+  id        String  @id @default(uuid())
+  tenantId  String
+  productId String
+  colorId   String
+  color     Color   @relation(fields: [colorId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, productId, colorId])
+  @@map("product_colors")
+}
+
+model ProductSize {
+  id        String  @id @default(uuid())
+  tenantId  String
+  productId String
+  sizeId    String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size      Size    @relation(fields: [sizeId], references: [id], onDelete: Cascade)
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, productId, sizeId])
+  @@map("product_sizes")
+}
+
+model ProductImage {
+  id        String   @id @default(uuid())
+  tenantId  String
+  productId String
+  imageUrl  String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@index([productId, position])
+  @@map("product_images")
+}
+
+model Sale {
+  id               String          @id @default(uuid())
+  tenantId         String
+  branchId         String
+  customerId       String?
+  userId           String?
+  cashboxSessionId String?
+  serie            String?
+  folio            String?
+  status           SaleStatus
+  subtotal         Decimal         @db.Decimal(10, 2)
+  tax              Decimal         @db.Decimal(10, 2)
+  discount         Decimal         @default(0) @db.Decimal(10, 2)
+  total            Decimal         @db.Decimal(10, 2)
+  isInvoiced       Boolean         @default(false)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  payments         Payment[]
+  saleItems        SaleItem[]
+  branch           Branch          @relation(fields: [branchId], references: [id])
+  customer         Customer?       @relation(fields: [customerId], references: [id])
+  tenant           Tenant          @relation(fields: [tenantId], references: [id])
+  user             TenantUser?     @relation(fields: [userId], references: [id])
+  cashboxSession   CashboxSession? @relation(fields: [cashboxSessionId], references: [id])
+  invoice          Invoice?
+  order            Order?
+  orderPayment     OrderPayment?
+
+  @@index([userId])
+  @@index([cashboxSessionId])
+  @@map("sales")
+}
+
+model SaleItem {
+  id        String   @id @default(uuid())
+  tenantId  String
+  saleId    String
+  productId String?
+  sku       String?
+  name      String?
+  qty       Decimal  @db.Decimal(10, 3)
+  price     Decimal  @db.Decimal(10, 2)
+  total     Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  product   Product? @relation(fields: [productId], references: [id])
+  sale      Sale     @relation(fields: [saleId], references: [id])
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@map("sale_items")
+}
+
+model Payment {
+  id        String        @id @default(uuid())
+  tenantId  String
+  saleId    String
+  method    PaymentMethod
+  amount    Decimal       @db.Decimal(10, 2)
+  createdAt DateTime      @default(now())
+  sale      Sale          @relation(fields: [saleId], references: [id])
+  tenant    Tenant        @relation(fields: [tenantId], references: [id])
+
+  @@map("payments")
+}
+
+model Purchase {
+  id             String         @id @default(uuid())
+  tenantId       String
+  purchaseNumber String
+  serie          String?
+  folio          String?
+  supplierId     String
+  branchId       String
+  userId         String?
+  status         PurchaseStatus
+  subtotal       Decimal        @db.Decimal(10, 2)
+  tax            Decimal        @db.Decimal(10, 2)
+  discount       Decimal        @default(0) @db.Decimal(10, 2)
+  total          Decimal        @db.Decimal(10, 2)
+  isInvoiced     Boolean        @default(false)
+  purchaseDate   DateTime       @default(now())
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  purchaseItems  PurchaseItem[]
+  branch         Branch         @relation(fields: [branchId], references: [id])
+  supplier       Supplier       @relation(fields: [supplierId], references: [id])
+  tenant         Tenant         @relation(fields: [tenantId], references: [id])
+  user           TenantUser?    @relation(fields: [userId], references: [id])
+
+  @@unique([tenantId, purchaseNumber])
+  @@index([supplierId])
+  @@index([userId])
+  @@index([branchId])
+  @@map("purchases")
+}
+
+model PurchaseItem {
+  id         String   @id @default(uuid())
+  tenantId   String
+  purchaseId String
+  productId  String?
+  sku        String?
+  name       String?
+  qty        Decimal  @db.Decimal(10, 3)
+  price      Decimal  @db.Decimal(10, 2)
+  total      Decimal  @db.Decimal(10, 2)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  product    Product? @relation(fields: [productId], references: [id])
+  purchase   Purchase @relation(fields: [purchaseId], references: [id])
+  tenant     Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@map("purchase_items")
+}
+
+model Cashbox {
+  id          String           @id @default(uuid())
+  tenantId    String
+  branchId    String
+  name        String
+  code        String
+  description String?
+  isDefault   Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  branch      Branch           @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  tenant      Tenant           @relation(fields: [tenantId], references: [id])
+  sessions    CashboxSession[]
+  users       CashboxUser[]
+  movements   CashMovement[]
+
+  @@unique([tenantId, code])
+  @@map("cashboxes")
+}
+
+model CashboxSession {
+  id                   String               @id @default(uuid())
+  tenantId             String
+  cashboxId            String
+  userId               String
+  status               CashboxSessionStatus
+  openedAt             DateTime             @default(now())
+  closedAt             DateTime?
+  openingAmount        Decimal              @default(0) @db.Decimal(10, 2)
+  closingAmount        Decimal?             @db.Decimal(10, 2)
+  expectedAmount       Decimal?             @db.Decimal(10, 2)
+  difference           Decimal?             @db.Decimal(10, 2)
+  observations         String?
+  openingDenominations Json?
+  closingDenominations Json?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  cashbox              Cashbox              @relation(fields: [cashboxId], references: [id], onDelete: Restrict)
+  tenant               Tenant               @relation(fields: [tenantId], references: [id])
+  user                 TenantUser           @relation(fields: [userId], references: [id])
+  movements            CashMovement[]
+  sales                Sale[]
+
+  @@index([cashboxId])
+  @@index([userId])
+  @@index([status])
+  @@map("cashbox_sessions")
+}
+
+model CashboxUser {
+  id           String     @id @default(uuid())
+  tenantId     String
+  cashboxId    String
+  tenantUserId String
+  createdAt    DateTime   @default(now())
+  cashbox      Cashbox    @relation(fields: [cashboxId], references: [id], onDelete: Cascade)
+  tenant       Tenant     @relation(fields: [tenantId], references: [id])
+  tenantUser   TenantUser @relation(fields: [tenantUserId], references: [id])
+
+  @@unique([tenantId, cashboxId, tenantUserId])
+  @@map("cashbox_users")
+}
+
+model CashMovement {
+  id        String          @id @default(uuid())
+  tenantId  String
+  cashboxId String
+  sessionId String?
+  userId    String?
+  type      MovementType
+  amount    Decimal         @db.Decimal(10, 2)
+  concept   String?
+  note      String?
+  createdAt DateTime        @default(now())
+  cashbox   Cashbox         @relation(fields: [cashboxId], references: [id], onDelete: Cascade)
+  session   CashboxSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  tenant    Tenant          @relation(fields: [tenantId], references: [id])
+  user      TenantUser?     @relation(fields: [userId], references: [id])
+
+  @@index([cashboxId])
+  @@index([sessionId])
+  @@map("cash_movements")
+}
+
+model OnlineCatalog {
+  id                  String          @id @default(uuid())
+  tenantId            String          @unique
+  subdomain           String          @unique
+  isActive            Boolean         @default(false)
+  onboardingCompleted Boolean         @default(false)
+  primaryColor        String          @default("#007bff")
+  secondaryColor      String          @default("#6c757d")
+  logoUrl             String?
+  bannerUrl           String?
+  bannerImages        Json?
+  welcomeTitle        String?
+  welcomeMessage      String?
+  contactPhone        String?
+  contactEmail        String?
+  contactAddress      String?
+  socialFacebook      String?
+  socialInstagram     String?
+  socialWhatsapp      String?
+  featuredCategoryIds Json?
+  featuredProductIds  Json?
+  stockBranchId       String?
+  lowStockThreshold   Int             @default(5)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  faviconUrl          String?
+  pageTitle           String?
+  tenant              Tenant          @relation(fields: [tenantId], references: [id])
+  stockBranch         Branch?         @relation(fields: [stockBranchId], references: [id])
+  shippingConfig      ShippingConfig?
+
+  @@index([subdomain])
+  @@map("online_catalogs")
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  tenantId        String
+  orderNumber     String
+  serie           String?
+  folio           String?
+  source          OrderSource
+  status          OrderStatus
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  customerAddress String
+  customerId      String?
+  subtotal        Decimal     @db.Decimal(10, 2)
+  tax             Decimal     @db.Decimal(10, 2)
+  total           Decimal     @db.Decimal(10, 2)
+  notes           String?
+  branchId        String?
+
+  // Dirección de envío denormalizada
+  shippingFirstName      String?
+  shippingLastName       String?
+  shippingPhone          String?
+  shippingStreet         String?
+  shippingNumberExterior String?
+  shippingNumberInterior String?
+  shippingColony         String?
+  shippingCity           String?
+  shippingState          String?
+  shippingPostalCode     String?
+  shippingReferences     String?
+
+  // Relación con venta
+  saleId String? @unique
+
+  // EnvioClick shipping
+  hasEnvioClickShipment Boolean @default(false)
+
+  // Fechas de cambio de estatus
+  pendingAt   DateTime?
+  confirmedAt DateTime?
+  preparingAt DateTime?
+  readyAt     DateTime?
+  deliveredAt DateTime?
+  cancelledAt DateTime?
+
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  auditLogs     AuditLog[]              @relation("OrderAuditLog")
+  orderItems    OrderItem[]
+  branch        Branch?                 @relation(fields: [branchId], references: [id])
+  customer      Customer?               @relation(fields: [customerId], references: [id])
+  tenant        Tenant                  @relation(fields: [tenantId], references: [id])
+  reviews       CustomerProductReview[]
+  sale          Sale?                   @relation(fields: [saleId], references: [id])
+  orderPayment  OrderPayment?
+  onlinePayment OnlinePayment?
+  shipments     OrderShipment[]
+
+  @@unique([tenantId, orderNumber])
+  @@index([branchId])
+  @@index([saleId])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  tenantId  String
+  orderId   String
+  productId String
+  qty       Decimal @db.Decimal(10, 3)
+  price     Decimal @db.Decimal(10, 2)
+  total     Decimal @db.Decimal(10, 2)
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+
+  @@map("order_items")
+}
+
+model OrderPayment {
+  id                    String             @id @default(uuid())
+  tenantId              String
+  orderId               String             @unique
+  customerId            String
+  saleId                String?            @unique
+  amount                Decimal            @db.Decimal(10, 2)
+  currency              String             @default("MXN")
+  status                OrderPaymentStatus @default(PENDING)
+  paymentMethod         String?
+  stripePaymentIntentId String?            @unique
+  stripeChargeId        String?
+  stripeCustomerId      String?
+  metadata              Json?
+  paidAt                DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  tenant                Tenant             @relation(fields: [tenantId], references: [id])
+  order                 Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customer              Customer           @relation(fields: [customerId], references: [id])
+  sale                  Sale?              @relation(fields: [saleId], references: [id])
+  onlinePayment         OnlinePayment?
+
+  @@index([tenantId, status])
+  @@index([customerId])
+  @@index([stripePaymentIntentId])
+  @@map("order_payments")
+}
+
+model OpsLog {
+  id        String        @id @default(uuid())
+  tenantId  String
+  opId      String
+  table     String
+  recordId  String
+  operation OperationType
+  appliedAt DateTime
+  tenant    Tenant        @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, opId])
+  @@map("ops_log")
+}
+
+model AuditLog {
+  id                String      @id @default(uuid())
+  tenantId          String
+  actorTenantUserId String?
+  action            String
+  entity            String
+  entityId          String
+  meta              Json
+  createdAt         DateTime    @default(now())
+  orderId           String?
+  productId         String?
+  actorTenantUser   TenantUser? @relation(fields: [actorTenantUserId], references: [id])
+  order             Order?      @relation("OrderAuditLog", fields: [orderId], references: [id])
+  product           Product?    @relation("ProductAuditLog", fields: [productId], references: [id])
+  tenant            Tenant      @relation(fields: [tenantId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([tenantId, entity, entityId])
+  @@index([actorTenantUserId])
+  @@index([createdAt])
+  @@map("audit_log")
+}
+
+model LoginCode {
+  id             String        @id @default(uuid())
+  type           AuthScope
+  code           String
+  email          String?
+  expiresAt      DateTime
+  consumedAt     DateTime?
+  userId         String?
+  tenantUserId   String?
+  customerAuthId String?
+  tenantUser     TenantUser?   @relation(fields: [tenantUserId], references: [id])
+  user           User?         @relation(fields: [userId], references: [id])
+  customerAuth   CustomerAuth? @relation(fields: [customerAuthId], references: [id])
+
+  @@unique([type, code])
+  @@index([expiresAt])
+  @@map("login_codes")
+}
+
+model SecurityKeyAttempt {
+  id             String    @id @default(uuid())
+  ipAddress      String
+  attemptCount   Int       @default(1)
+  firstAttemptAt DateTime  @default(now())
+  lastAttemptAt  DateTime  @default(now())
+  blockedUntil   DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([ipAddress])
+  @@index([ipAddress])
+  @@index([blockedUntil])
+  @@map("security_key_attempts")
+}
+
+model CodeVerificationAttempt {
+  id             String    @id @default(uuid())
+  ipAddress      String
+  email          String
+  attemptCount   Int       @default(1)
+  firstAttemptAt DateTime  @default(now())
+  lastAttemptAt  DateTime  @default(now())
+  blockedUntil   DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([ipAddress, email])
+  @@index([ipAddress])
+  @@index([email])
+  @@index([blockedUntil])
+  @@map("code_verification_attempts")
+}
+
+model Session {
+  id             String        @id @default(uuid())
+  scope          AuthScope
+  userId         String?
+  tenantUserId   String?
+  customerAuthId String?
+  browserId      String
+  secretHash     String
+  activeBranchId String?
+  createdAt      DateTime      @default(now())
+  lastUsedAt     DateTime      @default(now())
+  revokedAt      DateTime?
+  userAgent      String?
+  ip             String?
+  label          String?
+  isPersistent   Boolean       @default(false)
+  tenantUser     TenantUser?   @relation(fields: [tenantUserId], references: [id])
+  user           User?         @relation(fields: [userId], references: [id])
+  customerAuth   CustomerAuth? @relation(fields: [customerAuthId], references: [id])
+
+  @@index([browserId])
+  @@index([userId])
+  @@index([tenantUserId])
+  @@index([customerAuthId])
+  @@map("sessions")
+}
+
+enum BillingCycle {
+  MONTHLY
+  ANNUAL
+}
+
+enum LimitType {
+  NUMERIC
+  BOOLEAN
+  STRING
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
+enum BranchStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum SaleStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  CANCELED
+  RETURNED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  TRANSFER
+  OTHER
+}
+
+enum MovementType {
+  APERTURA
+  VENTA_EFECTIVO
+  VENTA_TARJETA
+  RETIRO
+  GASTO
+  INGRESO
+}
+
+enum CashboxSessionStatus {
+  OPEN
+  CLOSED
+}
+
+enum OperationType {
+  UPSERT
+  DELETE
+}
+
+enum AuthScope {
+  PLATFORM
+  TENANT
+  CATALOG
+}
+
+enum OrderSource {
+  ONLINE
+  POS
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+enum OrderPaymentStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum PurchaseStatus {
+  DRAFT
+  PENDING
+  RECEIVED
+  CANCELED
+  RETURNED
+}
+
+enum InvoiceStatus {
+  ACTIVE
+  CANCELLED
+  PENDING_CANCEL
+  PENDING_STAMP
+}
+
+// ============================================================================
+// BILLING / CFDI 4.0 MODELS
+// ============================================================================
+
+model TenantBillingConfig {
+  id          String          @id @default(uuid())
+  tenantId    String          @unique
+  isEnabled   Boolean         @default(false)
+  pacProvider String          @default("facturaloplus") // Proveedor PAC
+  pacApiKey   String? // API key del PAC (encriptada)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  tenant      Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  emitters    TenantEmitter[]
+
+  @@map("tenant_billing_configs")
+}
+
+model TenantEmitter {
+  id              String              @id @default(uuid())
+  tenantId        String
+  billingConfigId String
+  rfc             String
+  razonSocial     String
+  regimenFiscal   String // Clave SAT (601, 612, etc.)
+  domicilioFiscal String // CP 5 dígitos
+  correo          String?
+  nombreComercial String?
+  telefono        String?
+  cerPem          String? // Certificado en PEM (encriptado)
+  keyPem          String? // Llave privada en PEM PKCS8 (encriptado)
+  keyPassword     String? // Contraseña de la llave privada (encriptada) - requerida para cancelación
+  noCertificado   String? // 20 dígitos
+  certValidFrom   DateTime?
+  certValidTo     DateTime?
+  isActive        Boolean             @default(false)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  tenant          Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  billingConfig   TenantBillingConfig @relation(fields: [billingConfigId], references: [id], onDelete: Cascade)
+  invoices        Invoice[]
+
+  @@unique([tenantId, rfc])
+  @@index([tenantId, isActive])
+  @@map("tenant_emitters")
+}
+
+model Invoice {
+  id                  String               @id @default(uuid())
+  tenantId            String
+  emitterId           String
+  branchId            String
+  saleId              String?              @unique // Opcional: venta relacionada
+  uuid                String?              @unique // UUID del timbre fiscal (null si está pendiente de timbrado)
+  serie               String?
+  folio               String?
+  tipoComprobante     String // I, E, P, N, T
+  rfcReceptor         String
+  nombreReceptor      String
+  fecha               DateTime
+  lugarExpedicion     String
+  subtotal            Decimal              @db.Decimal(18, 6)
+  descuento           Decimal?             @db.Decimal(18, 6)
+  total               Decimal              @db.Decimal(18, 6)
+  moneda              String               @default("MXN")
+  tipoCambio          Decimal?             @db.Decimal(10, 6)
+  metodoPago          String?
+  formaPago           String?
+  condicionesPago     String?
+  exportacion         String?
+  totalConLetra       String?
+  xmlBase64           String? // XML timbrado (null si está pendiente de timbrado)
+  pdfBase64           String? // PDF generado (opcional)
+  qrCodeBase64        String?
+  selloDigital        String?
+  selloSAT            String?
+  cadenaOriginal      String?
+  noCertificadoEmisor String?
+  noCertificadoSAT    String?
+  fechaTimbrado       DateTime?
+  status              InvoiceStatus        @default(ACTIVE)
+  cancelledAt         DateTime?
+  cancelMotivo        String?
+  cancelAcuse         String? // XML del acuse de cancelación
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  tenant              Tenant               @relation(fields: [tenantId], references: [id])
+  emitter             TenantEmitter        @relation(fields: [emitterId], references: [id])
+  branch              Branch               @relation(fields: [branchId], references: [id])
+  sale                Sale?                @relation(fields: [saleId], references: [id])
+  receptor            InvoiceReceptor?
+  concepts            InvoiceConcept[]
+  relatedCfdis        InvoiceRelatedCfdi[]
+  globalData          InvoiceGlobalData?
+  stampConsumption    StampConsumption?
+
+  @@index([tenantId, uuid])
+  @@index([tenantId, rfcReceptor])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, branchId])
+  @@map("invoices")
+}
+
+model InvoiceTemplate {
+  id             String   @id @default(uuid())
+  tenantId       String
+  name           String
+  isDefault      Boolean  @default(false)
+  layoutVariant  String   @default("classic-vertical") // classic-vertical, corporate-color, two-columns, global-extended
+  primaryColor   String   @default("#000000")
+  logoUrl        String?
+  fontFamily     String   @default("Arial") // Arial, Times New Roman, Helvetica
+  fontSizeHeader Int      @default(14)
+  fontSizeBody   Int      @default(10)
+  textAlignment  String   @default("left") // left, center, right
+  config         Json? // Configuración adicional en JSON
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, isDefault])
+  @@index([tenantId])
+  @@map("invoice_templates")
+}
+
+enum TaxType {
+  TRASLADO
+  RETENCION
+}
+
+model InvoiceReceptor {
+  id              String   @id @default(uuid())
+  invoiceId       String   @unique
+  rfc             String
+  nombre          String
+  regimenFiscal   String
+  usoCFDI         String
+  domicilioFiscal String
+  calle           String?
+  numeroExterior  String?
+  numeroInterior  String?
+  colonia         String?
+  municipio       String?
+  estado          String?
+  codigoPostal    String?
+  pais            String?  @default("México")
+  correo          String?
+  telefono        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  invoice         Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+  @@map("invoice_receptors")
+}
+
+model InvoiceConcept {
+  id               String              @id @default(uuid())
+  invoiceId        String
+  position         Int                 @default(0)
+  claveProdServ    String
+  noIdentificacion String?
+  cantidad         Decimal             @db.Decimal(18, 6)
+  claveUnidad      String
+  unidad           String?
+  descripcion      String
+  valorUnitario    Decimal             @db.Decimal(18, 6)
+  importe          Decimal             @db.Decimal(18, 6)
+  descuento        Decimal?            @db.Decimal(18, 6)
+  objetoImp        String
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  invoice          Invoice             @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  taxes            InvoiceConceptTax[]
+
+  @@index([invoiceId, position])
+  @@map("invoice_concepts")
+}
+
+model InvoiceConceptTax {
+  id         String         @id @default(uuid())
+  conceptId  String
+  tipo       TaxType
+  base       Decimal        @db.Decimal(18, 6)
+  impuesto   String
+  tipoFactor String
+  tasaOCuota String?
+  importe    Decimal?       @db.Decimal(18, 6)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  concept    InvoiceConcept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@index([conceptId])
+  @@map("invoice_concept_taxes")
+}
+
+model InvoiceRelatedCfdi {
+  id           String   @id @default(uuid())
+  invoiceId    String
+  tipoRelacion String
+  uuid         String
+  createdAt    DateTime @default(now())
+  invoice      Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+  @@map("invoice_related_cfdis")
+}
+
+model InvoiceGlobalData {
+  id           String   @id @default(uuid())
+  invoiceId    String   @unique
+  periodicidad String
+  meses        String
+  anio         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  invoice      Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+  @@map("invoice_global_data")
+}
+
+// ============================================================================
+// FOLIO SERIES SYSTEM
+// ============================================================================
+
+model FolioSeries {
+  id            String      @id @default(uuid())
+  tenantId      String
+  branchId      String?
+  module        FolioModule
+  serie         String
+  currentNumber Int         @default(0)
+  isPreferred   Boolean     @default(false)
+  isActive      Boolean     @default(true)
+  description   String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  tenant        Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  branch        Branch?     @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, branchId, module, serie])
+  @@index([tenantId, module, isPreferred])
+  @@index([tenantId, branchId, module])
+  @@map("folio_series")
+}
+
+enum FolioModule {
+  SALES
+  INVOICES
+  PURCHASES
+  ORDERS
+}
+
+// ============================================================================
+// ERROR LOGGING SYSTEM
+// ============================================================================
+
+model ErrorLog {
+  id        String        @id @default(uuid())
+  tenantId  String?
+  errorType String // 'EMAIL', 'API', 'BACKEND', 'FRONTEND', 'LOGIN', etc.
+  severity  ErrorSeverity
+  message   String
+  stack     String?
+  userEmail String?
+  userAgent String?
+  ip        String?
+  url       String?
+  method    String?
+  metadata  Json? // Información adicional estructurada
+  createdAt DateTime      @default(now())
+  tenant    Tenant?       @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([errorType])
+  @@index([severity])
+  @@index([createdAt])
+  @@index([userEmail])
+  @@map("error_logs")
+}
+
+// ============================================================================
+// STAMP CREDITS SYSTEM
+// ============================================================================
+
+// Catálogo de paquetes de timbres disponibles para compra
+model StampPackage {
+  id            String        @id @default(uuid())
+  name          String // "Paquete de 100 timbres"
+  quantity      Int // Cantidad de timbres
+  price         Decimal       @db.Decimal(10, 2)
+  stripePriceId String?       @unique // ID del precio en Stripe
+  isActive      Boolean       @default(true)
+  displayOrder  Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  credits       StampCredit[]
+
+  @@index([isActive, displayOrder])
+  @@map("stamp_packages")
+}
+
+// Créditos de timbres comprados por cada tenant
+model StampCredit {
+  id              String            @id @default(uuid())
+  tenantId        String
+  packageId       String? // Referencia al paquete comprado
+  quantity        Int // Cantidad inicial de timbres
+  used            Int               @default(0) // Timbres ya consumidos
+  purchasedAt     DateTime          @default(now())
+  stripePaymentId String?           @unique // ID del pago en Stripe
+  status          StampCreditStatus @default(ACTIVE)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  tenant       Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  package      StampPackage?      @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  consumptions StampConsumption[]
+
+  @@index([tenantId, status])
+  @@index([tenantId, purchasedAt])
+  @@map("stamp_credits")
+}
+
+enum StampCreditStatus {
+  ACTIVE
+  EXHAUSTED
+  CANCELLED
+}
+
+// Registro de cada timbre consumido
+model StampConsumption {
+  id          String      @id @default(uuid())
+  tenantId    String
+  invoiceId   String      @unique // Factura timbrada
+  creditId    String? // Si fue de un paquete (null = del plan)
+  consumedAt  DateTime    @default(now())
+  periodMonth Int // 1-12
+  periodYear  Int
+  source      StampSource
+
+  tenant  Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  invoice Invoice      @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+  credit  StampCredit? @relation(fields: [creditId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, invoiceId])
+  @@index([tenantId, periodYear, periodMonth])
+  @@index([creditId])
+  @@map("stamp_consumptions")
+}
+
+enum StampSource {
+  PLAN // Del límite mensual del plan
+  PURCHASED // De paquete comprado
+}
+
+enum ErrorSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+// ============================================================================
+// SUPPORT TICKETS SYSTEM
+// ============================================================================
+
+model SupportTicket {
+  id          String                  @id @default(uuid())
+  tenantId    String
+  userId      String?
+  module      String
+  screen      String?
+  operation   String?
+  subject     String
+  description String
+  imageUrl    String?
+  status      TicketStatus            @default(OPEN)
+  priority    TicketPriority          @default(MEDIUM)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  tenant      Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user        TenantUser?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  responses   SupportTicketResponse[]
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("support_tickets")
+}
+
+model SupportTicketResponse {
+  id          String        @id @default(uuid())
+  ticketId    String
+  userId      String? // null si es respuesta del admin
+  adminUserId String? // ID del superadmin que respondió
+  message     String
+  imageUrl    String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user        TenantUser?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("support_ticket_responses")
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+// ============================================================================
+// CUSTOMER AUTH & ONLINE CATALOG MODELS
+// ============================================================================
+
+model CustomerAuth {
+  id          String      @id @default(uuid())
+  customerId  String      @unique
+  status      UserStatus  @default(ACTIVE)
+  lastLoginAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  customer    Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  sessions    Session[]
+  loginCodes  LoginCode[]
+
+  @@map("customer_auth")
+}
+
+model CustomerAddress {
+  id             String   @id @default(uuid())
+  customerId     String
+  label          String
+  firstName      String
+  lastName       String
+  phone          String?
+  street         String
+  numberExterior String?
+  numberInterior String?
+  colony         String?
+  city           String
+  state          String
+  postalCode     String
+  references     String?
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@map("customer_addresses")
+}
+
+model CustomerProductFavorite {
+  id         String   @id @default(uuid())
+  customerId String
+  productId  String
+  createdAt  DateTime @default(now())
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, productId])
+  @@index([customerId])
+  @@map("customer_product_favorites")
+}
+
+model CustomerProductReview {
+  id         String       @id @default(uuid())
+  customerId String
+  productId  String
+  orderId    String?
+  rating     Int
+  title      String?
+  comment    String?
+  isVerified Boolean      @default(false)
+  status     ReviewStatus @default(PENDING)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  customer   Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product    Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  order      Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@unique([customerId, productId])
+  @@index([productId])
+  @@map("customer_product_reviews")
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model CustomerCreditAccount {
+  id          String   @id @default(uuid())
+  customerId  String   @unique
+  creditLimit Decimal  @default(0) @db.Decimal(10, 2)
+  balance     Decimal  @default(0) @db.Decimal(10, 2)
+  isActive    Boolean  @default(true)
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  customer     Customer                    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  transactions CustomerCreditTransaction[]
+
+  @@map("customer_credit_accounts")
+}
+
+model CustomerCreditTransaction {
+  id              String                @id @default(uuid())
+  creditAccountId String
+  type            CreditTransactionType
+  amount          Decimal               @db.Decimal(10, 2)
+  description     String
+  reference       String? // Referencia a venta, pago, etc.
+  referenceId     String? // ID de la venta, pago, etc.
+  balanceBefore   Decimal               @db.Decimal(10, 2)
+  balanceAfter    Decimal               @db.Decimal(10, 2)
+  createdAt       DateTime              @default(now())
+  createdByUserId String? // Usuario que creó la transacción
+
+  creditAccount CustomerCreditAccount @relation(fields: [creditAccountId], references: [id], onDelete: Cascade)
+  createdBy     TenantUser?           @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([creditAccountId])
+  @@index([createdAt])
+  @@map("customer_credit_transactions")
+}
+
+enum CustomerActivityType {
+  PRODUCT_VIEWED
+  PRODUCT_ADDED_TO_CART
+  PRODUCT_REMOVED_FROM_CART
+  SEARCH_PERFORMED
+}
+
+model CustomerActivity {
+  id           String               @id @default(uuid())
+  customerId   String
+  activityType CustomerActivityType
+  productId    String?
+  searchTerm   String?
+  metadata     Json? // Datos adicionales (cantidad, precio, etc.)
+  count        Int                  @default(1) // Para actividades agregadas
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product  Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([customerId, activityType, createdAt])
+  @@index([customerId, productId, activityType])
+  @@map("customer_activities")
+}
+
+enum CreditTransactionType {
+  CHARGE // Cargo (venta a crédito)
+  PAYMENT // Pago/Abono
+  ADJUSTMENT // Ajuste manual
+  REFUND // Reembolso
+}
+
+// ============================================================================
+// STRIPE CONNECT & ONLINE PAYMENTS
+// ============================================================================
+
+model StripeConnectAccount {
+  id                  String               @id @default(uuid())
+  tenantId            String               @unique
+  stripeAccountId     String               @unique
+  accountStatus       ConnectAccountStatus @default(PENDING)
+  chargesEnabled      Boolean              @default(false)
+  payoutsEnabled      Boolean              @default(false)
+  detailsSubmitted    Boolean              @default(false)
+  onboardingCompleted Boolean              @default(false)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  tenant              Tenant               @relation(fields: [tenantId], references: [id])
+
+  @@map("stripe_connect_accounts")
+}
+
+model OnlinePayment {
+  id                    String  @id @default(uuid())
+  tenantId              String
+  orderId               String? @unique // Opcional: puede ser null temporalmente si el pedido falla
+  orderPaymentId        String? @unique
+  stripePaymentIntentId String  @unique
+  stripeChargeId        String?
+
+  // Montos
+  subtotal     Decimal @db.Decimal(10, 2)
+  tax          Decimal @db.Decimal(10, 2)
+  shippingCost Decimal @default(0) @db.Decimal(10, 2)
+  productTotal Decimal @db.Decimal(10, 2)
+
+  // Comisiones
+  stripeFee   Decimal @db.Decimal(10, 2)
+  platformFee Decimal @db.Decimal(10, 2)
+  totalFees   Decimal @db.Decimal(10, 2)
+
+  // Totales
+  amountCharged    Decimal @db.Decimal(10, 2)
+  amountToTransfer Decimal @db.Decimal(10, 2)
+
+  // Estado
+  paymentStatus    OnlinePaymentStatus @default(PENDING)
+  transferStatus   TransferStatus      @default(PENDING)
+  stripeTransferId String?
+  transferredAt    DateTime?
+
+  // Reembolso
+  refundStatus   RefundStatus?
+  refundAmount   Decimal?      @db.Decimal(10, 2)
+  stripeRefundId String?
+  refundedAt     DateTime?
+  refundReason   String?
+
+  // Datos del pedido guardados en caso de fallo (JSON)
+  orderDataJson Json? // Guarda orderData completo para recuperación
+
+  currency  String    @default("MXN")
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  tenant       Tenant        @relation(fields: [tenantId], references: [id])
+  order        Order?        @relation(fields: [orderId], references: [id])
+  orderPayment OrderPayment? @relation(fields: [orderPaymentId], references: [id])
+
+  @@index([tenantId, paymentStatus])
+  @@index([tenantId, transferStatus])
+  @@index([stripePaymentIntentId])
+  @@index([tenantId, orderId]) // Para buscar pagos sin pedido
+  @@map("online_payments")
+}
+
+model PlatformConfig {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("platform_config")
+}
+
+enum ConnectAccountStatus {
+  PENDING
+  ONBOARDING
+  ACTIVE
+  RESTRICTED
+  DISABLED
+}
+
+enum OnlinePaymentStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELED
+}
+
+enum TransferStatus {
+  PENDING
+  SCHEDULED
+  COMPLETED
+  FAILED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+// ============================================================================
+// ENVIOCLICK SHIPPING MODELS
+// ============================================================================
+
+model ShippingConfig {
+  id                  String        @id @default(uuid())
+  tenantId            String        @unique
+  isEnabled           Boolean       @default(false)
+  pickupCompany       String?
+  pickupRfc           String?
+  pickupFirstName     String?
+  pickupLastName      String?
+  pickupEmail         String?
+  pickupPhone         String?
+  pickupStreet        String?
+  pickupNumber        String?
+  pickupIntNumber     String?
+  pickupSuburb        String?
+  pickupCity          String?
+  pickupState         String?
+  pickupZipCode       String?
+  pickupReferences    String?
+  pickupCrossStreet   String?
+  // Días disponibles para recolección (0=Domingo, 1=Lunes, ..., 6=Sábado)
+  pickupAvailableDays Int[]         @default([1, 2, 3, 4, 5]) // Por defecto: Lunes a Viernes
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  onlineCatalog       OnlineCatalog @relation(fields: [tenantId], references: [tenantId])
+  boxes               ShippingBox[]
+
+  @@map("shipping_configs")
+}
+
+model ShippingBox {
+  id               String          @id @default(uuid())
+  shippingConfigId String
+  name             String
+  weight           Decimal         @db.Decimal(10, 3) // Peso máximo soportado en kg
+  length           Decimal         @db.Decimal(10, 2) // cm
+  height           Decimal         @db.Decimal(10, 2) // cm
+  width            Decimal         @db.Decimal(10, 2) // cm
+  isActive         Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  shippingConfig   ShippingConfig  @relation(fields: [shippingConfigId], references: [id], onDelete: Cascade)
+  orderShipments   OrderShipment[]
+
+  @@map("shipping_boxes")
+}
+
+model OrderShipment {
+  id                  String         @id @default(uuid())
+  orderId             String
+  boxId               String?
+  envioClickOrderId   String? // idOrder de EnvioClick
+  idRate              String? // idRate seleccionado en cotización
+  myShipmentRef       String? // Referencia interna
+  trackingCode        String? // tracker de EnvioClick
+  carrier             String? // ESTAFETA, FEDEX, etc
+  carrierProduct      String? // Express, Económico, etc
+  status              ShipmentStatus @default(PENDING_PICKUP)
+  guideUrl            String? // URL pública de la guía
+  guidePdf            String? // Base64 del PDF (opcional)
+  shippingCost        Decimal        @db.Decimal(10, 2)
+  deliveryDays        Int?
+  events              Json? // Array de eventos del webhook
+  scheduledPickupDate DateTime? // Fecha programada de recolección (viene en la respuesta de createShipment)
+  realPickupDate      DateTime? // Fecha real de recolección (viene del webhook)
+  arrivalDate         DateTime? // Fecha estimada de llegada/entrega
+  realDeliveryDate    DateTime?
+  errorMessage        String? // Mensaje de error si falló la creación
+  retryCount          Int            @default(0) // Número de intentos de creación
+  lastRetryAt         DateTime? // Última vez que se intentó crear
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  order               Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  box                 ShippingBox?   @relation(fields: [boxId], references: [id])
+
+  @@index([orderId])
+  @@index([trackingCode])
+  @@index([envioClickOrderId])
+  @@map("order_shipments")
+}
+
+enum ShipmentStatus {
+  PENDING_PICKUP // Pendiente de Recolección
+  IN_TRANSIT // En tránsito
+  OUT_FOR_DELIVERY // En camino de entrega
+  DELIVERED // Entregado
+  INCIDENCE // Incidencia
+  CANCELLED // Cancelado
+  RETURNED // Devuelto
+  FAILED // Falló la creación de la guía
+  PENDING_RETRY // Pendiente de reintento
+}

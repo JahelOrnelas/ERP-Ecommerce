@@ -1,0 +1,179 @@
+.container {
+  padding: 1.5rem;
+}
+
+.priceListItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.priceListItem:last-child {
+  border-bottom: none;
+}
+
+.priceListInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.priceListMain {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.priceListName {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  flex-wrap: wrap;
+}
+
+.priceListMeta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.priceListMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+.statusBadge.active {
+  background: var(--md-success-100);
+  color: var(--md-success-700);
+  border-color: var(--md-success-200);
+}
+
+.statusBadge.inactive {
+  background: var(--md-warning-100);
+  color: var(--md-warning-700);
+  border-color: var(--md-warning-200);
+}
+
+.defaultBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--md-primary-100);
+  color: var(--md-primary-700);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--md-primary-200);
+  transition: all 0.2s ease;
+}
+
+.defaultBadge:hover {
+  background: var(--md-primary-200);
+  color: var(--md-primary-800);
+  transform: translateY(-1px);
+}
+
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  background-color: var(--md-card-background);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.actionButton:hover:not(:disabled) {
+  background-color: var(--md-primary-100);
+  color: var(--md-primary-700);
+  border-color: var(--md-primary-300);
+  transform: translateY(-1px);
+}
+
+.actionButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.actionButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: var(--md-button-secondary);
+  border-color: var(--md-input-border);
+}
+
+.activeIcon {
+  color: var(--md-success-600);
+}
+
+.inactiveIcon {
+  color: var(--md-warning-600);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .priceListMain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .priceListInfo {
+    width: 100%;
+  }
+
+  .actions {
+    gap: 0.5rem;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .actionButton {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .priceListName {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .priceListName {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,242 @@
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  min-height: 48px;
+  border-radius: var(--md-radius-medium);
+  background: var(--md-card-background);
+}
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex: 1;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabWrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.tabWrapper[data-active="true"] {
+  z-index: 1;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--md-spacing-sm) calc(var(--md-spacing-lg) * 1.1) var(--md-spacing-sm) calc(var(--md-spacing-lg) * 0.85);
+  min-width: 150px;
+  background: color-mix(in srgb, var(--md-surface-200) 70%, var(--md-card-background));
+  border: none;
+  color: var(--md-text-secondary);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+  cursor: pointer;
+  transition: background var(--md-duration-short3) var(--md-transition-standard),
+    color var(--md-duration-short3) var(--md-transition-standard);
+}
+
+.tabWrapper:first-child .tab {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+  border-top-left-radius: var(--md-radius-large);
+  border-bottom-left-radius: var(--md-radius-large);
+}
+
+.tabWrapper:last-child .tab {
+  border-top-right-radius: var(--md-radius-large);
+  border-bottom-right-radius: var(--md-radius-large);
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 12px;
+  right: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--md-primary-400) 35%, transparent),
+      color-mix(in srgb, var(--md-primary-600) 85%, transparent));
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: center;
+  transition: opacity var(--md-duration-short3) var(--md-transition-standard),
+    transform var(--md-duration-short3) var(--md-transition-standard);
+  pointer-events: none;
+}
+
+.tab:hover {
+  background: color-mix(in srgb, var(--md-surface-300) 80%, var(--md-card-background));
+  color: var(--md-primary-600);
+}
+
+.tab:hover::before {
+  opacity: 0.35;
+  transform: scaleX(0.7);
+}
+
+.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--md-primary-500) 65%, var(--md-surface-200)),
+      color-mix(in srgb, var(--md-primary-600) 85%, var(--md-surface-200)));
+  color: var(--md-text-on-primary);
+}
+
+.active .ticketMeta {
+  color: color-mix(in srgb, var(--md-text-on-primary) 70%, transparent);
+}
+
+.active::before {
+  opacity: 1;
+  transform: scaleX(1);
+  bottom: -4px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--md-primary-500) 60%, transparent);
+}
+
+.ticketNumber {
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--md-primary-700) 70%, var(--md-text-secondary));
+  max-width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active .ticketNumber {
+  color: var(--md-text-on-primary);
+}
+
+.ticketMeta {
+  font-size: 11px;
+  color: var(--md-text-tertiary);
+}
+
+.empty {
+  color: var(--md-text-secondary);
+  font-size: 14px;
+  font-style: italic;
+  padding: var(--md-spacing-xs) var(--md-spacing-md);
+}
+
+.actionButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: 0 var(--md-spacing-sm);
+  border-right: 1px solid var(--md-divider);
+  margin-right: var(--md-spacing-xs);
+  align-self: stretch;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--md-spacing-xs) * 0.5);
+  background: transparent;
+  color: var(--md-text-secondary);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--md-duration-short3) var(--md-transition-standard),
+    border-color var(--md-duration-short3) var(--md-transition-standard),
+    color var(--md-duration-short3) var(--md-transition-standard);
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+.actionButton:hover {
+  background: var(--md-surface-100);
+  border-color: var(--md-primary-300);
+  color: var(--md-primary-600);
+}
+
+.actionButton:active {
+  background: var(--md-surface-200);
+  transform: none;
+}
+
+.newTicketButton {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--md-spacing-xs) * 0.5);
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: 0 var(--md-radius-medium) var(--md-radius-medium) 0;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--md-duration-short3) var(--md-transition-standard),
+    color var(--md-duration-short3) var(--md-transition-standard);
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+.newTicketButton:hover {
+  background: var(--md-primary-600);
+  color: var(--md-text-on-primary);
+}
+
+.newTicketButton:active {
+  background: var(--md-primary-700);
+  transform: none;
+}
+
+.removeButton {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in srgb, var(--md-text-secondary) 80%, transparent);
+  cursor: pointer;
+  transition: background var(--md-duration-short3) var(--md-transition-standard),
+    color var(--md-duration-short3) var(--md-transition-standard),
+    transform var(--md-duration-short3) var(--md-transition-standard);
+}
+
+.removeButton:hover {
+  background: color-mix(in srgb, var(--md-text-secondary) 10%, transparent);
+  color: var(--md-text-secondary);
+  transform: scale(1.05);
+}
+
+.removeButton:active {
+  transform: scale(0.95);
+}
+
+.removeButtonActive {
+  color: color-mix(in srgb, var(--md-text-on-primary) 85%, transparent);
+}
+
+.tabWrapper[data-active="true"] .removeButton {
+  color: color-mix(in srgb, var(--md-text-on-primary) 65%, transparent);
+}
+
+.tabWrapper[data-active="true"] .removeButton:hover {
+  background: color-mix(in srgb, var(--md-text-on-primary) 20%, transparent);
+  color: var(--md-text-on-primary);
+}

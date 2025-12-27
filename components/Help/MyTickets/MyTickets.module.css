@@ -1,0 +1,406 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--md-spacing-lg);
+  background: var(--md-background-secondary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background: none;
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-small);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.backButton:hover {
+  background: var(--md-surface-50);
+  border-color: var(--md-primary-500);
+  color: var(--md-primary-600);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+}
+
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-xxl);
+  min-height: 400px;
+  text-align: center;
+}
+
+.loader {
+  animation: spin 1s linear infinite;
+  color: var(--md-primary-500);
+  margin-bottom: var(--md-spacing-md);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorContainer p {
+  color: var(--md-error-600);
+  margin-bottom: var(--md-spacing-md);
+}
+
+.retryButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  background: var(--md-primary-500);
+  color: white;
+  border: none;
+  border-radius: var(--md-radius-medium);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.retryButton:hover {
+  background: var(--md-primary-600);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-xxl);
+  min-height: 400px;
+  text-align: center;
+  color: var(--md-text-secondary);
+}
+
+.emptyState svg {
+  margin-bottom: var(--md-spacing-md);
+  opacity: 0.5;
+}
+
+.emptySubtext {
+  font-size: 0.875rem;
+  margin-top: var(--md-spacing-xs);
+  opacity: 0.7;
+}
+
+.ticketsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.ticketItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-medium);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.ticketItem:hover {
+  border-color: var(--md-primary-500);
+  box-shadow: var(--md-elevation-1);
+}
+
+.ticketItemContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketItemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.ticketItemSubject {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticketItemMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-md);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.ticketItemModule {
+  padding: 2px var(--md-spacing-xs);
+  background: var(--md-surface-50);
+  border-radius: var(--md-radius-small);
+  font-size: 0.75rem;
+}
+
+.ticketItemDate {
+  flex: 1;
+}
+
+.ticketItemResponses {
+  color: var(--md-primary-600);
+  font-weight: 500;
+}
+
+.ticketItemArrow {
+  color: var(--md-text-secondary);
+  flex-shrink: 0;
+}
+
+/* Status Badges */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xxs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: var(--md-radius-small);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusOpen {
+  background: var(--md-warning-50);
+  color: var(--md-warning-700);
+  border: 1px solid var(--md-warning-200);
+}
+
+.statusInProgress {
+  background: var(--md-info-50);
+  color: var(--md-info-700);
+  border: 1px solid var(--md-info-200);
+}
+
+.statusResolved {
+  background: var(--md-success-50);
+  color: var(--md-success-700);
+  border: 1px solid var(--md-success-200);
+}
+
+.statusClosed {
+  background: var(--md-surface-100);
+  color: var(--md-text-secondary);
+  border: 1px solid var(--md-divider);
+}
+
+/* Priority Badges */
+.priorityBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--md-spacing-xs);
+  border-radius: var(--md-radius-small);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.priorityLow {
+  background: var(--md-surface-100);
+  color: var(--md-text-secondary);
+}
+
+.priorityMedium {
+  background: var(--md-info-50);
+  color: var(--md-info-700);
+}
+
+.priorityHigh {
+  background: var(--md-warning-50);
+  color: var(--md-warning-700);
+}
+
+.priorityUrgent {
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+}
+
+/* Ticket Details */
+.ticketDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-lg);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ticketHeader {
+  padding: var(--md-spacing-lg);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-medium);
+}
+
+.ticketHeaderTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-md);
+}
+
+.ticketSubject {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+  flex: 1;
+}
+
+.ticketMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  flex-shrink: 0;
+}
+
+.ticketInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-md);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.ticketInfoItem {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.ticketInfoItem strong {
+  color: var(--md-text-primary);
+}
+
+/* Conversation */
+.conversation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-lg);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-medium);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-md);
+  background: var(--md-surface-50);
+  border-radius: var(--md-radius-medium);
+}
+
+.messageAdmin {
+  background: var(--md-primary-50);
+  border-left: 3px solid var(--md-primary-500);
+}
+
+.messageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.messageAuthor {
+  font-weight: 600;
+  color: var(--md-text-primary);
+  font-size: 0.875rem;
+}
+
+.messageDate {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+}
+
+.messageContent {
+  color: var(--md-text-primary);
+  line-height: 1.6;
+}
+
+.messageContent p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.messageImage {
+  margin-top: var(--md-spacing-md);
+  border-radius: var(--md-radius-small);
+  overflow: hidden;
+  max-width: 400px;
+}
+
+.messageImage img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Dark Theme */
+[data-theme="dark"] .statusOpen {
+  background: rgba(255, 193, 7, 0.1);
+  color: var(--md-warning-400);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+[data-theme="dark"] .statusInProgress {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--md-info-400);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .statusResolved {
+  background: rgba(76, 175, 80, 0.1);
+  color: var(--md-success-400);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+[data-theme="dark"] .statusClosed {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--md-text-secondary);
+  border-color: var(--md-divider);
+}
+
+[data-theme="dark"] .messageAdmin {
+  background: rgba(14, 165, 233, 0.1);
+  border-left-color: var(--md-primary-500);
+}

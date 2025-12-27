@@ -1,0 +1,17 @@
+/**
+ * Estilos para PermissionGate
+ * Este componente normalmente no requiere estilos,
+ * ya que actúa como un wrapper invisible.
+ */
+
+/* Clase base - puede ser usada para debugging */
+.permissionGate {
+  /* Sin estilos por defecto */
+}
+
+/* Estilo opcional para fallback */
+.fallback {
+  padding: 1rem;
+  color: var(--text-secondary, #666);
+  font-size: 0.875rem;
+}

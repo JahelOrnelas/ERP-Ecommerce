@@ -1,0 +1,164 @@
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid;
+  background: var(--md-background-primary, #fff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card.success {
+  border-color: var(--md-success-500, #4caf50);
+  background: linear-gradient(135deg, var(--md-success-50, #e8f5e9) 0%, var(--md-background-primary, #fff) 100%);
+}
+
+.card.warning {
+  border-color: var(--md-warning-500, #ff9800);
+  background: linear-gradient(135deg, var(--md-warning-50, #fff3e0) 0%, var(--md-background-primary, #fff) 100%);
+}
+
+.card.error {
+  border-color: var(--md-error-500, #f44336);
+  background: linear-gradient(135deg, var(--md-error-50, #ffebee) 0%, var(--md-background-primary, #fff) 100%);
+}
+
+.card.info {
+  border-color: var(--md-primary-500, #2196f3);
+  background: linear-gradient(135deg, var(--md-primary-50, #e3f2fd) 0%, var(--md-background-primary, #fff) 100%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.statusSection {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--md-background-primary, #fff);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card.success .iconWrapper {
+  color: var(--md-success-700, #2e7d32);
+}
+
+.card.warning .iconWrapper {
+  color: var(--md-warning-700, #e65100);
+}
+
+.card.error .iconWrapper {
+  color: var(--md-error-700, #c62828);
+}
+
+.card.info .iconWrapper {
+  color: var(--md-primary-700, #1976d2);
+}
+
+.statusInfo {
+  flex: 1;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary, #333);
+}
+
+.statusText {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary, #666);
+  font-weight: 500;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.toggle input[type="checkbox"] {
+  width: 40px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.toggleLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary, #333);
+}
+
+.emitterInfo {
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--md-background-secondary, #f5f5f5);
+  border-radius: 6px;
+}
+
+.emitterRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.emitterLabel {
+  font-weight: 500;
+  color: var(--md-text-secondary, #666);
+  font-size: 0.875rem;
+}
+
+.emitterValue {
+  color: var(--md-text-primary, #333);
+  font-size: 0.875rem;
+  font-family: monospace;
+}
+
+.certificateSection {
+  margin-top: 16px;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.configureButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--md-primary-500, #2196f3);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.configureButton:hover {
+  background: var(--md-primary-600, #1976d2);
+}
+
+.configureButton:active {
+  background: var(--md-primary-700, #1565c0);
+}
+

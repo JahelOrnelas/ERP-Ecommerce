@@ -1,0 +1,355 @@
+/* Wrapper principal */
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Container del select */
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  background: var(--md-input-background);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  cursor: pointer;
+}
+
+.container:hover {
+  border-color: var(--md-text-secondary);
+}
+
+.container.focused {
+  border-color: var(--md-primary-500);
+  border-width: 2px;
+  box-shadow: 0 0 0 3px var(--md-primary-100);
+}
+
+.container.error {
+  border-color: var(--md-error-500);
+}
+
+.container.error.focused {
+  box-shadow: 0 0 0 3px var(--md-error-100);
+}
+
+.container.disabled {
+  background: var(--md-disabled-background);
+  border-color: var(--md-disabled-border);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Botón del select */
+.selectButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-spacing-sm);
+  padding: 16px var(--md-spacing-md) 8px;
+  min-height: 56px;
+  width: 100%;
+}
+
+/* Container de búsqueda */
+.searchContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  position: relative;
+}
+
+.searchIcon {
+  color: var(--md-text-secondary);
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--md-text-primary);
+  font-size: 14px;
+  padding: 0;
+  width: 100%;
+}
+
+.searchInput::placeholder {
+  color: var(--md-text-secondary);
+}
+
+.searchInput:disabled {
+  cursor: not-allowed;
+}
+
+/* Valores seleccionados */
+.selectedValues {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.placeholder {
+  color: var(--md-text-secondary);
+  font-size: 14px;
+}
+
+.loadingText {
+  color: var(--md-text-secondary);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-xs);
+  width: 100%;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--md-primary-100);
+  color: var(--md-primary-700);
+  padding: 4px 8px;
+  border-radius: var(--md-radius-small);
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--md-primary-700);
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--md-radius-small);
+  transition: all var(--md-duration-short) var(--md-transition-standard);
+}
+
+.tagRemove:hover {
+  background: var(--md-primary-200);
+}
+
+.tagRemove:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Actions (clear) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  flex-shrink: 0;
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--md-radius-small);
+  transition: all var(--md-duration-short) var(--md-transition-standard);
+}
+
+.clearButton:hover {
+  background: var(--md-button-secondary-hover);
+  color: var(--md-text-primary);
+}
+
+/* Label flotante */
+.label {
+  position: absolute;
+  left: 12px;
+  top: 18px;
+  font-size: 14px;
+  color: var(--md-text-secondary);
+  pointer-events: none;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  background: var(--md-input-background);
+  padding: 0 4px;
+}
+
+.labelFloating {
+  top: -8px;
+  font-size: 12px;
+  color: var(--md-primary-500);
+}
+
+.container.focused .labelFloating {
+  color: var(--md-primary-500);
+}
+
+.labelError {
+  color: var(--md-error-500);
+}
+
+.container.error.focused .labelFloating {
+  color: var(--md-error-500);
+}
+
+.labelDisabled {
+  color: var(--md-disabled-text);
+}
+
+.required {
+  color: var(--md-error-500);
+  margin-left: 2px;
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--md-background-primary);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  box-shadow: var(--md-elevation-8);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: slideDown var(--md-duration-medium1) var(--md-transition-deceleration);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Opciones */
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  cursor: pointer;
+  transition: background-color var(--md-duration-short) var(--md-transition-standard);
+  user-select: none;
+}
+
+.option:hover {
+  background: var(--md-button-secondary-hover);
+}
+
+.optionSelected {
+  background: var(--md-primary-50);
+}
+
+.optionSelected:hover {
+  background: var(--md-primary-100);
+}
+
+.optionCheckbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--md-primary-500);
+  border-radius: 4px;
+  background: var(--md-background-primary);
+  flex-shrink: 0;
+  transition: all var(--md-duration-short) var(--md-transition-standard);
+}
+
+.optionSelected .optionCheckbox {
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+}
+
+.optionContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionLabel {
+  font-size: 14px;
+  color: var(--md-text-primary);
+  font-weight: 500;
+}
+
+.optionSubLabel {
+  font-size: 12px;
+  color: var(--md-text-secondary);
+}
+
+.noOptions {
+  padding: var(--md-spacing-md);
+  text-align: center;
+  color: var(--md-text-secondary);
+  font-size: 14px;
+}
+
+/* Helper text */
+.helperText {
+  margin-top: var(--md-spacing-xs);
+  font-size: 12px;
+  color: var(--md-text-secondary);
+}
+
+.helperError {
+  color: var(--md-error-500);
+}
+
+/* Scrollbar personalizado */
+.dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dropdown::-webkit-scrollbar-track {
+  background: var(--md-background-secondary);
+  border-radius: var(--md-radius-small);
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+  background: var(--md-text-tertiary);
+  border-radius: var(--md-radius-small);
+}
+
+.dropdown::-webkit-scrollbar-thumb:hover {
+  background: var(--md-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dropdown {
+    max-height: 200px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 3px 6px;
+    max-width: 150px;
+  }
+}
+

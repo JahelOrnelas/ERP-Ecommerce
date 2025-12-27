@@ -1,0 +1,37 @@
+.actionsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-large);
+  margin-bottom: var(--md-spacing-lg);
+  flex-wrap: wrap;
+}
+
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .actionsBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actionsGroup {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .actionsGroup button {
+    flex: 1;
+  }
+}
+

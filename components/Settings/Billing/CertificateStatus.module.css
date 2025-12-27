@@ -1,0 +1,87 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--md-background-secondary, #f5f5f5);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.statusBadge.valid {
+  background: var(--md-success-50, #e8f5e9);
+  color: var(--md-success-700, #2e7d32);
+}
+
+.statusBadge.expiring {
+  background: var(--md-warning-50, #fff3e0);
+  color: var(--md-warning-700, #e65100);
+}
+
+.statusBadge.expired {
+  background: var(--md-error-50, #ffebee);
+  color: var(--md-error-700, #c62828);
+}
+
+.iconSuccess {
+  color: var(--md-success-700, #2e7d32);
+}
+
+.iconWarning {
+  color: var(--md-warning-700, #e65100);
+}
+
+.iconError {
+  color: var(--md-error-700, #c62828);
+}
+
+.statusText {
+  font-weight: 500;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--md-background-secondary, #f5f5f5);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.detailRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detailLabel {
+  font-weight: 500;
+  color: var(--md-text-secondary, #666);
+  min-width: 140px;
+}
+
+.detailValue {
+  color: var(--md-text-primary, #333);
+  font-family: monospace;
+}
+
+.daysRemaining {
+  color: var(--md-text-secondary, #666);
+  font-style: italic;
+  font-family: inherit;
+}
+
+.detailText {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary, #666);
+  margin: 0;
+}
+

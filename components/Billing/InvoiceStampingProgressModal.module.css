@@ -1,0 +1,292 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10003;
+  padding: var(--md-spacing-lg);
+}
+
+.modalContent {
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-large);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: modalEnter 0.2s ease-out;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-border-color);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--md-text-secondary);
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  background: var(--md-surface-200);
+  color: var(--md-text-primary);
+}
+
+.modalBody {
+  padding: var(--md-spacing-xl);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.statusContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--md-spacing-md);
+}
+
+.statusIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--md-spacing-sm);
+}
+
+.statusIcon.validating,
+.statusIcon.stamping,
+.statusIcon.generating-pdf {
+  background: var(--md-primary-100);
+  color: var(--md-primary-600);
+}
+
+.statusIcon.success {
+  background: var(--md-success-100);
+  color: var(--md-success-600);
+}
+
+.statusIcon.error {
+  background: var(--md-error-100);
+  color: var(--md-error-600);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.successIcon {
+  color: var(--md-success-600);
+}
+
+.errorIcon {
+  color: var(--md-error-600);
+}
+
+.statusTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.statusMessage {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+  width: 100%;
+}
+
+.invoiceInfo {
+  width: 100%;
+  background: var(--md-surface-100);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-md);
+  margin-top: var(--md-spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--md-spacing-xs) 0;
+}
+
+.infoLabel {
+  font-weight: 500;
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.infoValue {
+  font-weight: 600;
+  color: var(--md-text-primary);
+  font-size: 0.875rem;
+  text-align: right;
+  word-break: break-all;
+}
+
+.progressBar {
+  width: 100%;
+  height: 4px;
+  background: var(--md-surface-200);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: var(--md-spacing-md);
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg,
+      var(--md-primary-500),
+      var(--md-primary-600));
+  animation: progressAnimation 2s ease-in-out infinite;
+}
+
+@keyframes progressAnimation {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.downloadButtons {
+  display: flex;
+  gap: var(--md-spacing-md);
+  width: 100%;
+  margin-top: var(--md-spacing-lg);
+}
+
+.downloadButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md);
+  background: var(--md-primary-600);
+  color: white;
+  border: none;
+  border-radius: var(--md-radius-medium);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.downloadButton:hover:not(:disabled) {
+  background: var(--md-primary-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.downloadButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.downloadButton span {
+  margin-left: var(--md-spacing-xs);
+}
+
+.modalFooter {
+  padding: var(--md-spacing-lg);
+  border-top: 1px solid var(--md-border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.closeButtonFooter {
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  background: var(--md-surface-200);
+  color: var(--md-text-primary);
+  border: none;
+  border-radius: var(--md-radius-medium);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.closeButtonFooter:hover {
+  background: var(--md-surface-300);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .modalContent {
+    max-width: 100%;
+    margin: var(--md-spacing-md);
+  }
+
+  .downloadButtons {
+    flex-direction: column;
+  }
+
+  .downloadButton {
+    width: 100%;
+  }
+}

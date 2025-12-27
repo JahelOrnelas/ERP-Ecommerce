@@ -1,0 +1,138 @@
+.tooltipWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 10000;
+  pointer-events: none;
+  animation: fadeIn var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.tooltipContent {
+  padding: 6px 10px;
+  background-color: var(--md-tooltip-background);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: var(--md-radius-small);
+  box-shadow: var(--md-elevation-4);
+  max-width: 200px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.tooltipArrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+/* Posiciones */
+.top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+}
+
+.bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+}
+
+.left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 8px;
+}
+
+.right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+}
+
+/* Flechas */
+.arrowTop {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0 6px;
+  border-color: var(--md-tooltip-background) transparent transparent transparent;
+}
+
+.arrowBottom {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 6px 6px 6px;
+  border-color: transparent transparent var(--md-tooltip-background) transparent;
+}
+
+.arrowLeft {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent var(--md-tooltip-background);
+}
+
+.arrowRight {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 6px 6px 0;
+  border-color: transparent var(--md-tooltip-background) transparent transparent;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ajustes para modo oscuro ya están en las variables CSS globales */
+
+/* Responsive: en móviles, mostrar siempre abajo */
+@media (max-width: 768px) {
+  .tooltip {
+    position: fixed;
+    bottom: auto;
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+
+  .top,
+  .bottom,
+  .left,
+  .right {
+    bottom: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+
+  .arrowTop,
+  .arrowBottom,
+  .arrowLeft,
+  .arrowRight {
+    display: none;
+  }
+}

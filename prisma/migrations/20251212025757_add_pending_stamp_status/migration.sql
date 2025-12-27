@@ -1,0 +1,6 @@
+-- AlterEnum
+ALTER TYPE "InvoiceStatus" ADD VALUE 'PENDING_STAMP';
+
+-- AlterTable
+ALTER TABLE "invoices" ALTER COLUMN "uuid" DROP NOT NULL,
+ALTER COLUMN "xmlBase64" DROP NOT NULL;

@@ -1,0 +1,150 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "CP",
+    "Folio": "1",
+    "Fecha": "2022-07-19T11:11:11",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "0",
+    "Moneda": "XXX",
+    "Total": "0",
+    "TipoDeComprobante": "T",
+    "LugarExpedicion": "50071",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "UsoCFDI": "P01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "78101802",
+        "NoIdentificacion": "01",
+        "Cantidad": "1.00",
+        "ClaveUnidad": "E48",
+        "Unidad": "SERVICIO",
+        "Descripcion": "FLETE",
+        "ValorUnitario": "0.00",
+        "Importe": "0.00",
+        "InformacionAduanera": [
+          "21  47  3807  8003832"
+        ]
+      }
+    ],
+    "Complemento": [
+      {
+        "CartaPorte": {
+          "Version": "1.0",
+          "TranspInternac": "No",
+          "Ubicaciones": [
+            {
+              "TipoEstacion": "01",
+              "Origen": {
+                "RFCRemitente": "EKU9003173C9",
+                "NombreRemitente": "Testename",
+                "NumEstacion": "PM001",
+                "NombreEstacion": "testnombre",
+                "NavegacionTrafico": "Altura",
+                "FechaHoraSalida": "2021-05-14T20:45:59"
+              },
+              "Domicilio": {
+                "Calle": "JESUS VALDES SANCHEZ",
+                "NumeroExterior": "728",
+                "Colonia": "0347",
+                "Localidad": "23",
+                "Municipio": "004",
+                "Estado": "COA",
+                "Pais": "MEX",
+                "CodigoPostal": "25350"
+              }
+            },
+            {
+              "TipoEstacion": "01",
+              "Destino": {
+                "RFCDestinatario": "SSF1103037F1",
+                "NumEstacion": "PM002",
+                "NombreEstacion": "La Misión",
+                "NavegacionTrafico": "Altura",
+                "FechaHoraProgLlegada": "2021-05-14T20:46:59"
+              },
+              "Domicilio": {
+                "Calle": "calle",
+                "NumeroExterior": "211",
+                "Colonia": "0347",
+                "Localidad": "23",
+                "Referencia": "casa blanca",
+                "Municipio": "004",
+                "Estado": "COA",
+                "Pais": "MEX",
+                "CodigoPostal": "25350"
+              }
+            }
+          ],
+          "Mercancias": {
+            "PesoNetoTotal": "1",
+            "NumTotalMercancias": "1",
+            "Mercancia": [
+              {
+                "BienesTransp": "12164501",
+                "Descripcion": "COSAS DE LA VIDA",
+                "Cantidad": "1",
+                "ClaveUnidad": "XNG",
+                "PesoEnKg": "1.000",
+                "ValorMercancia": "1.001",
+                "Moneda": "MXN",
+                "DetalleMercancia": {
+                  "UnidadPeso": "XME",
+                  "PesoBruto": "1",
+                  "PesoNeto": "1",
+                  "PesoTara": "1",
+                  "NumPiezas": "1"
+                }
+              }
+            ],
+            "TransporteMaritimo": {
+              "PermSCT": "TPAF01",
+              "NumPermisoSCT": "numpermisosct",
+              "NombreAseg": "nombreAseg",
+              "NumPolizaSeguro": "numpolisa",
+              "TipoEmbarcacion": "B02",
+              "Matricula": "12345AB",
+              "NumeroOMI": "IMO1234567",
+              "AnioEmbarcacion": "2021",
+              "NombreEmbarc": "nombreEnbc",
+              "NacionalidadEmbarc": "MEX",
+              "UnidadesDeArqBruto": "10",
+              "TipoCarga": "CGS",
+              "NumCertITC": "numcert",
+              "Eslora": "10",
+              "Manga": "10",
+              "Calado": "10",
+              "LineaNaviera": "lineanavera",
+              "NombreAgenteNaviero": "nombreAgente",
+              "NumAutorizacionNaviero": "SCT418/003/2020",
+              "NumViaje": "numviaje",
+              "NumConocEmbarc": "numconceembarc",
+              "Contenedor": [
+                {
+                  "MatriculaContenedor": "1234567890A",
+                  "TipoContenedor": "CM001",
+                  "NumPrecinto": "numprecinto"
+                }
+              ]
+            }
+          },
+          "FiguraTransporte": {
+            "CveTransporte": "02"
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "Carta Porte",
+    "Comentarios": "Documento de ejemplo"
+  }
+}

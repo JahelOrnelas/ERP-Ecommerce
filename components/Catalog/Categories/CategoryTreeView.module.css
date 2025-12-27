@@ -1,0 +1,277 @@
+/* CategoryTreeView Container */
+.treeView {
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 250px);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-card-background);
+}
+
+/* Tree Node */
+.treeNode {
+  width: 100%;
+}
+
+.nodeContent {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  border-radius: var(--md-radius-small);
+  margin: 2px 4px;
+  user-select: none;
+}
+
+.nodeContent:hover {
+  background: var(--md-card-hover);
+  transform: translateX(2px);
+}
+
+/* Estilos del nodo seleccionado usando variables del sistema */
+.nodeContent.selected {
+  background: var(--md-primary-100) !important;
+  color: var(--md-primary-700) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 3px 0 0 var(--md-primary-500) !important;
+  position: relative !important;
+}
+
+[data-theme="dark"] .nodeContent.selected {
+  background: var(--md-primary-900) !important;
+  color: var(--md-primary-100) !important;
+  box-shadow: inset 3px 0 0 var(--md-primary-400) !important;
+}
+
+/* Estilos específicos para el árbol con máxima especificidad */
+.treeView .treeNode .nodeContent.selected {
+  background: var(--md-primary-100) !important;
+  color: var(--md-primary-700) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 3px 0 0 var(--md-primary-500) !important;
+  position: relative !important;
+}
+
+[data-theme="dark"] .treeView .treeNode .nodeContent.selected {
+
+  color: var(--md-primary-100) !important;
+  box-shadow: inset 3px 0 0 var(--md-primary-400) !important;
+}
+
+/* Expand Button */
+.expandButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  border-radius: var(--md-radius-small);
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  flex-shrink: 0;
+}
+
+.expandButton:hover:not(:disabled) {
+  background: var(--md-primary-100);
+  color: var(--md-primary-600);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .expandButton:hover:not(:disabled) {
+  background: var(--md-primary-900);
+  color: var(--md-primary-300);
+}
+
+.expandButton:disabled {
+  cursor: default;
+  opacity: 0;
+}
+
+.spacer {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Node Icon */
+.nodeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--md-text-secondary);
+}
+
+.folderIcon {
+  color: var(--md-warning-600);
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.folderIcon:hover {
+  color: var(--md-warning-700);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .folderIcon {
+  color: var(--md-warning-400);
+}
+
+[data-theme="dark"] .folderIcon:hover {
+  color: var(--md-warning-300);
+}
+
+.fileIcon {
+  color: var(--md-secondary-500);
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.fileIcon:hover {
+  color: var(--md-secondary-600);
+  transform: scale(1.05);
+}
+
+/* Node Label */
+.nodeLabel {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--md-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badges */
+.childrenBadge,
+.productsBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.childrenBadge {
+  background: var(--md-secondary-100) !important;
+  color: var(--md-secondary-700) !important;
+  border: 1px solid var(--md-secondary-200) !important;
+}
+
+
+
+.productsBadge {
+  background: var(--md-primary-100) !important;
+  color: var(--md-primary-700) !important;
+  border: 1px solid var(--md-primary-200) !important;
+}
+
+[data-theme="dark"] .productsBadge {
+  background: var(--md-primary-900) !important;
+  color: var(--md-primary-200) !important;
+  border: 1px solid var(--md-primary-800) !important;
+}
+
+/* Node Children */
+.nodeChildren {
+  width: 100%;
+}
+
+/* Loading Container */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-xl);
+  gap: var(--md-spacing-md);
+  min-height: 200px;
+}
+
+.loadingText {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+/* Empty Container */
+.emptyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-xl);
+  gap: var(--md-spacing-md);
+  min-height: 200px;
+}
+
+.emptyIcon {
+  color: var(--md-text-disabled);
+  opacity: 0.5;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+/* Spinning Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* Scrollbar Styling */
+.treeView::-webkit-scrollbar {
+  width: 8px;
+}
+
+.treeView::-webkit-scrollbar-track {
+  background: var(--md-card-background);
+  border-radius: var(--md-radius-small);
+}
+
+.treeView::-webkit-scrollbar-thumb {
+  background: var(--md-card-border);
+  border-radius: var(--md-radius-small);
+}
+
+.treeView::-webkit-scrollbar-thumb:hover {
+  background: var(--md-secondary-400);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .treeView {
+    max-height: 400px;
+  }
+
+  .nodeContent {
+    padding: var(--md-spacing-sm);
+  }
+
+  .nodeLabel {
+    font-size: 0.8125rem;
+  }
+}

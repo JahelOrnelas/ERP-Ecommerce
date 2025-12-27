@@ -1,0 +1,110 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "NOM",
+    "Folio": "1",
+    "Fecha": "2022-07-19T11:11:11",
+    "FormaPago": "99",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "2875.49",
+    "Descuento": "614.20",
+    "Moneda": "MXN",
+    "TipoCambio": "1",
+    "Total": "2261.29",
+    "TipoDeComprobante": "N",
+    "MetodoPago": "PUE",
+    "LugarExpedicion": "59720",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "VAVC630429EJ6",
+      "Nombre": "JULIAN CESAR VARGAS VILLA",
+      "UsoCFDI": "P01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "84111505",
+        "Cantidad": "1",
+        "ClaveUnidad": "ACT",
+        "Descripcion": "Pago de nómina",
+        "ValorUnitario": "2875.49",
+        "Importe": "2875.49",
+        "Descuento": "614.20"
+      }
+    ],
+    "Complemento": [
+      {
+        "Nomina": {
+          "Version": "1.2",
+          "TipoNomina": "O",
+          "FechaPago": "2019-05-14",
+          "FechaInicialPago": "2019-05-01",
+          "FechaFinalPago": "2019-05-15",
+          "NumDiasPagados": "1",
+          "TotalPercepciones": "2875.49",
+          "TotalDeducciones": "614.20",
+          "Emisor": {
+            "RegistroPatronal": "01",
+            "EntidadSNCF": {
+              "OrigenRecurso": "IP"
+            }
+          },
+          "Receptor": {
+            "Curp": "VAVC630429HDFZLR09",
+            "NumSeguridadSocial": "53966313602",
+            "FechaInicioRelLaboral": "2003-03-16",
+            "Antigüedad": "P843W",
+            "TipoContrato": "01",
+            "Sindicalizado": "No",
+            "TipoJornada": "01",
+            "TipoRegimen": "02",
+            "NumEmpleado": "0000000127",
+            "Departamento": "SUBDIRECCION DE SERVICIOS ADMINISTRATIVOS",
+            "Puesto": "JEFE DEPARTAMENTO DE PERSONAL",
+            "RiesgoPuesto": "2",
+            "PeriodicidadPago": "04",
+            "Banco": "002",
+            "CuentaBancaria": "5256781747783194",
+            "SalarioBaseCotApor": "588.13",
+            "SalarioDiarioIntegrado": "1099.05",
+            "ClaveEntFed": "MIC"
+          },
+          "Percepciones" : {
+            "TotalSueldos": "2875.49",
+            "TotalSeparacionIndemnizacion": "0.00",
+            "TotalGravado": "2875.49",
+            "TotalExento": "0.00",
+            "Percepcion": [
+              {
+                "TipoPercepcion": "001",
+                "Clave": "133",
+                "Concepto": "HOMOLOGACION",
+                "ImporteGravado": "2875.49",
+                "ImporteExento": "0.00"
+              }
+            ]
+          },
+          "Deducciones": {
+            "TotalOtrasDeducciones": "0.00",
+            "TotalImpuestosRetenidos": "614.20",
+            "Deduccion": [
+              {
+                "TipoDeduccion": "002",
+                "Clave": "043",
+                "Concepto": "ISR ART 142",
+                "Importe": "614.20"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "NOMINA",
+    "Comentarios": "ESTE ES UN COMPROBANTE EJEMPLO CON COMPLEMENTO DE NOMINA V1.2"
+  }
+}

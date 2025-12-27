@@ -1,0 +1,91 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "FAC",
+    "Folio": "6",
+    "Fecha": "2022-07-19T11:11:11",
+    "FormaPago": "01",
+    "NoCertificado": "30001000000400002434",
+    "CondicionesDePago": "CONTADO",
+    "SubTotal": "862.07",
+    "Moneda": "MXN",
+    "TipoCambio": "1",
+    "Total": "1000.00",
+    "TipoDeComprobante": "I",
+    "MetodoPago": "PUE",
+    "LugarExpedicion": "44100",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "XAXX010101000",
+      "Nombre": "VENTA PUBLICO EN GENERAL",
+      "UsoCFDI": "G03"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "84111506",
+        "NoIdentificacion": "AUTO06",
+        "Cantidad": "1",
+        "ClaveUnidad": "ACT",
+        "Unidad": "Actividad",
+        "Descripcion": "Venta",
+        "ValorUnitario": "862.0690",
+        "Importe": "862.07",
+        "Impuestos":
+        {
+          "Traslados": [
+            {
+              "Base": "862.06",
+              "Impuesto": "002",
+              "TipoFactor": "Tasa",
+              "TasaOCuota": "0.160000",
+              "Importe": "137.93"
+            }
+          ]
+        }
+      }
+    ],
+    "Impuestos": {
+      "TotalImpuestosTrasladados": "137.93",
+      "Traslados": [
+        {
+          "Impuesto": "002",
+          "TipoFactor": "Tasa",
+          "TasaOCuota": "0.160000",
+          "Importe": "137.93"
+        }
+      ]
+    },
+    "Complemento": [
+      {
+        "VehiculoUsado": {
+          "Version": "1.0",
+          "montoAdquisicion": "200000.00",
+          "montoEnajenacion": "200000.00",
+          "claveVehicular": "a",
+          "marca": "b",
+          "tipo": "c",
+          "modelo": "2000",
+          "numeroMotor": "q",
+          "numeroSerie": "w",
+          "NIV": "e",
+          "valor": "250000.00",
+          "InformacionAduanera": [
+            {
+              "numero": "rt",
+              "fecha": "2021-01-07",
+              "aduana": "r"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "FACTURA",
+    "Comentarios": "Ninguno"
+  }
+}

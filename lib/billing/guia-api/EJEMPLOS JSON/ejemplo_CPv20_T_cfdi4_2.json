@@ -1,0 +1,201 @@
+{
+    "Comprobante":
+    {
+        "Serie": "LC-J",
+        "Folio": "LC007",
+        "Version": "4.0",
+        "Fecha": "2022-04-27T12:50:27",
+        "NoCertificado": "30001000000400002434",
+        "SubTotal": "0",
+        "Total": "0",
+        "TipoDeComprobante": "T",
+        "Moneda": "XXX",
+        "Exportacion": "01",
+        "LugarExpedicion": "44510",
+        "CfdiRelacionados":
+        [
+            {
+                "TipoRelacion": "07",
+                "CfdiRelacionado":
+                [
+                    "abd76984-94b9-4cfa-b248-b92d658a530f"
+                ]
+            },
+            {
+                "TipoRelacion": "06",
+                "CfdiRelacionado":
+                [
+                    "4a646b3f-27d5-41d5-9a38-39488b3929bb"
+                ]
+            }
+        ],
+        "Emisor":
+        {
+            "Rfc": "EKU9003173C9",
+            "Nombre": "ESCUELA KEMPER URGATE",
+            "RegimenFiscal": "601"
+        },
+        "Receptor":
+        {
+            "Rfc": "EKU9003173C9",
+            "Nombre": "ESCUELA KEMPER URGATE",
+            "UsoCFDI": "S01",
+            "DomicilioFiscalReceptor": "26015",
+            "RegimenFiscalReceptor": "601"
+        },
+        "Conceptos":
+        [
+            {
+                "Cantidad": "1",
+                "ClaveUnidad": "H87",
+                "ClaveProdServ": "01010101",
+                "NoIdentificacion": "2424",
+                "Descripcion": "Sofa cama tamaño matrimonial tipo nogal (1)",
+                "ValorUnitario": "0.00",
+                "Importe": "0.00",
+                "ObjetoImp": "01"
+            }
+        ],
+        "Complemento":
+        [
+            {
+                "CartaPorte20":
+                {
+                    "Version": "2.0",
+                    "TranspInternac": "No",
+                    "TotalDistRec": "10",
+                    "Ubicaciones":
+                    {
+                        "Ubicacion":
+                        [
+                            {
+                                "TipoUbicacion": "Origen",
+                                "RFCRemitenteDestinatario": "EKU9003173C9",
+                                "NombreRemitenteDestinatario": "SIIL DES",
+                                "FechaHoraSalidaLlegada": "2022-04-26T12:48:00",
+                                "Domicilio":
+                                {
+                                    "Calle": "San Heriberto EKU9003173C9",
+                                    "NumeroExterior": "2850",
+                                    "Colonia": "0204",
+                                    "Localidad": "03",
+                                    "Municipio": "039",
+                                    "Estado": "JAL",
+                                    "Pais": "MEX",
+                                    "CodigoPostal": "44510"
+                                }
+                            },
+                            {
+                                "TipoUbicacion": "Destino",
+                                "RFCRemitenteDestinatario": "DLI931201MI9",
+                                "NombreRemitenteDestinatario": "Comercializadora del Sur, S.A. de C.V.",
+                                "FechaHoraSalidaLlegada": "2022-04-28T12:48:00",
+                                "DistanciaRecorrida": "10",
+                                "Domicilio":
+                                {
+                                    "Calle": "Zalatitán",
+                                    "NumeroExterior": "383",
+                                    "Colonia": "0204",
+                                    "Localidad": "03",
+                                    "Municipio": "039",
+                                    "Estado": "JAL",
+                                    "Pais": "MEX",
+                                    "CodigoPostal": "44510"
+                                }
+                            }
+                        ]
+                    },
+                    "Mercancias":
+                    {
+                        "PesoBrutoTotal": 2,
+                        "UnidadPeso": "KGM",
+                        "PesoNetoTotal": 2,
+                        "NumTotalMercancias": 1,
+                        "Mercancia":
+                        [
+                            {
+                                "BienesTransp": "01010101",
+                                "Descripcion": "Sofa cama tamaño matrimonial tipo nogal",
+                                "Cantidad": 5,
+                                "ClaveUnidad": "H87",
+                                "MaterialPeligroso": "No",
+                                "PesoEnKg": 2
+                            }
+                        ],
+                        "Autotransporte":
+                        {
+                            "PermSCT": "TPAF02",
+                            "NumPermisoSCT": "789",
+                            "IdentificacionVehicular":
+                            {
+                                "ConfigVehicular": "C2R3",
+                                "PlacaVM": "JHS4567",
+                                "AnioModeloVM": 2012
+                            },
+                            "Seguros":
+                            {
+                                "AseguraRespCivil": "Alguna",
+                                "PolizaRespCivil": "12684"
+                            },
+                           "Remolques": {
+                                "Remolque": [
+                                  {
+                                    "SubTipoRem": "CTR004",
+                                    "Placa": "ABC5458"
+                                  }
+                                ]
+                            }
+                        }
+                    },
+                    "FiguraTransporte":
+                    {
+                        "TiposFigura":
+                        [
+                            {
+                                "TipoFigura": "01",
+                                "RFCFigura": "EKU9003173C9",
+                                "NumLicencia": "ASB456",
+                                "NombreFigura": "Villa Muñoz Eduardo",
+                                "Domicilio":
+                                {
+                                    "Calle": "San Heriberto",
+                                    "NumeroExterior": "5",
+                                    "NumeroInterior": "105",
+                                    "Colonia": "0204",
+                                    "Localidad": "03",
+                                    "Referencia": "Entre tal y tal",
+                                    "Municipio": "039",
+                                    "Estado": "JAL",
+                                    "Pais": "MEX",
+                                    "CodigoPostal": "44510"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "CamposPDF": {
+        "tipoComprobante": "Comprobante de Traslado",
+        "calleEmisor": "San Heriberto EKU9003173C9",
+        "noExteriorEmisor": "2850",
+        "coloniaEmisor": "Jardines de Plaza Del Sol",
+        "codigoPostalEmisor": "44510",
+        "localidadEmisor": "Guadalajara",
+        "municipioEmisor": "Guadalajara",
+        "estadoEmisor": "Jalisco",
+        "paisEmisor": "México",
+        "telefonoEmisor": "(33) 3122-5691",
+        "emailEmisor": "ventas@grupoluthe.com"
+    },
+    "EnviarCFDI": {
+        "Correos": [
+            "soporte@factura-lo.com"
+        ],
+        "RemitenteNombre": "SIIL DES",
+        "Asunto": "Ha recibido un CFDi desde SIIL - CP-54",
+        "Mensaje": "Estimado cliente, por medio del presente le hago llegar como dato adjunto el Comprobante Fiscal Digital el cual ya se encuentra reflejado en su estado de cuenta."
+    },
+    "logo": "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\r\n3Uo7SY//2Q=="
+}

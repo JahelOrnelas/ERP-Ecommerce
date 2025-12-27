@@ -1,0 +1,204 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.previewHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.previewTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--md-text-primary, #333);
+}
+
+.previewSubtitle {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary, #666);
+  margin: 0;
+}
+
+.paperContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--md-background-secondary, #f5f5f5);
+  border-radius: 8px;
+  overflow-y: auto;
+  overflow-x: auto;
+  min-height: 0;
+  /* Mejorar el escalado responsive */
+  width: 100%;
+  height: 100%;
+}
+
+.paper {
+  width: 8.5in;
+  height: 11in; /* Fijo: 11in exacto (no min-height) */
+  max-height: 11in; /* Evitar que crezca más allá */
+  background: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-family, Arial);
+  color: #333;
+  position: relative;
+  overflow: hidden; /* Ocultar contenido que se desborde */
+  page-break-after: always;
+  /* Los márgenes se aplican dinámicamente via inline styles (0.25in fijo) */
+  /* El contenido debe caber exactamente en 11in de altura */
+  box-sizing: border-box; /* Incluir padding en el tamaño total */
+}
+
+.paper:last-child {
+  page-break-after: auto;
+}
+
+.watermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Escalado responsive mejorado: calcular escala basada en el ancho disponible */
+/* Mantener proporción carta (8.5" x 11") y asegurar que siempre sea visible */
+.paperContainer {
+  /* Calcular el ancho máximo disponible considerando padding del contenedor */
+  --container-padding: 32px; /* 16px a cada lado */
+  --max-available-width: calc(100vw - var(--container-padding));
+  --max-available-height: calc(100vh - 200px); /* Espacio para header y otros elementos */
+}
+
+/* Escalado responsive mejorado: calcular escala basada en el espacio disponible */
+/* Usar JavaScript para calcular la escala dinámicamente sería ideal, pero CSS funciona bien */
+.paperContainer {
+  /* Calcular escala basada en el ancho disponible */
+  --scale-factor: min(1, calc((100vw - 64px) / 8.5in));
+}
+
+/* Para pantallas grandes, mostrar tamaño real (1:1) */
+@media (min-width: 1200px) {
+  .paper {
+    transform: none;
+    transform-origin: top center;
+  }
+}
+
+/* Para pantallas medianas, escalar proporcionalmente */
+@media (max-width: 1199px) and (min-width: 900px) {
+  .paper {
+    transform: scale(calc((100vw - 64px) / 8.5in));
+    transform-origin: top center;
+    margin: 0 auto;
+  }
+}
+
+/* Para pantallas pequeñas, escalar más agresivamente */
+@media (max-width: 899px) and (min-width: 600px) {
+  .paper {
+    transform: scale(calc((100vw - 64px) / 8.5in));
+    transform-origin: top center;
+    margin: 0 auto;
+  }
+}
+
+/* Para pantallas muy pequeñas, usar escala mínima */
+@media (max-width: 599px) {
+  .paper {
+    transform: scale(0.35);
+    transform-origin: top center;
+    margin: 0 auto;
+  }
+}
+
+.generatePdfButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--md-primary, #1976d2);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.generatePdfButton:hover:not(:disabled) {
+  background-color: var(--md-primary-dark, #1565c0);
+}
+
+.generatePdfButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.generatePdfButton svg {
+  flex-shrink: 0;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  color: #c33;
+  font-size: 0.875rem;
+}
+
+.errorMessage span:first-child {
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .headerTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .generatePdfButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+

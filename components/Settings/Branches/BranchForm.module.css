@@ -1,0 +1,239 @@
+/* Container */
+.container {
+  padding: var(--md-spacing-lg);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-xl);
+  padding-bottom: var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-card-border);
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-card-background);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  flex-shrink: 0;
+}
+
+.backButton:hover {
+  background: var(--md-card-hover);
+  border-color: var(--md-secondary-400);
+  color: var(--md-text-primary);
+}
+
+.titleSection {
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin: var(--md-spacing-xs) 0 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  line-height: 1.4;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-lg);
+}
+
+.card {
+  margin-bottom: 0;
+}
+
+/* Form Grid */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--md-spacing-md);
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: var(--md-spacing-md) 0;
+  border-top: 1px solid var(--md-card-border);
+  margin-top: var(--md-spacing-md);
+  position: sticky;
+  bottom: 0;
+  background-color: var(--md-card-background);
+  z-index: 10;
+  box-shadow: var(--md-elevation-4);
+}
+
+.cancelButton {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-card-background);
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.cancelButton:hover {
+  background: var(--md-card-hover);
+  border-color: var(--md-secondary-400);
+  color: var(--md-text-primary);
+}
+
+.saveButton {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  border: none;
+  border-radius: var(--md-radius-small);
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.saveButton:hover {
+  background: var(--md-primary-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+}
+
+.saveButton:disabled {
+  background: var(--md-text-disabled);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Dark Theme Support - Las variables del sistema de diseño ya se adaptan automáticamente al branding */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .cancelButton,
+  .saveButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .formGrid {
+    gap: 0.5rem;
+  }
+
+  .actions {
+    padding: 1rem 0;
+  }
+}
+
+/* Animation */
+.container {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mensaje de upgrade */
+.upgradeErrorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-xxl);
+  text-align: center;
+  margin-top: var(--md-spacing-xl);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  gap: var(--md-spacing-md);
+}
+
+.upgradeErrorIcon {
+  color: var(--md-text-secondary);
+  margin-bottom: var(--md-spacing-sm);
+}
+
+.upgradeErrorTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.upgradeErrorMessage {
+  font-size: 0.9375rem;
+  color: var(--md-text-secondary);
+  margin: 0;
+  max-width: 500px;
+}

@@ -1,0 +1,456 @@
+/* EurekaPos Design System Variables */
+/* Aplicar tema light por defecto para evitar flash */
+html:not([data-theme]) {
+  color-scheme: light;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root {
+  /* Primary Colors - Azul EurekaPos (Tema Claro) */
+  --md-primary-50: #f0f8ff;
+  --md-primary-100: #e0f2fe;
+  --md-primary-200: #bae6fd;
+  --md-primary-300: #7dd3fc;
+  --md-primary-400: #38bdf8;
+  --md-primary-500: #0ea5e9;
+  /* Base: Azul EurekaPos */
+  --md-primary-600: #0284c7;
+  --md-primary-700: #0369a1;
+  --md-primary-800: #075985;
+  --md-primary-900: #0c4a6e;
+
+  /* Secondary Colors - Azul Oscuro EurekaPos (Tema Claro) */
+  --md-secondary-50: #f8fafc;
+  --md-secondary-100: #f1f5f9;
+  --md-secondary-200: #e2e8f0;
+  --md-secondary-300: #cbd5e1;
+  --md-secondary-400: #94a3b8;
+  --md-secondary-500: #64748b;
+  /* Base: Azul Oscuro EurekaPos */
+  --md-secondary-600: #475569;
+  --md-secondary-700: #334155;
+  --md-secondary-800: #1e293b;
+  --md-secondary-900: #0f172a;
+
+  /* Surface Colors (Tema Claro) */
+  --md-surface-50: #fafafa;
+  --md-surface-100: #f5f5f5;
+  --md-surface-200: #eeeeee;
+  --md-surface-300: #e0e0e0;
+  --md-surface-400: #bdbdbd;
+  --md-surface-500: #9e9e9e;
+  --md-surface-600: #757575;
+  --md-surface-700: #616161;
+  --md-surface-800: #424242;
+  --md-surface-900: #212121;
+
+  /* Error Colors */
+  --md-error-50: #ffebee;
+  --md-error-100: #ffcdd2;
+  --md-error-200: #ef9a9a;
+  --md-error-300: #e57373;
+  --md-error-400: #ef5350;
+  --md-error-500: #f44336;
+  --md-error-600: #e53935;
+  --md-error-700: #d32f2f;
+  --md-error-800: #c62828;
+  --md-error-900: #b71c1c;
+
+  /* Warning Colors */
+  --md-warning-50: #fff8e1;
+  --md-warning-100: #ffecb3;
+  --md-warning-200: #ffe082;
+  --md-warning-300: #ffd54f;
+  --md-warning-400: #ffca28;
+  --md-warning-500: #ffc107;
+  --md-warning-600: #ffb300;
+  --md-warning-700: #ffa000;
+  --md-warning-800: #ff8f00;
+  --md-warning-900: #ff6f00;
+
+  /* Success Colors */
+  --md-success-50: #e8f5e8;
+  --md-success-100: #c8e6c9;
+  --md-success-200: #a5d6a7;
+  --md-success-300: #81c784;
+  --md-success-400: #66bb6a;
+  --md-success-500: #4caf50;
+  --md-success-600: #43a047;
+  --md-success-700: #388e3c;
+  --md-success-800: #2e7d32;
+  --md-success-900: #1b5e20;
+
+  /* Info Colors */
+  --md-info-50: #e3f2fd;
+  --md-info-100: #bbdefb;
+  --md-info-200: #90caf9;
+  --md-info-300: #64b5f6;
+  --md-info-400: #42a5f5;
+  --md-info-500: #2196f3;
+  --md-info-600: #1e88e5;
+  --md-info-700: #1976d2;
+  --md-info-800: #1565c0;
+  --md-info-900: #0d47a1;
+
+  /* Accent Colors */
+  --md-accent-50: #f3e5f5;
+  --md-accent-100: #e1bee7;
+  --md-accent-200: #ce93d8;
+  --md-accent-300: #ba68c8;
+  --md-accent-400: #ab47bc;
+  --md-accent-500: #9c27b0;
+  --md-accent-600: #8e24aa;
+  --md-accent-700: #7b1fa2;
+  --md-accent-800: #6a1b9a;
+  --md-accent-900: #4a148c;
+
+  /* Text Colors (Tema Claro) */
+  --md-text-primary: rgba(0, 0, 0, 0.87);
+  --md-text-secondary: rgba(0, 0, 0, 0.6);
+  --md-text-disabled: rgba(0, 0, 0, 0.38);
+  --md-text-hint: rgba(0, 0, 0, 0.38);
+  --md-text-on-primary: rgba(255, 255, 255, 1);
+  --md-text-on-secondary: rgba(255, 255, 255, 1);
+
+  /* Background Colors (Tema Claro) */
+  --md-background-primary: #ffffff;
+  --md-background-secondary: #f5f5f5;
+  --md-background-tertiary: #eeeeee;
+
+  /* Component Colors (Tema Claro) - Nuevas variables para mejor jerarquía */
+  --md-card-background: #ffffff;
+  --md-card-hover: #f8f8f8;
+  --md-card-border: #e0e0e0;
+  --md-input-background: #ffffff;
+  --md-input-border: #e0e0e0;
+  --md-input-focus: #d0d0d0;
+  --md-button-secondary: #f5f5f5;
+  --md-button-secondary-hover: #eeeeee;
+  --md-divider: #e0e0e0;
+  --md-overlay: rgba(0, 0, 0, 0.5);
+  --md-tooltip-background: #424242;
+  --md-dropdown-background: #ffffff;
+  --md-dropdown-hover: #f5f5f5;
+
+  /* Layout Colors (Tema Claro) - Nuevas variables para mejor separación */
+  --md-sidebar-background: #ffffff;
+  --md-topbar-background: #ffffff;
+  --md-content-background: #f5f5f5;
+  --md-content-card: #ffffff;
+  --md-content-card-hover: #f8f8f8;
+
+  /* Elevation Shadows */
+  --md-elevation-1: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  --md-elevation-2: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+  --md-elevation-3: 0px 3px 3px -2px rgba(0, 0, 0, 0.2), 0px 3px 4px 0px rgba(0, 0, 0, 0.14), 0px 1px 8px 0px rgba(0, 0, 0, 0.12);
+  --md-elevation-4: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+  --md-elevation-6: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+  --md-elevation-8: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12);
+  --md-elevation-12: 0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12);
+  --md-elevation-16: 0px 8px 10px -5px rgba(0, 0, 0, 0.2), 0px 16px 24px 2px rgba(0, 0, 0, 0.14), 0px 6px 30px 5px rgba(0, 0, 0, 0.12);
+  --md-elevation-24: 0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12);
+
+  /* Border Radius */
+  --md-radius-small: 4px;
+  --md-radius-medium: 8px;
+  --md-radius-large: 12px;
+  --md-radius-extra-large: 16px;
+
+  /* Transitions */
+  --md-transition-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --md-transition-deceleration: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --md-transition-acceleration: cubic-bezier(0.4, 0.0, 1, 1);
+  --md-transition-sharp: cubic-bezier(0.4, 0.0, 0.6, 1);
+
+  /* Duration */
+  --md-duration-short1: 75ms;
+  --md-duration-short2: 150ms;
+  --md-duration-medium1: 200ms;
+  --md-duration-medium2: 250ms;
+  --md-duration-long1: 300ms;
+  --md-duration-long2: 350ms;
+  --md-duration-long3: 400ms;
+  --md-duration-long4: 500ms;
+
+  /* Spacing */
+  --md-spacing-xs: 4px;
+  --md-spacing-sm: 8px;
+  --md-spacing-md: 16px;
+  --md-spacing-lg: 24px;
+  --md-spacing-xl: 32px;
+  --md-spacing-2xl: 48px;
+  --md-spacing-3xl: 64px;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tema Oscuro */
+[data-theme="dark"] {
+  /* Primary Colors - Azul EurekaPos (Tema Oscuro) */
+  --md-primary-50: #0c4a6e;
+  --md-primary-100: #075985;
+  --md-primary-200: #0369a1;
+  --md-primary-300: #0284c7;
+  --md-primary-400: #0ea5e9;
+  --md-primary-500: #38bdf8;
+  /* Base: Azul EurekaPos */
+  --md-primary-600: #7dd3fc;
+  --md-primary-700: #bae6fd;
+  --md-primary-800: #e0f2fe;
+  --md-primary-900: #f0f8ff;
+
+  /* Secondary Colors - Azul Oscuro EurekaPos (Tema Oscuro) */
+  --md-secondary-50: #0f172a;
+  --md-secondary-100: #1e293b;
+  --md-secondary-200: #334155;
+  --md-secondary-300: #475569;
+  --md-secondary-400: #64748b;
+  --md-secondary-500: #94a3b8;
+  /* Base: Azul Oscuro EurekaPos */
+  --md-secondary-600: #cbd5e1;
+  --md-secondary-700: #e2e8f0;
+  --md-secondary-800: #f1f5f9;
+  --md-secondary-900: #f8fafc;
+
+  /* Surface Colors (Tema Oscuro) - Mejorada con más variaciones */
+  --md-surface-50: #0f0f0f;
+  --md-surface-100: #1a1a1a;
+  --md-surface-200: #252525;
+  --md-surface-300: #303030;
+  --md-surface-400: #3b3b3b;
+  --md-surface-500: #464646;
+  --md-surface-600: #515151;
+  --md-surface-700: #5c5c5c;
+  --md-surface-800: #676767;
+  --md-surface-900: #727272;
+
+  /* Error Colors (Tema Oscuro) */
+  --md-error-50: #2d1b1b;
+  --md-error-100: #3d2525;
+  --md-error-200: #4d2f2f;
+  --md-error-300: #5d3939;
+  --md-error-400: #6d4343;
+  --md-error-500: #7d4d4d;
+  --md-error-600: #8d5757;
+  --md-error-700: #9d6161;
+  --md-error-800: #ad6b6b;
+  --md-error-900: #bd7575;
+
+  /* Warning Colors (Tema Oscuro) */
+  --md-warning-50: #2d2a1b;
+  --md-warning-100: #3d3925;
+  --md-warning-200: #4d482f;
+  --md-warning-300: #5d5739;
+  --md-warning-400: #6d6643;
+  --md-warning-500: #7d754d;
+  --md-warning-600: #8d8457;
+  --md-warning-700: #9d9361;
+  --md-warning-800: #ada26b;
+  --md-warning-900: #bdb175;
+
+  /* Success Colors (Tema Oscuro) */
+  --md-success-50: #1b2d1b;
+  --md-success-100: #253d25;
+  --md-success-200: #2f4d2f;
+  --md-success-300: #395d39;
+  --md-success-400: #436d43;
+  --md-success-500: #4d7d4d;
+  --md-success-600: #578d57;
+  --md-success-700: #619d61;
+  --md-success-800: #6bad6b;
+  --md-success-900: #75bd75;
+
+  /* Info Colors (Tema Oscuro) */
+  --md-info-50: #0d1b2a;
+  --md-info-100: #1a2d3d;
+  --md-info-200: #2a3f50;
+  --md-info-300: #3a5163;
+  --md-info-400: #4a6376;
+  --md-info-500: #5a7589;
+  --md-info-600: #6a879c;
+  --md-info-700: #7a99af;
+  --md-info-800: #8aabc2;
+  --md-info-900: #9abdd5;
+
+  /* Accent Colors (Tema Oscuro) */
+  --md-accent-50: #2a1b2a;
+  --md-accent-100: #3d2a3d;
+  --md-accent-200: #503950;
+  --md-accent-300: #634863;
+  --md-accent-400: #765776;
+  --md-accent-500: #896689;
+  --md-accent-600: #9c759c;
+  --md-accent-700: #af84af;
+  --md-accent-800: #c293c2;
+  --md-accent-900: #d5a2d5;
+
+  /* Text Colors (Tema Oscuro) */
+  --md-text-primary: rgba(255, 255, 255, 0.95);
+  --md-text-secondary: rgba(255, 255, 255, 0.7);
+  --md-text-disabled: rgba(255, 255, 255, 0.38);
+  --md-text-hint: rgba(255, 255, 255, 0.38);
+  --md-text-on-primary: rgba(0, 0, 0, 1);
+  --md-text-on-secondary: rgba(0, 0, 0, 1);
+
+  /* Background Colors (Tema Oscuro) - Mejorada con más variaciones */
+  --md-background-primary: #0a0a0a;
+  --md-background-secondary: #121212;
+  --md-background-tertiary: #1a1a1a;
+
+  /* Component Colors (Tema Oscuro) - Mejorado con mayor contraste */
+  --md-card-background: #1e1e1e;
+  --md-card-hover: #262626;
+  --md-card-border: #333333;
+  --md-input-background: #1e1e1e;
+  --md-input-border: #333333;
+  --md-input-focus: #404040;
+  --md-button-secondary: #333333;
+  --md-button-secondary-hover: #404040;
+  --md-divider: #333333;
+  --md-overlay: rgba(0, 0, 0, 0.7);
+  --md-tooltip-background: #333333;
+  --md-dropdown-background: #1e1e1e;
+  --md-dropdown-hover: #262626;
+
+  /* Layout Colors (Tema Oscuro) - Nuevas variables para mejor separación */
+  --md-sidebar-background: #1a1a1a;
+  --md-topbar-background: #1e1e1e;
+  --md-content-background: #0f0f0f;
+  --md-content-card: #1a1a1a;
+  --md-content-card-hover: #252525;
+
+  /* Elevation Shadows (Tema Oscuro) */
+  --md-elevation-1: 0px 2px 1px -1px rgba(0, 0, 0, 0.4), 0px 1px 1px 0px rgba(0, 0, 0, 0.28), 0px 1px 3px 0px rgba(0, 0, 0, 0.24);
+  --md-elevation-2: 0px 3px 1px -2px rgba(0, 0, 0, 0.4), 0px 2px 2px 0px rgba(0, 0, 0, 0.28), 0px 1px 5px 0px rgba(0, 0, 0, 0.24);
+  --md-elevation-3: 0px 3px 3px -2px rgba(0, 0, 0, 0.4), 0px 3px 4px 0px rgba(0, 0, 0, 0.28), 0px 1px 8px 0px rgba(0, 0, 0, 0.24);
+  --md-elevation-4: 0px 2px 4px -1px rgba(0, 0, 0, 0.4), 0px 4px 5px 0px rgba(0, 0, 0, 0.28), 0px 1px 10px 0px rgba(0, 0, 0, 0.24);
+  --md-elevation-6: 0px 3px 5px -1px rgba(0, 0, 0, 0.4), 0px 6px 10px 0px rgba(0, 0, 0, 0.28), 0px 1px 18px 0px rgba(0, 0, 0, 0.24);
+  --md-elevation-8: 0px 5px 5px -3px rgba(0, 0, 0, 0.4), 0px 8px 10px 1px rgba(0, 0, 0, 0.28), 0px 3px 14px 2px rgba(0, 0, 0, 0.24);
+  --md-elevation-12: 0px 7px 8px -4px rgba(0, 0, 0, 0.4), 0px 12px 17px 2px rgba(0, 0, 0, 0.28), 0px 5px 22px 4px rgba(0, 0, 0, 0.24);
+  --md-elevation-16: 0px 8px 10px -5px rgba(0, 0, 0, 0.4), 0px 16px 24px 2px rgba(0, 0, 0, 0.28), 0px 6px 30px 5px rgba(0, 0, 0, 0.24);
+  --md-elevation-24: 0px 11px 15px -7px rgba(0, 0, 0, 0.4), 0px 24px 38px 3px rgba(0, 0, 0, 0.28), 0px 9px 46px 8px rgba(0, 0, 0, 0.24);
+}
+
+a {
+  font-weight: 500;
+  color: var(--md-primary-600);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--md-primary-700);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.5;
+  color: var(--md-text-primary);
+  background-color: var(--md-surface-50);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilos globales para barras de scroll */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-surface-300) var(--md-surface-100);
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--md-surface-100);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--md-surface-300);
+  border-radius: 4px;
+  border: 1px solid var(--md-surface-100);
+  transition: background-color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--md-surface-400);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: var(--md-surface-500);
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--md-surface-100);
+}
+
+/* Estilos específicos para contenedores con scroll */
+.scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-primary-300) var(--md-surface-50);
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: var(--md-surface-50);
+  border-radius: 3px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: var(--md-primary-300);
+  border-radius: 3px;
+  border: none;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: var(--md-primary-400);
+}
+
+/* Estilos para modales y overlays */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-surface-400) var(--md-surface-200);
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: var(--md-surface-200);
+  border-radius: 3px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: var(--md-surface-400);
+  border-radius: 3px;
+  border: none;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--md-surface-500);
+}

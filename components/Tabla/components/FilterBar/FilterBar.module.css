@@ -1,0 +1,246 @@
+.filterBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-md);
+  background: var(--md-surface-50);
+  border-bottom: 1px solid var(--md-surface-200);
+}
+
+.searchSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.searchInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--md-surface-500);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px 8px 40px;
+  border: 1px solid var(--md-surface-300);
+  border-radius: var(--md-radius-small);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--md-duration-short2) var(--md-transition-standard);
+  background: var(--md-surface-100);
+  color: var(--md-text-primary);
+}
+
+.input:focus {
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 3px rgba(54, 42, 216, 0.08);
+}
+
+.clearButton {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--md-surface-500);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--md-radius-small);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.clearButton:hover {
+  background: var(--md-surface-200);
+  color: var(--md-text-primary);
+}
+
+.searchFields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.fieldLabel {
+  font-size: 12px;
+  color: var(--md-text-secondary);
+  font-weight: 500;
+}
+
+.fieldCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--md-text-primary);
+  cursor: pointer;
+}
+
+.fieldCheckbox input {
+  margin: 0;
+}
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.filterButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--md-surface-100);
+  border: 1px solid var(--md-surface-300);
+  border-radius: var(--md-radius-small);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  color: var(--md-text-primary);
+}
+
+.filterButton:hover {
+  border-color: var(--md-primary-400);
+  background: var(--md-primary-50);
+}
+
+.filterButton.active {
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border-color: var(--md-primary-500);
+}
+
+.filterCount {
+  background: var(--md-primary-100);
+  color: var(--md-primary-700);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.clearFiltersButton {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid var(--md-error-400);
+  color: var(--md-error-500);
+  border-radius: var(--md-radius-small);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.clearFiltersButton:hover {
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+}
+
+.searchRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  width: 100%;
+}
+
+.fieldsDropdownWrapper {
+  position: relative;
+  margin-left: var(--md-spacing-xs);
+}
+
+.fieldsDropdownButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--md-surface-100);
+  border: 1px solid var(--md-surface-300);
+  border-radius: var(--md-radius-small);
+  font-size: 13px;
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  min-width: 100px;
+  font-weight: 500;
+}
+
+.fieldsDropdownButton:hover {
+  border-color: var(--md-primary-400);
+  background: var(--md-primary-50);
+}
+
+.fieldsDropdownMenu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  min-width: 180px;
+  background: var(--md-surface-50);
+  border: 1px solid var(--md-surface-200);
+  border-radius: var(--md-radius-small);
+  box-shadow: var(--md-elevation-2);
+  z-index: 20;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fieldCheckboxDropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: background var(--md-duration-short2) var(--md-transition-standard);
+  border-radius: var(--md-radius-small);
+}
+
+.fieldCheckboxDropdown:hover {
+  background: var(--md-primary-50);
+}
+
+.fieldCheckboxDropdown input {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .filterBar {
+    padding: var(--md-spacing-sm);
+  }
+
+  .searchFields {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filterSection {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--md-spacing-xs);
+  }
+
+  .fieldsDropdownMenu {
+    min-width: 140px;
+    right: auto;
+    left: 0;
+  }
+}

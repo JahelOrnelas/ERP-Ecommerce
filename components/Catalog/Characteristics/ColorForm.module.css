@@ -1,0 +1,217 @@
+.formContainer {
+  background: var(--md-card-background);
+  border-radius: var(--md-radius-large);
+  box-shadow: var(--md-elevation-2);
+  border: 1px solid var(--md-surface-200);
+  overflow: hidden;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-lg);
+  background: var(--md-surface-50);
+  border-bottom: 1px solid var(--md-surface-200);
+}
+
+.formTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  color: var(--md-text-primary);
+}
+
+.formTitle h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: var(--md-radius-small);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.closeButton:hover {
+  background: var(--md-surface-200);
+  color: var(--md-text-primary);
+}
+
+.closeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form {
+  padding: var(--md-spacing-lg);
+}
+
+.formGroup {
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.input {
+  width: 100%;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border: 1px solid var(--md-surface-300);
+  border-radius: var(--md-radius-medium);
+  font-size: 1rem;
+  color: var(--md-text-primary);
+  background: var(--md-surface-50);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 3px var(--md-primary-100);
+  background: var(--md-surface-background);
+}
+
+.input:disabled {
+  background: var(--md-surface-100);
+  color: var(--md-text-disabled);
+  cursor: not-allowed;
+}
+
+.inputError {
+  border-color: var(--md-error-500);
+}
+
+.inputError:focus {
+  border-color: var(--md-error-500);
+  box-shadow: 0 0 0 3px var(--md-error-100);
+}
+
+.errorMessage {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--md-error-600);
+  margin-top: var(--md-spacing-xs);
+}
+
+.formActions {
+  display: flex;
+  gap: var(--md-spacing-md);
+  justify-content: flex-end;
+  padding-top: var(--md-spacing-md);
+  border-top: 1px solid var(--md-surface-200);
+}
+
+.cancelButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  background: transparent;
+  border: 1px solid var(--md-surface-300);
+  border-radius: var(--md-radius-medium);
+  color: var(--md-text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--md-surface-100);
+  border-color: var(--md-surface-400);
+  color: var(--md-text-primary);
+}
+
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.saveButton {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  background: var(--md-primary-500);
+  border: none;
+  border-radius: var(--md-radius-medium);
+  color: var(--md-text-on-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.saveButton:hover:not(:disabled) {
+  background: var(--md-primary-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+}
+
+.saveButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .formContainer {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .formHeader {
+    padding: var(--md-spacing-md);
+  }
+
+  .form {
+    padding: var(--md-spacing-md);
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .saveButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

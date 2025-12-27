@@ -1,0 +1,299 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--md-spacing-lg);
+}
+
+.modalContent {
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-large);
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-border-color);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--md-text-secondary);
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--md-neutral-100);
+  color: var(--md-text-primary);
+}
+
+.closeButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.modalBody {
+  flex: 1;
+  padding: var(--md-spacing-lg);
+  overflow-y: auto;
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md);
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-lg);
+  font-size: 0.875rem;
+}
+
+.filtersSection {
+  display: flex;
+  flex-direction: row;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-lg);
+  align-items: flex-end;
+}
+
+.yearSelectWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  min-width: 150px;
+}
+
+.yearLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--md-text-secondary);
+  padding-left: var(--md-spacing-sm);
+}
+
+.yearSelect {
+  padding: var(--md-spacing-md) var(--md-spacing-sm);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  background: var(--md-background-primary);
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.yearSelect:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--md-spacing-md);
+  color: var(--md-text-secondary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--md-spacing-md) var(--md-spacing-md) var(--md-spacing-md) 40px;
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  background: var(--md-background-primary);
+  color: var(--md-text-primary);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.salesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.saleItem {
+  padding: var(--md-spacing-md);
+  border: 2px solid var(--md-border-color);
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--md-background-primary);
+}
+
+.saleItem:hover {
+  border-color: var(--md-primary-300);
+  background: var(--md-primary-50);
+}
+
+.saleItem.selected {
+  border-color: var(--md-primary-500);
+  background: var(--md-primary-100);
+}
+
+.saleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.saleId {
+  display: none;
+}
+
+.saleCustomer {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.saleDate {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.saleTotal {
+  font-weight: 600;
+  color: var(--md-primary-600);
+  font-size: 0.875rem;
+}
+
+.loadingMessage,
+.emptyMessage {
+  padding: var(--md-spacing-xl);
+  text-align: center;
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-lg);
+  border-top: 1px solid var(--md-border-color);
+}
+
+.cancelButton,
+.createButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.cancelButton {
+  background: var(--md-background-primary);
+  color: var(--md-text-secondary);
+  border: 1px solid var(--md-border-color);
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--md-neutral-100);
+  color: var(--md-text-primary);
+}
+
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.createButton {
+  background: var(--md-primary-500);
+  color: white;
+}
+
+.createButton:hover:not(:disabled) {
+  background: var(--md-primary-600);
+}
+
+.createButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dark Theme */
+[data-theme="dark"] .modalContent {
+  background: var(--md-background-primary);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .closeButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .saleItem {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .saleItem:hover {
+  border-color: var(--md-primary-400);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme="dark"] .saleItem.selected {
+  border-color: var(--md-primary-500);
+  background: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .cancelButton {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .cancelButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

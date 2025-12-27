@@ -1,0 +1,328 @@
+/* Container */
+.container {
+  padding: var(--md-spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-xl);
+  padding-bottom: var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-card-border);
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-card-background);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.backButton:hover {
+  background: var(--md-card-hover);
+  border-color: var(--md-secondary-400);
+  color: var(--md-text-primary);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  line-height: 1.4;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-lg);
+}
+
+/* Section */
+.section {
+  margin-bottom: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  margin-bottom: var(--md-spacing-md);
+  padding-bottom: var(--md-spacing-sm);
+  border-bottom: 1px solid var(--md-card-border);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.sectionHeader svg {
+  color: var(--md-primary-500);
+}
+
+/* Form Grid */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--md-spacing-md);
+}
+
+/* Checkbox Group */
+.checkboxGroup {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-md);
+  background: var(--md-surface-50);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  font-weight: 500;
+  color: var(--md-text-primary);
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--md-primary-500);
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.infoIcon {
+  color: var(--md-text-secondary);
+  flex-shrink: 0;
+}
+
+.helperText {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--md-text-secondary);
+  line-height: 1.4;
+  padding-left: calc(18px + var(--md-spacing-sm) + 14px + var(--md-spacing-xs));
+}
+
+/* URL Input Group (with image preview) */
+.urlInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+/* Image Upload Group */
+.imageUploadGroup {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.imageLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.imagePreviewContainer {
+  margin-bottom: var(--md-spacing-sm);
+}
+
+.imagePreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100px;
+  padding: var(--md-spacing-sm);
+  background: var(--md-surface-50);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+}
+
+.imagePreview {
+  position: relative;
+  display: inline-block;
+}
+
+.imagePreview img {
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+  border-radius: var(--md-radius-small);
+}
+
+.removeImage {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-error-500);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  box-shadow: var(--md-elevation-2);
+}
+
+.removeImage:hover {
+  background: var(--md-error-600);
+  transform: scale(1.1);
+}
+
+.removeImage:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Color Input Group */
+.colorInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.colorLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.colorPickerContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.colorPicker {
+  width: 60px;
+  height: 40px;
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  background: none;
+  padding: 0;
+}
+
+.colorPicker:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.colorPickerContainer > :last-child {
+  flex: 1;
+}
+
+/* Subdomain Preview */
+.subdomainPreview {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  margin-top: var(--md-spacing-xs);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background: var(--md-surface-50);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.subdomainPreview svg {
+  color: var(--md-primary-500);
+}
+
+.checkIcon {
+  margin-left: auto;
+  color: var(--md-success-500);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md) 0;
+  border-top: 1px solid var(--md-card-border);
+  margin-top: var(--md-spacing-md);
+}
+
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--md-spacing-md);
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkboxGroup {
+    grid-column: 1;
+  }
+
+  .colorPickerContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .colorPicker {
+    width: 100%;
+    height: 50px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
+

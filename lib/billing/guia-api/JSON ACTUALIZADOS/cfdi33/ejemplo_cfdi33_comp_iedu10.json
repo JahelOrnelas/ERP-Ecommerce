@@ -1,0 +1,54 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "IE",
+    "Folio": "19912",
+    "Fecha": "2022-07-19T11:11:11",
+    "FormaPago": "03",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "3000",
+    "Moneda": "MXN",
+    "TipoCambio": "1",
+    "Total": "3000",
+    "TipoDeComprobante": "I",
+    "MetodoPago": "PUE",
+    "LugarExpedicion": "64000",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "TVN0205071Q8",
+      "Nombre": "TV NIÑOS SA DE CV",
+      "UsoCFDI": "G03"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "86121602",
+        "Cantidad": "1",
+        "ClaveUnidad": "E48",
+        "Unidad": "SERVICIO",
+        "Descripcion": "REINSCRIPCION",
+        "ValorUnitario": "3000",
+        "Importe": "3000",
+        "ComplementoConcepto": [
+          {
+            "instEducativas": {
+              "version": "1.0",
+              "nombreAlumno": "CRUZ MATIAS GUILLERMINA",
+              "CURP": "CUMG740829MSPRTL08",
+              "nivelEducativo": "Profesional técnico",
+              "autRVOE": "AMC-D-225/2016",
+              "rfcPago": "TVN0205071Q8"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "",
+    "Comentarios": ""
+  }
+}

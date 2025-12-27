@@ -1,0 +1,593 @@
+.container {
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-md);
+  border: 1px solid var(--md-divider);
+  box-shadow: var(--md-elevation-1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tableContainer {
+  overflow-x: auto;
+  flex: 1;
+  border-radius: var(--md-radius-small);
+  border: 1px solid var(--md-divider);
+  background: var(--md-background-primary);
+  margin-bottom: var(--md-spacing-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.table th {
+  background: var(--md-surface-100);
+  padding: var(--md-spacing-sm);
+  text-align: left;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  border-bottom: 2px solid var(--md-divider);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table td {
+  padding: var(--md-spacing-sm) 4px;
+  border-bottom: 1px solid var(--md-divider);
+  vertical-align: middle;
+  min-width: 100px;
+}
+
+
+/* Anchos específicos para cada columna */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+  /* Código */
+  min-width: 120px;
+  width: 120px;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  /* Descripción */
+  min-width: 200px;
+  width: 200px;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  /* Cantidad */
+  min-width: 80px;
+  width: 80px;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+  /* Precio Unit. */
+  min-width: 100px;
+  width: 100px;
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  /* Impuestos */
+  min-width: 100px;
+  width: 100px;
+}
+
+.table th:nth-child(6),
+.table td:nth-child(6) {
+  /* Total */
+  min-width: 100px;
+  width: 100px;
+}
+
+.table th:nth-child(7),
+.table td:nth-child(7) {
+  /* Acciones */
+  min-width: 100px;
+  width: 100px;
+}
+
+.table tbody tr:hover {
+  background: var(--md-surface-50);
+}
+
+.cellContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: var(--md-spacing-sm);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  background: var(--md-input-background);
+  color: var(--md-text-primary);
+  transition: border-color var(--md-duration-medium1);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.inputFocused {
+  border-color: var(--md-primary-500) !important;
+  box-shadow: 0 0 0 2px var(--md-primary-100) !important;
+  background: var(--md-primary-50);
+}
+
+.inputWithIcon {
+  padding-right: 34px;
+}
+
+.searchIconButton {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--md-primary-600);
+  cursor: pointer;
+  padding: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchIconButton:hover:not(:disabled) {
+  color: var(--md-primary-700);
+}
+
+.searchIconButton:disabled {
+  cursor: not-allowed;
+  color: var(--md-surface-400);
+}
+
+.searchingSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--md-surface-300);
+  border-top: 2px solid var(--md-primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.inputNumber {
+  composes: input;
+  text-align: right;
+}
+
+/* Remover los spinners del input number */
+.inputNumber::-webkit-outer-spin-button,
+.inputNumber::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Para Firefox */
+.inputNumber[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Aplicar lo mismo a todos los inputs de tipo number */
+.input[type=number]::-webkit-outer-spin-button,
+.input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.inputWithIcon {
+  padding-right: 2rem;
+}
+
+.quantityContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.stockInfo {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.75rem;
+}
+
+.stockAvailable {
+  color: var(--md-success-600);
+  font-weight: 500;
+}
+
+.stockReserved {
+  color: var(--md-warning-700);
+  font-weight: 500;
+}
+
+.stockOut {
+  color: var(--md-error-600);
+  font-weight: 500;
+}
+
+.stockIconContainer {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  pointer-events: auto;
+}
+
+.stockIcon {
+  transition: opacity var(--md-duration-short2);
+}
+
+.stockIcon:hover {
+  opacity: 0.7;
+}
+
+/* Contenedor de acciones */
+.actionsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-spacing-xs);
+  min-height: 32px;
+}
+
+.deleteButton {
+  background: var(--md-error-500);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: var(--md-radius-small);
+  padding: var(--md-spacing-xs);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--md-duration-short2);
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: var(--md-error-600);
+}
+
+.deleteButton:disabled {
+  background: var(--md-surface-300);
+  cursor: not-allowed;
+}
+
+.readonlyCell {
+  background: var(--md-surface-50);
+  font-weight: 600;
+  color: var(--md-text-primary);
+  text-align: right;
+  font-family: 'Courier New', monospace;
+}
+
+.actionBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--md-spacing-md);
+  flex-wrap: wrap;
+  padding: var(--md-spacing-sm);
+  background: var(--md-surface-50);
+  border-radius: var(--md-radius-small);
+  border: 1px solid var(--md-divider);
+}
+
+.keyboardHelp {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-lg);
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  flex-wrap: wrap;
+}
+
+.helpHeader {
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin-right: var(--md-spacing-sm);
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  white-space: nowrap;
+}
+
+.key {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", monospace;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  background: var(--md-surface-100);
+  border: 1px solid var(--md-divider);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 var(--md-divider);
+  min-width: 20px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+
+
+/* Modal de búsqueda */
+.searchOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--md-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.searchModal {
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-medium);
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--md-elevation-4);
+}
+
+.searchHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.searchHeader h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--md-text-secondary);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--md-radius-small);
+  transition: background-color var(--md-duration-short2);
+}
+
+.closeButton:hover {
+  background: var(--md-surface-100);
+}
+
+.searchInputContainer {
+  position: relative;
+  padding: var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.searchIcon {
+  position: absolute;
+  left: calc(var(--md-spacing-lg) + var(--md-spacing-sm));
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--md-text-secondary);
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--md-spacing-md) var(--md-spacing-md) var(--md-spacing-md) 2.5rem;
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 1rem;
+  background: var(--md-input-background);
+  color: var(--md-text-primary);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.searchResults {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--md-spacing-sm);
+  max-height: 400px;
+}
+
+.productItem {
+  padding: var(--md-spacing-md);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-small);
+  margin-bottom: var(--md-spacing-sm);
+  cursor: pointer;
+  transition: all var(--md-duration-short2);
+}
+
+.productItem:hover,
+.productItemActive {
+  background: var(--md-surface-50);
+  border-color: var(--md-primary-500);
+  box-shadow: var(--md-elevation-1);
+}
+
+.productItemActive {
+  background: var(--md-primary-100);
+}
+
+.productItem:last-child {
+  margin-bottom: 0;
+}
+
+.productHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.productName {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.productCode {
+  font-size: 0.875rem;
+  color: var(--md-primary-600);
+  font-weight: 600;
+  background: var(--md-primary-50);
+  padding: 2px 6px;
+  border-radius: var(--md-radius-small);
+}
+
+.productPrice {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+  color: var(--md-success-600);
+  font-size: 0.875rem;
+}
+
+.noResults {
+  text-align: center;
+  padding: var(--md-spacing-xl);
+  color: var(--md-text-secondary);
+  font-style: italic;
+}
+
+/* Scrollbar personalizado */
+.tableContainer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tableContainer::-webkit-scrollbar-track {
+  background: var(--md-surface-100);
+  border-radius: var(--md-radius-small);
+}
+
+.tableContainer::-webkit-scrollbar-thumb {
+  background: var(--md-surface-400);
+  border-radius: var(--md-radius-small);
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover {
+  background: var(--md-surface-500);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table {
+    min-width: 700px;
+  }
+
+  .searchModal {
+    width: 95%;
+    margin: var(--md-spacing-md);
+  }
+
+  .input,
+  .inputNumber {
+    font-size: 0.8rem;
+    padding: var(--md-spacing-xs);
+  }
+}
+
+/* Estilos para conceptos libres */
+.freeConceptRow {
+  background-color: rgba(33, 150, 243, 0.05);
+  border-left: 3px solid var(--md-primary);
+}
+
+.unauthorizedFreeConcept {
+  background-color: rgba(244, 67, 54, 0.05);
+  border-left: 3px solid var(--md-error);
+}
+
+.freeConceptIndicator {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.freeConceptIcon {
+  color: var(--md-primary);
+}
+
+.authorizedIcon {
+  color: var(--md-primary);
+}
+
+.unauthorizedIcon {
+  color: var(--md-error);
+}
+
+/* Estilos para campos deshabilitados */
+.inputDisabled {
+  background-color: #f5f5f5 !important;
+  color: #999 !important;
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}
+
+.inputDisabled:focus {
+  border-color: #ddd !important;
+  box-shadow: none !important;
+}

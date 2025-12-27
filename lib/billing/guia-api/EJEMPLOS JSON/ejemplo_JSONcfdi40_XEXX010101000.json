@@ -1,0 +1,73 @@
+{
+  "Comprobante": {
+    "Version":"4.0",
+    "Serie": "LC-X",
+    "Folio": "1",
+    "Fecha": "2022-05-19T11:11:11",
+    "FormaPago": "99",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "510.00",
+    "Moneda": "USD",
+    "TipoCambio": "19.9800",
+    "Total": "510.00",
+    "Exportacion":"01",
+    "TipoDeComprobante": "I",
+    "MetodoPago": "PPD",
+    "LugarExpedicion": "72000",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "XEXX010101000",
+      "Nombre": "CENTURY GOLD MEXICO LLC",
+      "NumRegIdTrib": "410908057",
+      "ResidenciaFiscal": "USA",
+      "RegimenFiscalReceptor":"616",
+      "DomicilioFiscalReceptor":"72000",
+      "UsoCFDI": "S01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "24121511",
+        "NoIdentificacion": "CJ2414",
+        "Cantidad": "600.000000",
+        "ClaveUnidad": "H87",
+        "Unidad": "Pieza",
+        "Descripcion": "BOX 24X15X9 EMPKPB0535 PO: QU-000766",
+        "ValorUnitario": "0.850000",
+        "Importe": "510.000000",
+        "ObjetoImp":"02",
+        "Impuestos":
+        {
+          "Traslados": [
+            {
+              "Base": "510.000000",
+              "Impuesto": "002",
+              "TipoFactor": "Tasa",
+              "TasaOCuota": "0.000000",
+              "Importe": "0.000000"
+            }
+          ]
+        }
+      }
+    ],
+    "Impuestos": {
+      "TotalImpuestosTrasladados": "0.00",
+      "Traslados": [
+        {
+          "Base": "510.00",
+          "Impuesto": "002",
+          "TipoFactor": "Tasa",
+          "TasaOCuota": "0.000000",
+          "Importe": "0.00"
+        }
+      ]
+    }
+  },
+  "CamposPDF": {
+    "tipoComprobante": "FACTURA",
+    "Comentarios": "Ninguno"
+  }
+}

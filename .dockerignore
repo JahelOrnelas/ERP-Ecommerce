@@ -1,0 +1,73 @@
+# Dependencias
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de Next.js
+.next/
+out/
+
+# Archivos de entorno
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos de Git
+.git
+.gitignore
+
+# Archivos de Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Archivos de documentación
+README.md
+*.md
+
+# Archivos de testing
+coverage/
+.nyc_output
+tests/
+
+# Archivos de logs
+logs
+*.log
+
+# Archivos temporales
+tmp/
+temp/
+
+# # Archivos de Prisma (excepto schema)
+# prisma/migrations/
+
+# Archivos de build
+dist/
+build/
+
+# Archivos de configuración local
+next.config.local.js
+next.config.local.ts
+
+# Archivos de TypeScript
+*.tsbuildinfo
+
+# Archivos de ESLint
+.eslintcache
+
+# Archivos de Prettier
+.prettierrc
+.prettierignore

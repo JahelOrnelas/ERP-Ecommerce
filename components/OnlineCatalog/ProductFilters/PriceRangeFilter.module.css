@@ -1,0 +1,171 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.clearButton {
+  background: none;
+  border: none;
+  color: var(--primary-color, #007bff);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.clearButton:hover {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inputGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputGroup label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.currency {
+  position: absolute;
+  left: 12px;
+  font-size: 0.938rem;
+  color: #666;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px 10px 28px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.938rem;
+  color: #333;
+  background: white;
+  color-scheme: light;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:hover {
+  border-color: #aaa;
+  background: white;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary-color, #007bff);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  background: white;
+}
+
+.input::placeholder {
+  color: #ccc;
+}
+
+/* Ocultar flechas de number input en Chrome, Safari, Edge, Opera */
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Ocultar flechas de number input en Firefox */
+.input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.separator {
+  padding-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #999;
+}
+
+.error {
+  padding: 8px 12px;
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  color: #c33;
+  font-size: 0.813rem;
+}
+
+.applyButton {
+  width: 100%;
+  padding: 10px;
+  background: var(--primary-color, #007bff);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.938rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.applyButton:hover {
+  opacity: 0.9;
+}
+
+.applyButton:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .separator {
+    display: none;
+  }
+
+  .input {
+    padding: 8px 10px 8px 24px;
+    font-size: 0.875rem;
+  }
+
+  .currency {
+    left: 10px;
+  }
+
+  .applyButton {
+    padding: 8px;
+    font-size: 0.875rem;
+  }
+}

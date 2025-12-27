@@ -1,0 +1,258 @@
+.container {
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  box-shadow: var(--md-elevation-1);
+}
+
+.overallProgress {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-xs) 0;
+}
+
+.progressLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--md-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 120px;
+}
+
+.progressBarContainer {
+  flex: 1;
+  height: 8px;
+  background: var(--md-background-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--md-primary-500), var(--md-primary-600));
+  border-radius: 4px;
+  transition: width var(--md-duration-medium2) var(--md-transition-emphasized);
+}
+
+.progressPercentage {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--md-primary-600);
+  min-width: 45px;
+  text-align: right;
+}
+
+.chipsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-xs);
+  padding-top: var(--md-spacing-xs);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: 6px 12px;
+  border-radius: var(--md-radius-medium);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  transition: all var(--md-duration-short1) var(--md-transition-standard);
+  position: relative;
+  box-shadow: var(--md-elevation-1);
+}
+
+.chip.clickable {
+  cursor: pointer;
+}
+
+.chip.clickable:hover {
+  border-color: var(--md-primary-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+  background: var(--md-card-hover);
+}
+
+.chipComplete {
+  background: var(--md-success-50);
+  border-color: var(--md-success-200);
+}
+
+.chipIncomplete {
+  background: var(--md-warning-50);
+  border-color: var(--md-warning-200);
+}
+
+.chipOptional {
+  background: var(--md-info-50);
+  border-color: var(--md-info-200);
+}
+
+.chipIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.iconComplete {
+  color: var(--md-success-600);
+}
+
+.iconIncomplete {
+  color: var(--md-warning-600);
+}
+
+.iconOptional {
+  color: var(--md-info-600);
+}
+
+.chipContent {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.chipName {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.chipPercentage {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-primary-600);
+}
+
+.tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm);
+  box-shadow: var(--md-elevation-4);
+  z-index: 1000;
+  min-width: 200px;
+  max-width: 300px;
+  animation: tooltipFadeIn 0.2s var(--md-transition-standard);
+}
+
+.tooltipArrow {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: var(--md-card-background);
+  border-left: 1px solid var(--md-card-border);
+  border-top: 1px solid var(--md-card-border);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltipContent {
+  position: relative;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--md-text-primary);
+}
+
+.tooltipContent strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.tooltipContent ul {
+  margin: 4px 0 0;
+  padding-left: var(--md-spacing-md);
+  list-style: disc;
+}
+
+.tooltipContent li {
+  margin-bottom: 2px;
+  color: var(--md-text-secondary);
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Dark mode */
+[data-theme="dark"] .container {
+  background: var(--md-card-background);
+  border-color: var(--md-card-border);
+}
+
+[data-theme="dark"] .chip {
+  background: var(--md-card-background);
+  border-color: var(--md-card-border);
+}
+
+[data-theme="dark"] .chip.clickable:hover {
+  background: var(--md-card-hover);
+}
+
+[data-theme="dark"] .chipComplete {
+  background: rgba(46, 125, 50, 0.15);
+}
+
+[data-theme="dark"] .chipIncomplete {
+  background: rgba(237, 108, 2, 0.15);
+}
+
+[data-theme="dark"] .chipOptional {
+  background: rgba(2, 136, 209, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  }
+
+  .overallProgress {
+    flex-wrap: wrap;
+  }
+
+  .progressLabel {
+    min-width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .chipsContainer {
+    gap: 4px;
+  }
+
+  .chip {
+    padding: 4px 8px;
+  }
+
+  .chipName {
+    font-size: 0.75rem;
+  }
+
+  .chipPercentage {
+    font-size: 0.7rem;
+  }
+}

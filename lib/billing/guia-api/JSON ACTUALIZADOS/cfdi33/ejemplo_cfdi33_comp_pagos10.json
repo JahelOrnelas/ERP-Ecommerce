@@ -1,0 +1,65 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "REP",
+    "Folio": "1",
+    "Fecha": "2022-07-19T11:11:11",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "0",
+    "Moneda": "XXX",
+    "Total": "0",
+    "TipoDeComprobante": "P",
+    "LugarExpedicion": "51898",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "XAXX010101000",
+      "Nombre": "PÚBLICO EN GENERAL",
+      "UsoCFDI": "P01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "84111506",
+        "Cantidad": "1",
+        "ClaveUnidad": "ACT",
+        "Descripcion": "Pago",
+        "ValorUnitario": "0.00",
+        "Importe": "0.00"
+      }
+    ],
+    "Complemento": [
+      {
+        "Pagos": {
+          "Version": "1.0",
+          "Pago": [
+            {
+              "FechaPago": "2018-03-26T11:00:00",
+              "FormaDePagoP": "03",
+              "MonedaP": "MXN",
+              "Monto": "14.30",
+              "NumOperacion": "GD",
+              "DoctoRelacionado": [
+                {
+                  "IdDocumento": "FFFFFFFF-A86A-9C3A-C7D9-7E1F1409BC84",
+                  "MonedaDR": "MXN",
+                  "MetodoDePagoDR": "PPD",
+                  "NumParcialidad": "1",
+                  "ImpSaldoAnt": "14.30",
+                  "ImpPagado": "5.00",
+                  "ImpSaldoInsoluto": "9.30"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "RECEPCIÓN DE PAGOS",
+    "Comentarios": "Aquí van los comentarios de la factura."
+  }
+}

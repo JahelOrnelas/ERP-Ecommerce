@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factura Electrónica</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: {{fontFamily}};
+      font-size: 9pt;
+      color: #000;
+      line-height: 1.3;
+      padding: 0.2in;
+      margin: 0;
+      width: 100%;
+      min-height: 11in;
+      box-sizing: border-box;
+      text-align: {{textAlignment}};
+    }
+
+    @page {
+      size: Letter;
+      margin: 0;
+    }
+
+    .banda-superior {
+      display: flex;
+      background-color: {{primaryColor}};
+      color: white;
+      padding: 8px;
+      margin-bottom: 4px;
+    }
+
+    .banda-logo {
+      flex: 0 0 40%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo {
+      max-width: 80px;
+      max-height: 40px;
+      background-color: white;
+      padding: 3px;
+      border-radius: 4px;
+    }
+
+    .nombre-comercial {
+      font-size: 12pt;
+      font-weight: bold;
+    }
+
+    .banda-emisor {
+      flex: 0 0 60%;
+      text-align: right;
+      font-size: 9pt;
+    }
+
+    .banda-emisor h1 {
+      font-size: 12pt;
+      margin-bottom: 3px;
+    }
+
+    .banda-emisor p {
+      font-size: 8pt;
+      margin: 2px 0;
+    }
+
+    .banda-datos {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px;
+      background-color: #f5f5f5;
+      margin-bottom: 4px;
+      border: 1px solid #ddd;
+    }
+
+    .datos-pago {
+      flex: 1;
+    }
+
+    .datos-pago p {
+      margin: 3px 0;
+    }
+
+    .recuadro-folio {
+      background-color: {{primaryColor}};
+      color: white;
+      padding: 6px 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .recuadro-folio h2 {
+      font-size: 12pt;
+      margin-bottom: 3px;
+    }
+
+    .recuadro-folio p {
+      margin: 1px 0;
+      font-size: 8pt;
+    }
+
+    .cliente-section {
+      padding: 4px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 10pt;
+      font-weight: bold;
+      color: {{primaryColor}};
+      margin-bottom: 3px;
+      border-bottom: 2px solid {{primaryColor}};
+      padding-bottom: 1px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .info-item {
+      font-size: 8pt;
+      margin: 2px 0;
+    }
+
+    .info-label {
+      font-weight: bold;
+      display: block;
+    }
+
+    .conceptos-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3px 0;
+      font-size: 8pt;
+    }
+
+    .conceptos-table th {
+      background-color: {{primaryColor}};
+      color: white;
+      padding: 3px 2px;
+      text-align: left;
+      font-size: 8pt;
+    }
+
+    .conceptos-table td {
+      padding: 3px 2px;
+      border-bottom: 1px solid #ddd;
+      font-size: 8pt;
+    }
+
+    .conceptos-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .totales-section {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+      gap: 10px;
+    }
+
+    .importe-letra {
+      flex: 1;
+      background-color: #f0f0f0;
+      padding: 6px;
+      border: 1px solid #ddd;
+
+      border-left: 4px solid {{primaryColor}};
+      font-size: 8pt;
+    }
+
+    .importe-letra-title {
+      font-weight: bold;
+
+      color: {{primaryColor}};
+      margin-bottom: 3px;
+      font-size: 9pt;
+    }
+
+    .totales-box {
+      flex: 0 0 220px;
+
+      background-color: {{primaryColor}};
+      color: white;
+      padding: 6px;
+      border-radius: 4px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 8pt;
+    }
+
+    .total-row.final {
+      font-size: 11pt;
+      font-weight: bold;
+      border-top: 2px solid white;
+      border-bottom: none;
+      margin-top: 3px;
+      padding-top: 4px;
+    }
+
+    .related-banda {
+      background-color: #f5f5f5;
+      padding: 4px;
+      margin: 4px 0;
+
+      border-left: 4px solid {{primaryColor}};
+      font-size: 8pt;
+    }
+
+    .related-banda-title {
+      font-weight: bold;
+
+      color: {{primaryColor}};
+      margin-bottom: 2px;
+      font-size: 9pt;
+    }
+
+    .pie-section {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 20px;
+    }
+
+    .qr-container {
+      flex: 0 0 110px;
+      text-align: center;
+    }
+
+    .qr-image {
+      width: 100px;
+      height: 100px;
+
+      border: 2px solid {{primaryColor}};
+      border-radius: 4px;
+    }
+
+    .certificados-info {
+      flex: 1;
+      font-size: 7pt;
+      background-color: #f9f9f9;
+      padding: 4px;
+      border: 1px solid #ddd;
+    }
+
+    .certificado-row {
+      margin: 2px 0;
+      word-break: break-all;
+      line-height: 1.2;
+    }
+
+    .sello-text {
+      font-family: monospace;
+      font-size: 6pt;
+      word-break: break-all;
+      line-height: 1.1;
+    }
+
+    .leyenda {
+      text-align: center;
+      font-size: 8pt;
+      font-weight: bold;
+      margin: 4px 0 2px 0;
+
+      color: {{primaryColor}};
+    }
+
+    .impuestos-detail {
+      font-size: 7pt;
+      color: #666;
+      margin-top: 1px;
+      line-height: 1.2;
+    }
+
+    .pie-section {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      gap: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Banda Superior a Color -->
+  <div class="banda-superior">
+    <div class="banda-logo">
+      {{#if logoUrl}}
+      <img src="{{logoUrl}}" alt="Logo" class="logo">
+      {{/if}}
+      <div class="nombre-comercial">
+        {{#if emisor.nombreComercial}}
+        {{emisor.nombreComercial}}
+        {{else}}
+        {{emisor.razonSocial}}
+        {{/if}}
+      </div>
+    </div>
+    <div class="banda-emisor">
+      <h1>{{emisor.razonSocial}}</h1>
+      <p><strong>RFC:</strong> {{emisor.rfc}}</p>
+      <p><strong>Régimen Fiscal:</strong> {{emisor.regimenFiscal}}</p>
+      <p><strong>Lugar de Expedición:</strong> {{lugarExpedicion}}</p>
+      <!-- Información de paginación se agregará automáticamente si hay múltiples páginas -->
+    </div>
+  </div>
+
+  <!-- Segunda Banda de Datos Generales -->
+  <div class="banda-datos">
+    <div class="datos-pago">
+      <p><strong>Forma de Pago:</strong> {{formaPago}}</p>
+      <p><strong>Método de Pago:</strong> {{metodoPago}}</p>
+      <p><strong>Moneda:</strong> {{moneda}} {{#if tipoCambio}}(TC: {{tipoCambio}}){{/if}}</p>
+      {{#if exportacion}}
+      <p><strong>Exportación:</strong> {{exportacion}}</p>
+      {{/if}}
+    </div>
+    <div class="recuadro-folio">
+      <h2>{{tipoComprobante}}</h2>
+      <p><strong>{{serie}}-{{folio}}</strong></p>
+      <p>{{fecha}}</p>
+      {{#if tipoCambio}}
+      <p>TC: {{tipoCambio}}</p>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Datos del Cliente -->
+  <div class="cliente-section">
+    <div class="section-title">DATOS DEL CLIENTE</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Nombre/Razón Social:</span>
+        {{receptor.nombre}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">RFC:</span>
+        {{receptor.rfc}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Domicilio Fiscal:</span>
+        {{receptor.domicilioFiscal}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Uso de CFDI:</span>
+        {{receptor.usoCFDI}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Régimen Fiscal:</span>
+        {{receptor.regimenFiscal}}
+      </div>
+      {{#if receptor.direccionCompleta}}
+      <div class="info-item">
+        <span class="info-label">Dirección:</span>
+        {{receptor.direccionCompleta}}
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Tabla de Conceptos -->
+  <table class="conceptos-table">
+    <thead>
+      <tr>
+        <th class="text-center">Cantidad</th>
+        <th>Unidad</th>
+        <th class="text-center">Clave SAT</th>
+        <th>Concepto/Descripción</th>
+        <th class="text-right">Valor Unitario</th>
+        <th class="text-right">Descuentos</th>
+        <th class="text-center">Impuestos</th>
+        <th class="text-right">Importe</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each conceptos}}
+      <tr>
+        <td class="text-center">{{cantidad}}</td>
+        <td>{{claveUnidad}}{{#if unidad}} - {{unidad}}{{/if}}</td>
+        <td class="text-center">{{claveProdServ}}</td>
+        <td>{{descripcion}}</td>
+        <td class="text-right">${{valorUnitario}}</td>
+        <td class="text-right">{{#if descuento}}${{descuento}}{{else}}-{{/if}}</td>
+        <td class="text-center" style="font-size: 7pt; white-space: nowrap;">
+          {{#if taxes}}
+            {{objetoImp}} | {{#each taxes}}{{impuesto}}{{#if tasaOCuota}} ({{tasaOCuota}}){{/if}} ${{importe}}{{/each}} | <strong>${{totalImpuestos}}</strong>
+          {{else}}
+            {{objetoImp}} | -
+          {{/if}}
+        </td>
+        <td class="text-right">${{importe}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- Importe con Letra y Totales -->
+  <div class="totales-section">
+    <div class="importe-letra">
+      <div class="importe-letra-title">IMPORTE CON LETRA</div>
+      {{#if totalConLetra}}
+      {{totalConLetra}}
+      {{else}}
+      (Total con letra no disponible)
+      {{/if}}
+    </div>
+    <div class="totales-box">
+      <div class="total-row">
+        <span>Subtotal:</span>
+        <span>${{subtotal}}</span>
+      </div>
+      {{#if descuento}}
+      <div class="total-row">
+        <span>Descuento:</span>
+        <span>${{descuento}}</span>
+      </div>
+      {{/if}}
+      {{#each impuestos.traslados}}
+      <div class="total-row">
+        <span>{{impuesto}} {{tasaOCuota}}:</span>
+        <span>${{importe}}</span>
+      </div>
+      {{/each}}
+      {{#each impuestos.retenciones}}
+      <div class="total-row">
+        <span>Ret. {{impuesto}}:</span>
+        <span>-${{importe}}</span>
+      </div>
+      {{/each}}
+      <div class="total-row final">
+        <span>TOTAL:</span>
+        <span>${{total}}</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Pie con QR y Certificados -->
+  <div class="pie-section">
+    <div class="qr-container">
+      {{#if qrCodeBase64}}
+      <img src="data:image/png;base64,{{qrCodeBase64}}" alt="Código QR" class="qr-image">
+      {{/if}}
+      <p style="font-size: 8pt; margin-top: 5px;">Código QR</p>
+    </div>
+    <div class="certificados-info">
+      <div class="certificado-row">
+        <strong>Folio Fiscal (UUID):</strong> {{uuid}}
+      </div>
+      <div class="certificado-row">
+        <strong>No. Certificado Emisor:</strong> {{noCertificadoEmisor}}
+      </div>
+      <div class="certificado-row">
+        <strong>No. Certificado SAT:</strong> {{noCertificadoSAT}}
+      </div>
+      <div class="certificado-row">
+        <strong>Fecha y Hora de Certificación:</strong> {{fechaTimbrado}}
+      </div>
+      <div class="certificado-row">
+        <strong>Sello Digital del CFDI:</strong><br>
+        <span class="sello-text">{{selloDigital}}</span>
+      </div>
+      <div class="certificado-row">
+        <strong>Sello Digital del SAT:</strong><br>
+        <span class="sello-text">{{selloSAT}}</span>
+      </div>
+      <div class="certificado-row">
+        <strong>Cadena Original:</strong><br>
+        <span class="sello-text">{{cadenaOriginal}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leyenda -->
+  <div class="leyenda">
+    Este documento es una representación impresa de un CFDI
+  </div>
+</body>
+
+</html>

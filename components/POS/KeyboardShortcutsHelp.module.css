@@ -1,0 +1,175 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--md-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: var(--md-spacing-lg);
+}
+
+.modal {
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-large);
+  box-shadow: var(--md-elevation-24);
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--md-card-border);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-lg);
+  border-bottom: 1px solid var(--md-divider);
+  background-color: var(--md-surface-50);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.title h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  padding: var(--md-spacing-xs);
+  border-radius: var(--md-radius-small);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.closeButton:hover {
+  background-color: var(--md-surface-100);
+  color: var(--md-text-primary);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--md-spacing-lg);
+}
+
+.shortcutsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--md-spacing-lg);
+}
+
+.section {
+  background-color: var(--md-surface-50);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-md);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--md-spacing-md) 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.shortcutsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.shortcutItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-sm);
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-small);
+  border: 1px solid var(--md-card-border);
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.key {
+  background-color: var(--md-surface-100);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-small);
+  padding: 4px 8px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  min-width: 24px;
+  text-align: center;
+  box-shadow: var(--md-elevation-1);
+}
+
+.plus {
+  color: var(--md-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.description {
+  font-size: 13px;
+  color: var(--md-text-secondary);
+  flex: 1;
+  text-align: right;
+}
+
+.footer {
+  margin-top: var(--md-spacing-lg);
+  padding-top: var(--md-spacing-md);
+  border-top: 1px solid var(--md-divider);
+}
+
+.footerText {
+  margin: 0;
+  font-size: 12px;
+  color: var(--md-text-secondary);
+  text-align: center;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal {
+    width: 100%;
+    max-height: 90vh;
+  }
+
+  .shortcutsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .shortcutItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--md-spacing-xs);
+  }
+
+  .description {
+    text-align: left;
+  }
+}

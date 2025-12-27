@@ -1,0 +1,139 @@
+.container {
+  margin-top: var(--md-spacing-xl);
+}
+
+.header {
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.header h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0 0 var(--md-spacing-xs) 0;
+}
+
+.header p {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  margin: 0;
+}
+
+.limitsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--md-spacing-lg);
+}
+
+.categoryCard {
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-large);
+  padding: var(--md-spacing-lg);
+  box-shadow: var(--md-elevation-1);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.categoryCard:hover {
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-2px);
+}
+
+.categoryHeader {
+  margin-bottom: var(--md-spacing-md);
+  padding-bottom: var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.categoryHeader h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.875rem;
+}
+
+.limitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+}
+
+.limitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-sm);
+  border-radius: var(--md-radius-small);
+  transition: background-color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.limitItem:hover {
+  background: var(--md-background-secondary);
+}
+
+.limitIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.iconCheck {
+  color: var(--md-success-600);
+}
+
+.iconX {
+  color: var(--md-error-600);
+}
+
+.iconInfinity {
+  color: var(--md-primary-600);
+}
+
+.limitContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+}
+
+.limitName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  line-height: 1.4;
+}
+
+.limitValue {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  font-weight: 500;
+}
+
+.limitDescription {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  opacity: 0.8;
+  line-height: 1.4;
+  margin-top: var(--md-spacing-xs);
+}
+
+@media (max-width: 768px) {
+  .limitsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .header h3 {
+    font-size: 1.25rem;
+  }
+}
+

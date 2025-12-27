@@ -1,0 +1,616 @@
+.container {
+  padding: var(--md-spacing-xl);
+  background: var(--md-background-primary);
+  min-height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--md-spacing-lg);
+  margin-bottom: var(--md-spacing-xl);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--md-text-primary);
+}
+
+.header p {
+  margin: var(--md-spacing-xs) 0 0;
+  color: var(--md-text-secondary);
+}
+
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  border: 1px solid var(--md-button-secondary-border);
+  background: var(--md-button-secondary-bg);
+  color: var(--md-text-primary);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border-radius: var(--md-radius-medium);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: var(--md-button-secondary-hover);
+  border-color: var(--md-button-secondary-border-hover);
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.statusSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-xl);
+}
+
+.statusCard {
+  display: flex;
+  gap: var(--md-spacing-md);
+  align-items: flex-start;
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-lg);
+  box-shadow: var(--md-elevation-1);
+}
+
+.statusCardSuccess {
+  border-color: var(--md-success-400);
+  background: var(--md-success-50);
+}
+
+.statusCardWarning {
+  border-color: var(--md-warning-400);
+  background: var(--md-warning-50);
+}
+
+.statusCard h3 {
+  margin: 0 0 var(--md-spacing-xs);
+  color: var(--md-text-primary);
+}
+
+.statusCard p {
+  margin: 0;
+  color: var(--md-text-secondary);
+}
+
+.statusIcon {
+  flex-shrink: 0;
+  color: var(--md-primary-600);
+}
+
+.statusCardSuccess .statusIcon {
+  color: var(--md-success-500);
+}
+
+.statusCardWarning .statusIcon {
+  color: var(--md-warning-600);
+}
+
+.statusMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-md);
+  margin-top: var(--md-spacing-sm);
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-sm);
+  margin-top: var(--md-spacing-md);
+}
+
+.downloadButton,
+.retryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  font-weight: 500;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+
+.downloadButton {
+  background: var(--md-primary-600);
+  color: var(--md-primary-contrast);
+}
+
+.downloadButton:hover {
+  background: var(--md-primary-500);
+  color: var(--md-primary-contrast);
+}
+
+.retryButton {
+  background: var(--md-button-secondary-bg);
+  color: var(--md-text-primary);
+  border-color: var(--md-button-secondary-border);
+}
+
+.retryButton:hover {
+  background: var(--md-button-secondary-hover);
+  border-color: var(--md-button-secondary-border-hover);
+}
+
+.helperText {
+  margin-top: var(--md-spacing-sm);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.printersSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  padding: calc(var(--md-spacing-lg) + var(--md-spacing-sm));
+  box-shadow: var(--md-elevation-1);
+}
+
+.ticketSection {
+  margin-top: var(--md-spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  padding: calc(var(--md-spacing-lg) + var(--md-spacing-sm));
+  box-shadow: var(--md-elevation-1);
+}
+
+.ticketSubtitle {
+  margin: var(--md-spacing-xxs) 0 0;
+  color: var(--md-text-secondary);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--md-spacing-md);
+  flex-wrap: wrap;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--md-text-primary);
+}
+
+.ticketStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  font-size: 0.875rem;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border-radius: var(--md-radius-medium);
+  border: 1px solid transparent;
+}
+
+.ticketStatusSuccess {
+  background: var(--md-success-50);
+  border-color: var(--md-success-200);
+  color: var(--md-success-700);
+}
+
+.ticketStatusError {
+  background: var(--md-error-50);
+  border-color: var(--md-error-200);
+  color: var(--md-error-700);
+}
+
+.sectionActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  flex-wrap: wrap;
+}
+
+.ticketForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-lg);
+}
+
+.ticketBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-lg);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  background: var(--md-background-primary);
+}
+
+.ticketBlockHeader h3 {
+  margin: 0;
+  color: var(--md-text-primary);
+}
+
+.ticketBlockHeader p {
+  margin: var(--md-spacing-xxs) 0 0;
+  color: var(--md-text-secondary);
+  font-size: 0.9rem;
+}
+
+.ticketPaperOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-sm);
+}
+
+.ticketPaperOption {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  background: var(--md-background-primary);
+  cursor: pointer;
+  min-width: 220px;
+  transition: border-color var(--md-duration-medium1) var(--md-transition-standard),
+    box-shadow var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.ticketPaperOption input {
+  margin-top: 4px;
+}
+
+.ticketPaperOptionActive {
+  border-color: var(--md-primary-400);
+  box-shadow: var(--md-elevation-2);
+  background: var(--md-primary-25, rgba(59, 130, 246, 0.08));
+}
+
+.ticketPaperTitle {
+  display: block;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.ticketPaperDescription {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--md-text-secondary);
+  margin-top: 2px;
+}
+
+.ticketLineWidth {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border-radius: var(--md-radius-medium);
+  border: 1px solid var(--md-button-secondary-border);
+  background: var(--md-button-secondary-bg);
+  color: var(--md-text-primary);
+  font-size: 0.9rem;
+}
+
+.ticketFieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--md-spacing-md);
+}
+
+.ticketField,
+.ticketFieldFull {
+  width: 100%;
+}
+
+.ticketFieldFull {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketLogoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-lg);
+  flex-wrap: wrap;
+}
+
+.ticketLogoPreview {
+  width: 140px;
+  height: 140px;
+  border: 1px dashed var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--md-button-secondary-bg);
+  overflow: hidden;
+}
+
+.ticketLogoPreview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ticketLogoPlaceholder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xxs);
+  align-items: center;
+  color: var(--md-text-secondary);
+  font-size: 0.85rem;
+}
+
+.ticketLogoActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.ticketHelper {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--md-text-secondary);
+  max-width: 360px;
+}
+
+.ticketFileInput {
+  display: none;
+}
+
+.ticketHiddenSubmit {
+  display: none;
+}
+
+.testPrintStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  margin-top: var(--md-spacing-md);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border-radius: var(--md-radius-medium);
+  border: 1px solid var(--md-button-secondary-border);
+  background: var(--md-button-secondary-bg);
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.testPrintStatusSuccess {
+  background: var(--md-success-50);
+  border-color: var(--md-success-200);
+  color: var(--md-success-700);
+}
+
+.testPrintStatusError {
+  background: var(--md-error-50);
+  border-color: var(--md-error-200);
+  color: var(--md-error-700);
+}
+
+.errorBox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+  border: 1px solid var(--md-error-200);
+  border-radius: var(--md-radius-medium);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+}
+
+.emptyState,
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-xl) var(--md-spacing-lg);
+  color: var(--md-text-secondary);
+}
+
+.emptyState h3 {
+  margin: 0;
+  color: var(--md-text-primary);
+}
+
+.printersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--md-spacing-md);
+}
+
+.printerCard {
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  background: var(--md-background-primary);
+  padding: var(--md-spacing-lg);
+  padding-block: calc(var(--md-spacing-md) + var(--md-spacing-xs));
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  box-shadow: var(--md-elevation-1);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  cursor: pointer;
+}
+
+.printerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--md-spacing-sm);
+}
+
+.printerBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.printerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  color: var(--md-text-primary);
+  font-weight: 600;
+}
+
+.defaultBadge {
+  background: var(--md-success-100);
+  color: var(--md-success-700);
+  border-radius: var(--md-radius-pill);
+  padding: 2px var(--md-spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.printerDetails {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: var(--md-spacing-sm);
+}
+
+.printerDetails div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.printerDetails dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-text-tertiary, var(--md-text-secondary));
+}
+
+.printerDetails dd {
+  margin: 0;
+  color: var(--md-text-primary);
+  word-break: break-word;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: calc(1.35em * 2);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.printerCard:hover {
+  border-color: var(--md-primary-400);
+  box-shadow: var(--md-elevation-4);
+}
+
+.printerCard:focus-visible {
+  outline: 2px solid var(--md-primary-500);
+  outline-offset: 2px;
+}
+
+.printerCardSelected {
+  border-color: var(--md-primary-500);
+  box-shadow: var(--md-elevation-4);
+  background: var(--md-primary-25, rgba(59, 130, 246, 0.08));
+}
+
+.printerCardSelected:hover {
+  border-color: var(--md-primary-500);
+}
+
+.selectedIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-spacing-xxs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--md-primary-700);
+  background: var(--md-primary-50);
+  padding: 2px var(--md-spacing-sm);
+  border-radius: var(--md-radius-pill);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--md-spacing-lg);
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .printersSection {
+    padding: var(--md-spacing-lg);
+  }
+
+  .ticketSection {
+    padding: var(--md-spacing-lg);
+  }
+
+  .ticketBlock {
+    padding: var(--md-spacing-md);
+  }
+
+  .ticketFieldsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticketLogoRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ticketLogoPreview {
+    width: 100%;
+    max-width: 260px;
+    height: 120px;
+  }
+
+  .printersGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .printerDetails {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .printersGrid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "CP",
+    "Folio": "1",
+    "Fecha": "2022-07-19T11:11:11",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "0",
+    "Moneda": "XXX",
+    "Total": "0",
+    "TipoDeComprobante": "T",
+    "LugarExpedicion": "72000",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE",
+      "UsoCFDI": "P01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "31181701",
+        "NoIdentificacion": "123456ABCD1",
+        "Cantidad": "1",
+        "ClaveUnidad": "F52",
+        "Unidad": "TONELADA",
+        "Descripcion": "ACERO",
+        "ValorUnitario": "1.00",
+        "Importe": "1.00"
+      }
+    ],
+    "Complemento": [
+      {
+        "CartaPorte20": {
+          "Version": "2.0",
+          "TranspInternac": "No",
+          "TotalDistRec": "1",
+          "Ubicaciones": {
+            "Ubicacion": [
+              {
+                "TipoUbicacion": "Origen",
+                "RFCRemitenteDestinatario": "XAXX010101000",
+                "NombreRemitenteDestinatario": "Leo",
+                "FechaHoraSalidaLlegada": "2021-11-22T05:00:00",
+                "Domicilio": {
+                  "Calle": "Demo",
+                  "NumeroExterior": "10",
+                  "NumeroInterior": "1",
+                  "Localidad": "11",
+                  "Municipio": "035",
+                  "Estado": "COA",
+                  "Pais": "MEX",
+                  "CodigoPostal": "27277"
+                }
+              },
+              {
+              "TipoUbicacion": "Destino",
+                "RFCRemitenteDestinatario": "XAXX010101000",
+                "NombreRemitenteDestinatario": "Leo 2",
+                "FechaHoraSalidaLlegada": "2021-11-22T18:00:00",
+                "DistanciaRecorrida": "1",
+                "Domicilio": {
+                  "Calle": "Demo2",
+                  "NumeroExterior": "11",
+                  "NumeroInterior": "2",
+                  "Localidad": "01",
+                  "Municipio": "001",
+                  "Estado": "AGU",
+                  "Pais": "MEX",
+                  "CodigoPostal": "20000"
+                }
+              }
+            ]
+          },
+          "Mercancias": {
+            "PesoBrutoTotal": "30",
+            "UnidadPeso": "X4G",
+            "NumTotalMercancias": "3",
+            "CargoPorTasacion": "30.00",
+            "Mercancia": [
+              {
+                "BienesTransp":"31181701",
+                "Descripcion": "Paquetes",
+                "Cantidad": "1",
+                "MaterialPeligroso":"No",
+                "ClaveUnidad": "XPK",
+                "Dimensiones": "321/215/123cm",
+                "PesoEnKg": "10",
+                "GuiasIdentificacion": [
+                  {
+                    "NumeroGuiaIdentificacion": "123456ABCD1",
+                    "DescripGuiaIdentificacion": "Paquetes",
+                    "PesoGuiaIdentificacion": "3.00"
+                  }
+                ]
+              },
+              {
+                "BienesTransp":"31181701",
+                "Descripcion": "Paquetes",
+                "Cantidad": "1",
+                "MaterialPeligroso":"No",
+                "ClaveUnidad": "XPK",
+                "Dimensiones": "321/215/123cm",
+                "PesoEnKg": "10",
+                "GuiasIdentificacion": [
+                  {
+                    "NumeroGuiaIdentificacion": "123456ABCD2",
+                    "DescripGuiaIdentificacion": "Paquetes",
+                    "PesoGuiaIdentificacion": "3.00"
+                  }
+                ]
+              },
+              {
+                "BienesTransp":"31181701",
+                "Descripcion": "Paquetes",
+                "Cantidad": "1",
+                "MaterialPeligroso":"No",
+                "ClaveUnidad": "XPK",
+                "Dimensiones": "321/215/123cm",
+                "PesoEnKg": "10",
+                "GuiasIdentificacion": [
+                  {
+                    "NumeroGuiaIdentificacion": "123456ABCD3",
+                    "DescripGuiaIdentificacion": "Paquetes",
+                    "PesoGuiaIdentificacion": "3.00"
+                  }
+                ]
+              }
+            ],
+            "Autotransporte": {
+              "PermSCT": "TPAF01",
+              "NumPermisoSCT": "156425154",
+              "IdentificacionVehicular": {
+                "ConfigVehicular": "C2R2",
+                "PlacaVM": "EVM2233",
+                "AnioModeloVM": "2020"
+              },
+              "Seguros": {
+                "AseguraRespCivil": "Qualitas",
+                "PolizaRespCivil": "33-1051452",
+                "AseguraCarga": "GNP",
+                "PolizaCarga": "8485755548418",
+                "PrimaSeguro": "500000.00"
+              },
+              "Remolques": {
+                "Remolque": [
+                  {
+                    "SubTipoRem": "CTR004",
+                    "Placa": "ABC5458"
+                  }
+                ]
+              }
+            }
+          },
+          "FiguraTransporte": {
+            "TiposFigura": [
+              {
+                "TipoFigura": "01",
+                "RFCFigura": "TUCA2107035N9",
+                "NumLicencia": "15245125485",
+                "NombreFigura": "Carlos Perez"
+              },
+              {
+                "TipoFigura": "02",
+                "NombreFigura": "Cloe Fisk",
+                "NumRegIdTribFigura": "584789898",
+                "ResidenciaFiscalFigura": "USA",
+                "PartesTransporte": [
+                  "PT01"
+                ],
+                "Domicilio": {
+                  "Calle": "Segunda",
+                  "NumeroExterior": "10",
+                  "Localidad": "01",
+                  "Referencia": "Interior",
+                  "Municipio": "001",
+                  "Estado": "AGU",
+                  "Pais": "MEX",
+                  "CodigoPostal": "20000"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "CARTA PORTE",
+    "Comentarios": "Aquí van los comentarios de la factura."
+  }
+}

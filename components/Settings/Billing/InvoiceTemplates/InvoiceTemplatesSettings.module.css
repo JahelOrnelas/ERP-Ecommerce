@@ -1,0 +1,124 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--md-outline-variant, #e0e0e0);
+  border-radius: 8px;
+  background: var(--md-background-primary, #fff);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--md-text-primary, #333);
+}
+
+.backButton:hover {
+  background: var(--md-background-secondary, #f5f5f5);
+  border-color: var(--md-primary-500, #2196f3);
+  color: var(--md-primary-500, #2196f3);
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--md-text-primary, #333);
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary, #666);
+  margin: 0;
+}
+
+.alertError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--md-error-50, #ffebee);
+  color: var(--md-error-700, #c62828);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.configColumn {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.previewColumn {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-left: 8px;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--md-primary-500, #2196f3);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .configColumn {
+    padding-right: 0;
+  }
+
+  .previewColumn {
+    padding-left: 0;
+  }
+}
+

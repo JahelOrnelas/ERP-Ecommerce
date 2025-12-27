@@ -1,0 +1,265 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  width: 100%;
+  overflow: hidden;
+}
+
+.errorBanner {
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background-color: var(--md-error-50);
+  border: 1px solid var(--md-error-300);
+  border-radius: var(--md-radius-small);
+  color: var(--md-error-700);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--md-spacing-sm);
+  border-bottom: 1px solid var(--md-divider);
+  gap: var(--md-spacing-md);
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  flex: 1;
+  min-width: 0;
+}
+
+.clearButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-divider);
+  border-radius: var(--md-radius-small);
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.clearButton:hover:not(:disabled) {
+  background-color: var(--md-card-hover);
+  border-color: var(--md-input-focus);
+  color: var(--md-text-primary);
+}
+
+.clearButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.denominationsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--md-spacing-lg);
+  width: 100%;
+  overflow: hidden;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--md-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.denominationsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  width: 100%;
+  padding-bottom: var(--md-spacing-xs);
+}
+
+.denominationsList > *:last-child {
+  margin-bottom: 0;
+}
+
+.denominationRow {
+  display: grid;
+  grid-template-columns: 50px 70px 1fr;
+  gap: var(--md-spacing-sm);
+  align-items: center;
+  padding: var(--md-spacing-sm);
+  padding-bottom: var(--md-spacing-md);
+  background-color: var(--md-surface-50);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  min-height: 44px;
+  margin-bottom: var(--md-spacing-xs);
+}
+
+.denominationRow:last-child {
+  margin-bottom: 0;
+  padding-bottom: var(--md-spacing-sm);
+}
+
+.denominationLabel {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 50px;
+  max-width: 50px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.label.bill {
+  color: var(--md-primary-600);
+}
+
+.label.coin {
+  color: var(--md-success-600);
+}
+
+.denominationInputWrapper {
+  flex-shrink: 0;
+  width: 70px;
+  min-width: 70px;
+  max-width: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.quantityInput {
+  width: 100%;
+  height: 36px;
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  background-color: var(--md-input-background);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  text-align: center;
+  outline: none;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  box-sizing: border-box;
+}
+
+.quantityInput:focus {
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.quantityInput:disabled {
+  background-color: var(--md-surface-100);
+  color: var(--md-text-disabled);
+  cursor: not-allowed;
+}
+
+.quantityInput.inputError {
+  border-color: var(--md-error-500);
+}
+
+.quantityInput.inputError:focus {
+  box-shadow: 0 0 0 2px var(--md-error-100);
+}
+
+.denominationSubtotal {
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: var(--md-spacing-xs);
+}
+
+.subtotalLabel {
+  font-weight: 600;
+  color: var(--md-text-primary);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  display: block;
+}
+
+.rowError {
+  position: absolute;
+  bottom: 2px;
+  left: var(--md-spacing-sm);
+  right: var(--md-spacing-sm);
+  font-size: 0.75rem;
+  color: var(--md-error-500);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.totalBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--md-spacing-md);
+  background-color: var(--md-primary-50);
+  border: 1px solid var(--md-primary-300);
+  border-radius: var(--md-radius-medium);
+  margin-top: var(--md-spacing-xs);
+  gap: var(--md-spacing-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.totalLabel {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--md-text-primary);
+  white-space: nowrap;
+}
+
+.totalValue {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--md-primary-600);
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .denominationsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--md-spacing-md);
+  }
+
+  .denominationRow {
+    grid-template-columns: 50px 70px 1fr;
+    gap: var(--md-spacing-xs);
+    min-height: 44px;
+  }
+
+  .denominationSubtotal {
+    text-align: right;
+  }
+
+  .clearButton {
+    font-size: 0.8125rem;
+    padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  }
+}

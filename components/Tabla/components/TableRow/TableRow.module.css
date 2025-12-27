@@ -1,0 +1,134 @@
+.tableRow {
+  border-bottom: 1px solid var(--md-surface-200);
+  transition: background-color var(--md-duration-short2) var(--md-transition-standard);
+  cursor: pointer;
+}
+
+.tableRow:hover {
+  background: var(--md-surface-100);
+}
+
+.tableRow.selected {
+  background: var(--md-primary-50);
+  border-color: var(--md-primary-200);
+}
+
+.tableRow.selected:hover {
+  background: var(--md-primary-100);
+}
+
+.cell {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--md-surface-200);
+}
+
+.cellContent {
+  font-size: 14px;
+  color: var(--md-text-primary);
+  line-height: 1.5;
+}
+
+.checkbox {
+  margin: 0;
+  cursor: pointer;
+}
+
+.actionsContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.actionsButton {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: var(--md-radius-small);
+  color: var(--md-surface-500);
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionsButton:hover {
+  background: var(--md-surface-200);
+  color: var(--md-text-primary);
+}
+
+.actionsMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--md-surface-50);
+  border: 1px solid var(--md-surface-200);
+  border-radius: var(--md-radius-small);
+  box-shadow: var(--md-elevation-2);
+  z-index: 10;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: background-color var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.actionItem:hover {
+  background: var(--md-primary-50);
+}
+
+.actionItem.danger {
+  color: var(--md-error-500);
+}
+
+.actionItem.danger:hover {
+  background: var(--md-error-50);
+}
+
+.actionItem.warning {
+  color: var(--md-warning-700);
+}
+
+.actionItem.warning:hover {
+  background: var(--md-warning-50);
+}
+
+.actionItem.success {
+  color: var(--md-success-700);
+}
+
+.actionItem.success:hover {
+  background: var(--md-success-50);
+}
+
+.actionIcon {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .cell {
+    padding: 8px 12px;
+  }
+
+  .cellContent {
+    font-size: 12px;
+  }
+
+  .actionsMenu {
+    min-width: 120px;
+  }
+}

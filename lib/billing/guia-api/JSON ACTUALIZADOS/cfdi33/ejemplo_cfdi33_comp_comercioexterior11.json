@@ -1,0 +1,132 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "CCE",
+    "Folio": "1",
+    "Fecha": "2022-07-19T11:11:11",
+    "FormaPago": "99",
+    "NoCertificado": "30001000000400002434",
+    "CondicionesDePago": "CREDIT 30 DAYS, AT THE CURRENT RATE OF THE PAYMENT DAY",
+    "SubTotal": "510.00",
+    "Moneda": "USD",
+    "TipoCambio": "19.9800",
+    "Total": "510.00",
+    "TipoDeComprobante": "I",
+    "MetodoPago": "PPD",
+    "LugarExpedicion": "66634",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "Soluciones Fiscales Facturalo S DE RL DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "XEXX010101000",
+      "Nombre": "CENTURY MOLD MEXICO LLC",
+      "NumRegIdTrib": "870787620",
+      "ResidenciaFiscal": "USA",
+      "UsoCFDI": "P01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "24121511",
+        "NoIdentificacion": "CJ2414",
+        "Cantidad": "600.000000",
+        "ClaveUnidad": "H87",
+        "Unidad": "Pieza",
+        "Descripcion": "BOX 24X15X9 EMPKPB0535 PO: QU-000766",
+        "ValorUnitario": "0.850000",
+        "Importe": "510.000000",
+        "Impuestos":
+        {
+          "Traslados": [
+            {
+              "Base": "510.000000",
+              "Impuesto": "002",
+              "TipoFactor": "Tasa",
+              "TasaOCuota": "0.000000",
+              "Importe": "0.000000"
+            }
+          ]
+        }
+      }
+    ],
+    "Impuestos": {
+      "TotalImpuestosTrasladados": "0.00",
+      "Traslados": [
+        {
+          "Impuesto": "002",
+          "TipoFactor": "Tasa",
+          "TasaOCuota": "0.000000",
+          "Importe": "0.00"
+        }
+      ]
+    },
+    "Complemento": [
+      {
+        "ComercioExterior": {
+          "Version": "1.1",
+          "TipoOperacion": "2",
+          "ClaveDePedimento": "A1",
+          "CertificadoOrigen": "0",
+          "Incoterm": "DAP",
+          "Subdivision": "0",
+          "Observaciones": "ESTA FACTURA SUSTITUYE A LA KPUSA008",
+          "TipoCambioUSD": "19.98",
+          "TotalUSD": "510.00",
+          "Emisor": {
+            "Domicilio": {
+              "Calle": "CARLOS ROUSSEAU",
+              "NumeroExterior": "501",
+              "Municipio": "006",
+              "Estado": "NLE",
+              "Pais": "MEX",
+              "CodigoPostal": "66634"
+            }
+          },
+          "Receptor": {
+            "Domicilio": {
+              "Calle": "25 Vantage Point Dr.",
+              "Municipio": "Rochester",
+              "Estado": "NY",
+              "Pais": "USA",
+              "CodigoPostal": "14624"
+            }
+          },
+          "Destinatario": [
+            {
+              "NumRegIdTrib": "CMM061123JW5",
+              "Nombre": "CENTURY MOLD",
+              "Domicilio": [
+                {
+                  "Calle": "ROLONGACION CIRCUITO EL MARQUES",
+                  "NumeroExterior": "3",
+                  "Colonia": "1158",
+                  "Municipio": "011",
+                  "Estado": "QUE",
+                  "Pais": "MEX",
+                  "CodigoPostal": "76246"
+                }
+              ]
+            }
+          ],
+          "Mercancias": {
+            "Mercancia": [
+              {
+                "NoIdentificacion": "CJ2414",
+                "FraccionArancelaria": "4819100100",
+                "CantidadAduana": "600",
+                "UnidadAduana": "01",
+                "ValorUnitarioAduana": "0.85",
+                "ValorDolares": "510.00"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "FACTURA",
+    "Comentarios": "Ninguno"
+  }
+}

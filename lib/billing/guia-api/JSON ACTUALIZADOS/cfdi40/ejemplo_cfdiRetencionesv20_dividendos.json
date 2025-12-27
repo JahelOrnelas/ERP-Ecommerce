@@ -1,0 +1,75 @@
+{
+    "Retenciones":
+    {
+        "Version": "2.0",
+        "FolioInt": "LC5601",
+        "NoCertificado": "30001000000400002434",
+        "FechaExp": "2022-08-08T16:22:07",
+        "LugarExpRetenc": "06400",
+        "CveRetenc": "05",
+        "DescRetenc": "Arrendamiento",
+        "Emisor":
+        {
+            "RfcE": "EKU9003173C9",
+            "NomDenRazSocE": "ESCUELA KEMPER URGATE",
+            "RegimenFiscalE": "601"
+        },
+        "Receptor":
+        {
+            "NacionalidadR": "Nacional",
+            "Nacional":
+            {
+                "DomicilioFiscalR": "26670",
+                "NomDenRazSocR": "XENON INDUSTRIAL ARTICLES",
+                "RfcR":"XIA190128J61"
+            }
+        },
+        "Periodo":
+        {
+            "MesIni": "01",
+            "MesFin": "01",
+            "Ejercicio": "2022"
+        },
+        "Totales":
+        {
+            "MontoTotOperacion": "100.00",
+            "MontoTotGrav": "100.00",
+            "MontoTotExent": "0.00",
+            "MontoTotRet": "10.00",
+            "ImpRetenidos":
+            [
+                {
+                    "BaseRet": "100.00",
+                    "ImpuestoRet": "001",
+                    "MontoRet": "10.00",
+                    "TipoPagoRet": "03"
+                }
+            ]
+        },
+        "Complemento":[
+            {
+                "Dividendos":{
+                    "Version":"1.0",
+                    "DividOUtil":{
+                        "CveTipDivOUtil":"02",
+                        "MontDivAcumExt":"0.000000",
+                        "MontDivAcumNal":"1.000000",
+                        "MontISRAcredNal":"1.000000",
+                        "MontISRAcredRetExtranjero":"0.000000",
+                        "MontISRAcredRetMexico":"1.000000",
+                        "MontRetExtDivExt":"0.000000",
+                        "TipoSocDistrDiv":"Sociedad Nacional"
+                    },
+                    "Remanente":{
+                        "ProporcionRem":"99.990000"
+                    }
+                }
+            }
+        ]
+    },
+    "CamposPDF":
+    {
+        "Comentarios": "PRUEBA RETENCIONES"
+    },
+    "logo": ""
+}

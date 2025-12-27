@@ -1,0 +1,265 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modalContent {
+  background: var(--md-background-primary, #fff);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--md-outline-variant, #e0e0e0);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--md-text-primary, #333);
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-text-secondary, #666);
+  transition: color 0.2s;
+}
+
+.closeButton:hover {
+  color: var(--md-text-primary, #333);
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.alertError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--md-error-50, #ffebee);
+  color: var(--md-error-700, #c62828);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+
+.alertSuccess {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--md-success-50, #e8f5e9);
+  color: var(--md-success-700, #2e7d32);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+
+.formSection {
+  margin-bottom: 32px;
+}
+
+.formSection:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: var(--md-text-primary, #333);
+}
+
+.sectionDescription {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary, #666);
+  margin: 0 0 16px 0;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formField.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary, #333);
+}
+
+.required {
+  color: var(--md-error-500, #d32f2f);
+}
+
+.input {
+  padding: 12px 16px;
+  border: 1px solid var(--md-outline-variant, #e0e0e0);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--md-primary-500, #2196f3);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.helperText {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary, #666);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary, #333);
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.currentCertificates {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--md-background-secondary, #f5f5f5);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.certificatesForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fileUpload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fileInput {
+  padding: 8px;
+  border: 1px dashed var(--md-outline-variant, #e0e0e0);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.fileInput:hover {
+  border-color: var(--md-primary-500, #2196f3);
+}
+
+.filePreview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--md-background-secondary, #f5f5f5);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--md-text-primary, #333);
+}
+
+.validateSection {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.certificateInfo {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: var(--md-success-50, #e8f5e9);
+  border-radius: 8px;
+  border-left: 4px solid var(--md-success-500, #4caf50);
+}
+
+.successIcon {
+  color: var(--md-success-700, #2e7d32);
+  flex-shrink: 0;
+}
+
+.certificateInfo strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--md-success-700, #2e7d32);
+}
+
+.certificateInfo p {
+  margin: 4px 0;
+  font-size: 0.875rem;
+  color: var(--md-text-secondary, #666);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid var(--md-outline-variant, #e0e0e0);
+}
+

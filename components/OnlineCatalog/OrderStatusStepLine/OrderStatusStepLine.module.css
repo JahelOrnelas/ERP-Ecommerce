@@ -1,0 +1,135 @@
+.container {
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.progressBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 0.25rem 0;
+  gap: 0.25rem;
+}
+
+.stepContainer {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.stepWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.stepCompleted {
+  background-color: #48bb78;
+  color: white;
+  border: 2px solid #48bb78;
+}
+
+.stepCurrent {
+  background-color: #4299e1;
+  color: white;
+  border: 2px solid #4299e1;
+  box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.2);
+}
+
+.stepFuture {
+  background-color: #e2e8f0;
+  color: #a0aec0;
+  border: 2px solid #e2e8f0;
+}
+
+.stepLabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stepLabelCompleted {
+  color: #48bb78;
+}
+
+.stepLabelCurrent {
+  color: #4299e1;
+  font-weight: 600;
+}
+
+.stepLabelFuture {
+  color: #a0aec0;
+}
+
+.connector {
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 14px);
+  right: calc(-50% + 14px);
+  height: 2px;
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.connectorCompleted {
+  background-color: #48bb78;
+}
+
+.connectorFuture {
+  background-color: #e2e8f0;
+}
+
+.cancelledContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: #fed7d7;
+  border: 1px solid #fc8181;
+  border-radius: 8px;
+  color: #c53030;
+  font-weight: 500;
+}
+
+.cancelledLabel {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .stepLabel {
+    font-size: 0.65rem;
+    max-width: 60px;
+  }
+
+  .step {
+    width: 28px;
+    height: 28px;
+  }
+
+  .progressBar {
+    padding: 0.25rem 0;
+  }
+}
+

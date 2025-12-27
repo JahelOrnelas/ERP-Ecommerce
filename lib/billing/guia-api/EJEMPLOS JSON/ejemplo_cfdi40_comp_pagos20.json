@@ -1,0 +1,73 @@
+{
+  "Comprobante": {
+    "Version": "4.0",
+    "Serie": "A",
+    "Folio": "1",
+    "Fecha": "2021-12-29T12:00:00",
+    "NoCertificado": "30001000000400002434",
+    "SubTotal": "0",
+    "Moneda": "XXX",
+    "Total": "0.00",
+    "TipoDeComprobante": "P",
+    "Exportacion": "01",
+    "LugarExpedicion": "72000",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "URE180429TM6",
+      "Nombre": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+      "DomicilioFiscalReceptor": "45601",
+      "RegimenFiscalReceptor": "601",
+      "UsoCFDI": "G01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "84111506",
+        "Cantidad": "1",
+        "ClaveUnidad": "ACT",
+        "Descripcion": "Pago",
+        "ValorUnitario": "0.00",
+        "Importe": "0.00",
+        "ObjetoImp": "01"
+      }
+    ],
+    "Complemento": [
+      {
+        "Pagos20": {
+          "Version": "2.0",
+          "Totales": {
+            "MontoTotalPagos": "200.00"
+          },
+          "Pago": [
+            {
+              "FechaPago": "2021-12-15T00:00:00",
+              "FormaDePagoP": "01",
+              "MonedaP": "MXN",
+              "TipoCambioP": "1",
+              "Monto": "200.00",
+              "DoctoRelacionado": [
+                {
+                  "IdDocumento": "bfc36522-4b8e-45c4-8f14-d11b289f9eb7",
+                  "MonedaDR": "MXN",
+                  "EquivalenciaDR": "1",
+                  "NumParcialidad": "1",
+                  "ImpSaldoAnt": "200.00",
+                  "ImpPagado": "200.00",
+                  "ImpSaldoInsoluto": "0.00",
+                  "ObjetoImpDR": "01"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "",
+    "Comentarios": ""
+  }
+}

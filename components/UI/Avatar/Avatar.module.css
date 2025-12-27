@@ -1,0 +1,74 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Sizes */
+.size-xs {
+  width: 24px;
+  height: 24px;
+  font-size: 0.625rem;
+}
+
+.size-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+.size-md {
+  width: 40px;
+  height: 40px;
+  font-size: 0.875rem;
+}
+
+.size-lg {
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
+}
+
+.size-xl {
+  width: 64px;
+  height: 64px;
+  font-size: 1.25rem;
+}
+
+/* Variants */
+.variant-circle {
+  border-radius: 50%;
+
+}
+
+.variant-square {
+  border-radius: 0;
+}
+
+.variant-rounded {
+  border-radius: var(--md-radius-medium);
+}
+
+/* Hover effect */
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: var(--md-elevation-2);
+}

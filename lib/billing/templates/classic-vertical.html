@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factura Electrónica</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: {{fontFamily}};
+      font-size: 9pt;
+      color: #000;
+      line-height: 1.3;
+      padding: 0.2in;
+      margin: 0;
+      width: 100%;
+      min-height: 11in;
+      box-sizing: border-box;
+      text-align: {{textAlignment}};
+    }
+
+    @page {
+      size: Letter;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+
+      border-bottom: 2px solid {{primaryColor}};
+    }
+
+
+    .logo {
+      max-width: 100px;
+      max-height: 45px;
+    }
+
+    .logo-container {
+      flex: 0 0 120px;
+    }
+
+    .comprobante-info {
+      flex: 1;
+      text-align: right;
+      font-size: 10pt;
+    }
+
+    .comprobante-info h1 {
+      color: {{primaryColor}};
+      font-size: 12pt;
+      margin-bottom: 2px;
+    }
+
+    .comprobante-info p {
+      margin: 2px 0;
+      font-size: 8pt;
+    }
+
+    .section {
+      margin-bottom: 4px;
+      padding: 4px;
+      border: 1px solid #ddd;
+      background-color: #f9f9f9;
+    }
+
+    .section-title {
+      font-size: 10pt;
+      font-weight: bold;
+      color: {{primaryColor}};
+      margin-bottom: 3px;
+      border-bottom: 1px solid {{primaryColor}};
+      padding-bottom: 1px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .info-item {
+      margin: 2px 0;
+      font-size: 8pt;
+    }
+
+    .info-label {
+      font-weight: bold;
+      display: inline-block;
+      min-width: 140px;
+    }
+
+    .conceptos-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3px 0;
+      font-size: 8pt;
+    }
+
+    .conceptos-table th {
+      background-color: {{primaryColor}};
+      color: white;
+      padding: 3px 2px;
+      text-align: left;
+      font-size: 8pt;
+    }
+
+    .conceptos-table td {
+      padding: 3px 2px;
+      border-bottom: 1px solid #ddd;
+      font-size: 8pt;
+    }
+
+    .conceptos-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .related-section {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .related-cfdis {
+      flex: 1;
+      margin-right: 8px;
+      font-size: 8pt;
+    }
+
+    .total-letra {
+      flex: 1;
+      padding: 4px;
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+      font-size: 8pt;
+    }
+
+    .totales-section {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .qr-container {
+      flex: 0 0 100px;
+      text-align: center;
+    }
+
+    .qr-image {
+      width: 100px;
+      height: 100px;
+      border: 1px solid #ddd;
+    }
+
+    .totales-box {
+      flex: 1;
+      text-align: right;
+      padding-left: 10px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 8pt;
+    }
+
+    .total-row.final {
+      font-size: 11pt;
+      font-weight: bold;
+      color: {{primaryColor}};
+      border-top: 2px solid {{primaryColor}};
+      border-bottom: 2px solid {{primaryColor}};
+      margin-top: 3px;
+      padding: 4px 0;
+    }
+
+    .certificados-section {
+      margin-top: 4px;
+      padding: 4px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      font-size: 7pt;
+    }
+
+    .certificado-row {
+      margin: 2px 0;
+      word-break: break-all;
+      line-height: 1.2;
+    }
+
+    .sello-text {
+      font-family: monospace;
+      font-size: 6pt;
+      word-break: break-all;
+      line-height: 1.1;
+    }
+
+    .leyenda {
+      text-align: center;
+      font-size: 8pt;
+      font-weight: bold;
+      margin: 4px 0 2px 0;
+      color: #666;
+    }
+
+    .impuestos-detail {
+      font-size: 7pt;
+      color: #666;
+      margin-top: 1px;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Encabezado -->
+  <div class="header">
+    {{#if logoUrl}}
+    <div class="logo-container">
+      <img src="{{logoUrl}}" alt="Logo" class="logo">
+    </div>
+    {{/if}}
+    <div class="comprobante-info">
+      <h1>{{tipoComprobante}}</h1>
+      <p><strong>Serie:</strong> {{serie}} <strong>Folio:</strong> {{folio}}</p>
+      <p><strong>Fecha:</strong> {{fecha}}</p>
+      <p><strong>Lugar de Expedición:</strong> {{lugarExpedicion}}</p>
+      <p><strong>Moneda:</strong> {{moneda}} {{#if tipoCambio}}(TC: {{tipoCambio}}){{/if}}</p>
+      <!-- Información de paginación se agregará automáticamente si hay múltiples páginas -->
+    </div>
+  </div>
+
+  <!-- Datos del Emisor -->
+  <div class="section">
+    <div class="section-title">DATOS DEL EMISOR</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Razón Social:</span> {{emisor.razonSocial}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">RFC:</span> {{emisor.rfc}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Régimen Fiscal:</span> {{emisor.regimenFiscal}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Domicilio Fiscal:</span> {{emisor.domicilioFiscal}}
+      </div>
+      {{#if emisor.telefono}}
+      <div class="info-item">
+        <span class="info-label">Teléfono:</span> {{emisor.telefono}}
+      </div>
+      {{/if}}
+      {{#if emisor.correo}}
+      <div class="info-item">
+        <span class="info-label">Correo:</span> {{emisor.correo}}
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Datos del Receptor -->
+  <div class="section">
+    <div class="section-title">DATOS DEL RECEPTOR</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Nombre/Razón Social:</span> {{receptor.nombre}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">RFC:</span> {{receptor.rfc}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Régimen Fiscal:</span> {{receptor.regimenFiscal}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Uso de CFDI:</span> {{receptor.usoCFDI}}
+      </div>
+      <div class="info-item">
+        <span class="info-label">Domicilio Fiscal:</span> {{receptor.domicilioFiscal}}
+      </div>
+      {{#if receptor.direccionCompleta}}
+      <div class="info-item">
+        <span class="info-label">Dirección:</span> {{receptor.direccionCompleta}}
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Tabla de Conceptos -->
+  <div class="section">
+    <div class="section-title">CONCEPTOS</div>
+    <table class="conceptos-table">
+      <thead>
+        <tr>
+          <th class="text-center">Cant.</th>
+          <th>Unidad</th>
+          <th class="text-center">Clave SAT</th>
+          <th>Descripción</th>
+          <th class="text-right">Valor Unit.</th>
+          <th class="text-right">Descuento</th>
+          <th class="text-center">Impuestos</th>
+          <th class="text-right">Importe</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each conceptos}}
+        <tr>
+          <td class="text-center">{{cantidad}}</td>
+          <td>{{claveUnidad}}{{#if unidad}} - {{unidad}}{{/if}}</td>
+          <td class="text-center">{{claveProdServ}}</td>
+          <td>{{descripcion}}</td>
+          <td class="text-right">${{valorUnitario}}</td>
+          <td class="text-right">{{#if descuento}}${{descuento}}{{else}}-{{/if}}</td>
+          <td class="text-center" style="font-size: 7pt; white-space: nowrap;">
+            {{#if taxes}}
+              {{objetoImp}} | {{#each taxes}}{{impuesto}}{{#if tasaOCuota}} ({{tasaOCuota}}){{/if}} ${{importe}}{{/each}} | <strong>${{totalImpuestos}}</strong>
+            {{else}}
+              {{objetoImp}} | -
+            {{/if}}
+          </td>
+          <td class="text-right">${{importe}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Total con Letra -->
+  {{#if totalConLetra}}
+  <div class="total-letra" style="margin: 6px 0;">
+    <strong>Importe con letra:</strong><br>
+    {{totalConLetra}}
+  </div>
+  {{/if}}
+
+  <!-- Totales y QR -->
+  <div class="totales-section">
+    <div class="qr-container">
+      {{#if qrCodeBase64}}
+      <img src="data:image/png;base64,{{qrCodeBase64}}" alt="Código QR" class="qr-image">
+      {{/if}}
+      <p style="font-size: 8pt; margin-top: 5px;">Código QR</p>
+    </div>
+    <div class="totales-box">
+      <div class="total-row">
+        <span>Subtotal:</span>
+        <span>${{subtotal}}</span>
+      </div>
+      {{#if descuento}}
+      <div class="total-row">
+        <span>Descuento:</span>
+        <span>${{descuento}}</span>
+      </div>
+      {{/if}}
+      {{#each impuestos.traslados}}
+      <div class="total-row">
+        <span>{{impuesto}} {{tipoFactor}} {{tasaOCuota}}:</span>
+        <span>${{importe}}</span>
+      </div>
+      {{/each}}
+      {{#each impuestos.retenciones}}
+      <div class="total-row">
+        <span>Retención {{impuesto}}:</span>
+        <span>-${{importe}}</span>
+      </div>
+      {{/each}}
+      <div class="total-row final">
+        <span>TOTAL:</span>
+        <span>${{total}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificados y Sellos -->
+  <div class="certificados-section">
+    <div class="certificado-row">
+      <strong>Folio Fiscal (UUID):</strong> {{uuid}}
+    </div>
+    <div class="certificado-row">
+      <strong>No. Certificado Emisor:</strong> {{noCertificadoEmisor}}
+    </div>
+    <div class="certificado-row">
+      <strong>No. Certificado SAT:</strong> {{noCertificadoSAT}}
+    </div>
+    <div class="certificado-row">
+      <strong>Fecha y Hora de Certificación:</strong> {{fechaTimbrado}}
+    </div>
+    <div class="certificado-row">
+      <strong>Sello Digital del CFDI:</strong><br>
+      <span class="sello-text">{{selloDigital}}</span>
+    </div>
+    <div class="certificado-row">
+      <strong>Sello Digital del SAT:</strong><br>
+      <span class="sello-text">{{selloSAT}}</span>
+    </div>
+    <div class="certificado-row">
+      <strong>Cadena Original del Complemento de Certificación Digital del SAT:</strong><br>
+      <span class="sello-text">{{cadenaOriginal}}</span>
+    </div>
+  </div>
+
+  <!-- Leyenda -->
+  <div class="leyenda">
+    Este documento es una representación impresa de un CFDI
+  </div>
+</body>
+
+</html>

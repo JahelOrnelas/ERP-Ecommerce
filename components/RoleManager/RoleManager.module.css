@@ -1,0 +1,424 @@
+.roleManagerContainer {
+    width: 100%;
+}
+
+.roleManagerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--md-spacing-xl);
+}
+
+.roleManagerTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--md-text-primary);
+}
+
+.roleManagerActions {
+    display: flex;
+    gap: var(--md-spacing-sm);
+}
+
+.btn {
+    padding: var(--md-spacing-sm) var(--md-spacing-md);
+    border-radius: var(--md-radius-medium);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--md-duration-medium1) var(--md-transition-standard);
+    border: none;
+    outline: none;
+}
+
+.btnPrimary {
+    background-color: var(--md-primary-500);
+    color: var(--md-text-on-primary);
+}
+
+.btnPrimary:hover {
+    background-color: var(--md-primary-600);
+}
+
+.btnPrimary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btnSecondary {
+    background-color: transparent;
+    color: var(--md-text-primary);
+    border: 1px solid var(--md-surface-300);
+}
+
+.btnSecondary:hover {
+    background-color: var(--md-surface-100);
+}
+
+.btnSuccess {
+    background-color: var(--md-success-500);
+    color: var(--md-text-on-primary);
+}
+
+.btnSuccess:hover {
+    background-color: var(--md-success-600);
+}
+
+.btnSuccess:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btnDanger {
+    background-color: transparent;
+    color: var(--md-error-600);
+    border: none;
+}
+
+.btnDanger:hover {
+    color: var(--md-error-700);
+}
+
+.adminMessage {
+    background-color: var(--md-primary-50);
+    border: 1px solid var(--md-primary-200);
+    border-radius: var(--md-radius-medium);
+    padding: var(--md-spacing-md);
+    margin-bottom: var(--md-spacing-lg);
+}
+
+.adminMessageContent {
+    display: flex;
+    align-items: flex-start;
+}
+
+.adminMessageIcon {
+    flex-shrink: 0;
+    margin-right: var(--md-spacing-sm);
+}
+
+.adminMessageIcon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--md-primary-400);
+}
+
+.adminMessageText {
+    flex: 1;
+}
+
+.adminMessageTitle {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-primary-800);
+    margin-bottom: var(--md-spacing-xs);
+}
+
+.adminMessageDescription {
+    font-size: 0.875rem;
+    color: var(--md-primary-700);
+    line-height: 1.4;
+}
+
+.errorMessage {
+    background-color: var(--md-error-50);
+    border: 1px solid var(--md-error-200);
+    border-radius: var(--md-radius-medium);
+    padding: var(--md-spacing-md);
+    margin-bottom: var(--md-spacing-lg);
+}
+
+.errorMessageText {
+    color: var(--md-error-800);
+    font-size: 0.875rem;
+}
+
+.formContainer {
+    background-color: var(--md-card-background);
+    border: 1px solid var(--md-surface-200);
+    border-radius: var(--md-radius-large);
+    padding: var(--md-spacing-xl);
+}
+
+.formGroup {
+    margin-bottom: var(--md-spacing-lg);
+}
+
+.formLabel {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-text-primary);
+    margin-bottom: var(--md-spacing-sm);
+}
+
+.formInput {
+    width: 100%;
+    padding: var(--md-spacing-sm) var(--md-spacing-md);
+    border: 1px solid var(--md-surface-300);
+    border-radius: var(--md-radius-medium);
+    font-size: 0.875rem;
+    transition: border-color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: var(--md-primary-500);
+    box-shadow: 0 0 0 3px var(--md-primary-100);
+}
+
+.permissionsSection {
+    margin-top: var(--md-spacing-lg);
+}
+
+.permissionsSectionTitle {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--md-text-primary);
+    margin-bottom: var(--md-spacing-md);
+}
+
+.screensSection {
+    margin-bottom: var(--md-spacing-xl);
+    padding: var(--md-spacing-lg);
+    background-color: var(--md-surface-50);
+    border-radius: var(--md-radius-medium);
+    border: 1px solid var(--md-surface-200);
+}
+
+.actionsSection {
+    padding: var(--md-spacing-lg);
+    background-color: var(--md-surface-50);
+    border-radius: var(--md-radius-medium);
+    border: 1px solid var(--md-surface-200);
+}
+
+.sectionSubtitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--md-text-primary);
+    margin-bottom: var(--md-spacing-sm);
+}
+
+.sectionDescription {
+    color: var(--md-text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: var(--md-spacing-md);
+    line-height: 1.4;
+}
+
+.screensGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--md-spacing-md);
+}
+
+.permissionDescription {
+    display: block;
+    color: var(--md-text-secondary);
+    font-size: 0.75rem;
+    margin-top: var(--md-spacing-xs);
+    line-height: 1.3;
+}
+
+.permissionsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--md-spacing-md);
+}
+
+@media (min-width: 768px) {
+    .permissionsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .permissionsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.permissionScreen {
+    border: 1px solid var(--md-surface-200);
+    border-radius: var(--md-radius-medium);
+    padding: var(--md-spacing-md);
+    margin-bottom: var(--md-spacing-md);
+    background-color: var(--md-card-background);
+}
+
+.permissionScreenHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--md-spacing-md);
+}
+
+.permissionScreenTitle {
+    font-weight: 500;
+    color: var(--md-text-primary);
+}
+
+.permissionScreenToggle {
+    font-size: 0.75rem;
+    color: var(--md-primary-600);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.permissionScreenToggle:hover {
+    color: var(--md-primary-700);
+}
+
+.permissionCheckbox {
+    display: flex;
+    align-items: center;
+    gap: var(--md-spacing-sm);
+    margin-bottom: var(--md-spacing-sm);
+}
+
+.permissionCheckbox input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    border-radius: var(--md-radius-small);
+    border: 1px solid var(--md-surface-300);
+    accent-color: var(--md-primary-500);
+}
+
+.permissionCheckbox span {
+    font-size: 0.875rem;
+    color: var(--md-text-primary);
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--md-spacing-sm);
+    padding-top: var(--md-spacing-lg);
+}
+
+.rolesList {
+    background-color: var(--md-card-background);
+    border: 1px solid var(--md-surface-200);
+    border-radius: var(--md-radius-large);
+    overflow: hidden;
+}
+
+.rolesListHeader {
+    padding: var(--md-spacing-md) var(--md-spacing-lg);
+    border-bottom: 1px solid var(--md-surface-200);
+    background-color: var(--md-surface-50);
+}
+
+.rolesListTitle {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--md-text-primary);
+}
+
+.rolesListEmpty {
+    padding: var(--md-spacing-2xl);
+    text-align: center;
+    color: var(--md-text-secondary);
+    font-size: 0.875rem;
+}
+
+.roleItem {
+    padding: var(--md-spacing-lg);
+    border-bottom: 1px solid var(--md-surface-200);
+}
+
+.roleItem:last-child {
+    border-bottom: none;
+}
+
+.roleItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--md-spacing-sm);
+}
+
+.roleItemInfo {
+    flex: 1;
+}
+
+.roleItemName {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--md-text-primary);
+    margin-bottom: var(--md-spacing-xs);
+}
+
+.roleItemMeta {
+    font-size: 0.875rem;
+    color: var(--md-text-secondary);
+}
+
+.roleItemActions {
+    display: flex;
+    gap: var(--md-spacing-sm);
+}
+
+.rolePermissions {
+    margin-top: var(--md-spacing-md);
+}
+
+.rolePermissionsTitle {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--md-text-secondary);
+    margin-bottom: var(--md-spacing-sm);
+}
+
+.rolePermissionsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-spacing-xs);
+}
+
+.rolePermissionTag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--md-spacing-xs) var(--md-spacing-sm);
+    border-radius: var(--md-radius-small);
+    background-color: var(--md-primary-100);
+    color: var(--md-primary-800);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.loadingContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--md-spacing-xl);
+}
+
+.loadingSpinner {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--md-surface-200);
+    border-top: 2px solid var(--md-primary-500);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: var(--md-spacing-sm);
+}
+
+.loadingText {
+    color: var(--md-text-secondary);
+    font-size: 0.875rem;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

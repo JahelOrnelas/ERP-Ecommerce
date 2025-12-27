@@ -1,0 +1,86 @@
+{
+  "Comprobante": {
+    "Version": "3.3",
+    "Serie": "INE",
+    "Folio": "1",
+    "Fecha": "2022-07-19T11:11:11",
+    "FormaPago": "01",
+    "NoCertificado": "30001000000400002434",
+    "CondicionesDePago": "NA",
+    "SubTotal": "1.00",
+    "Moneda": "MXN",
+    "TipoCambio": "1",
+    "Total": "1.16",
+    "TipoDeComprobante": "I",
+    "MetodoPago": "PUE",
+    "LugarExpedicion": "45079",
+    "Emisor": {
+      "Rfc": "EKU9003173C9",
+      "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+      "RegimenFiscal": "601"
+    },
+    "Receptor": {
+      "Rfc": "XAXX010101000",
+      "Nombre": "PÚBLICO EN GENERAL",
+      "UsoCFDI": "G01"
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "01010101",
+        "NoIdentificacion": "00001",
+        "Cantidad": "1",
+        "ClaveUnidad": "F52",
+        "Unidad": "TONELADA",
+        "Descripcion": "ACERO",
+        "ValorUnitario": "1.00",
+        "Importe": "1.00",
+        "Impuestos": {
+          "Traslados": [
+            {
+              "Base": "1.00",
+              "Impuesto": "002",
+              "TipoFactor": "Tasa",
+              "TasaOCuota": "0.160000",
+              "Importe": "0.16"
+            }
+          ]
+        },
+        "InformacionAduanera": [
+          "10  47  3807  8003832"
+        ]
+      }
+    ],
+    "Impuestos": {
+      "TotalImpuestosTrasladados": "0.16",
+      "Traslados": [
+        {
+          "Impuesto": "002",
+          "TipoFactor": "Tasa",
+          "TasaOCuota": "0.160000",
+          "Importe": "0.16"
+        }
+      ]
+    },
+    "Complemento": [
+      {
+        "INE": {
+          "Version": "1.1",
+          "TipoProceso": "Ordinario",
+          "TipoComite": "Ejecutivo Estatal",
+          "Entidad": [
+            {
+              "ClaveEntidad": "PUE",
+              "Contabilidad": [
+                "123456"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "FACTURA",
+    "Comentarios": "Ninguno"
+  }
+}

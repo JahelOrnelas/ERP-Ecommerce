@@ -1,0 +1,399 @@
+.section {
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-large);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--md-elevation-1);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icon {
+  color: var(--md-primary-500);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0 0 4px 0;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  margin: 0;
+}
+
+.refreshButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--md-button-secondary);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: var(--md-button-secondary-hover);
+  border-color: var(--md-surface-300);
+  color: var(--md-text-primary);
+}
+
+.refreshButton:disabled {
+  opacity: 0.5;
+}
+
+/* Spinning animation */
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Loading & Error */
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: var(--md-text-secondary);
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--md-error-100);
+  color: var(--md-error-700);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+
+/* Summary */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--md-surface-50);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  box-shadow: var(--md-elevation-1);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.summaryCard:hover {
+  background: var(--md-card-hover);
+  box-shadow: var(--md-elevation-2);
+}
+
+.summaryCard > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summaryIconSuccess {
+  color: var(--md-success-600);
+}
+
+.summaryIconPrimary {
+  color: var(--md-primary-600);
+}
+
+.summaryIconMuted {
+  color: var(--md-text-secondary);
+}
+
+.summaryLabel {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+}
+
+.summaryValue {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--md-text-secondary);
+}
+
+.emptyState svg {
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.emptyState h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0 0 8px 0;
+}
+
+.emptyState p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Payments List */
+.paymentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paymentItem {
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  overflow: hidden;
+  box-shadow: var(--md-elevation-1);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.paymentItem:hover {
+  box-shadow: var(--md-elevation-2);
+  border-color: var(--md-surface-300);
+}
+
+.paymentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background var(--md-duration-medium1) var(--md-transition-standard);
+  background: var(--md-card-background);
+}
+
+.paymentHeader:hover {
+  background: var(--md-card-hover);
+}
+
+.paymentMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.orderNumber {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--md-primary-600);
+}
+
+.customerName {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+.paymentMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paymentAmount {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.paymentMeta > svg {
+  color: var(--md-text-secondary);
+}
+
+/* Status Badges */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.statusSuccess {
+  background: var(--md-success-100);
+  color: var(--md-success-700);
+  border: 1px solid var(--md-success-300);
+}
+
+.statusPending {
+  background: var(--md-warning-100);
+  color: var(--md-warning-700);
+  border: 1px solid var(--md-warning-300);
+}
+
+.statusScheduled {
+  background: var(--md-primary-100);
+  color: var(--md-primary-700);
+  border: 1px solid var(--md-primary-300);
+}
+
+.statusProcessing {
+  background: var(--md-primary-100);
+  color: var(--md-primary-700);
+  border: 1px solid var(--md-primary-300);
+}
+
+.statusFailed {
+  background: var(--md-error-100);
+  color: var(--md-error-700);
+  border: 1px solid var(--md-error-300);
+}
+
+.statusRefunded {
+  background: var(--md-warning-100);
+  color: var(--md-warning-800);
+  border: 1px solid var(--md-warning-400);
+}
+
+/* Payment Details */
+.paymentDetails {
+  padding: 16px;
+  background: var(--md-surface-50);
+  border-top: 1px solid var(--md-divider);
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.875rem;
+}
+
+.detailRow span:first-child {
+  color: var(--md-text-secondary);
+}
+
+.detailRow span:last-child {
+  color: var(--md-text-primary);
+  font-weight: 500;
+}
+
+.detailDivider {
+  height: 1px;
+  background: var(--md-divider);
+  margin: 8px 0;
+}
+
+.detailHighlight {
+  padding: 12px 0;
+}
+
+.detailHighlight span:last-child {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-success-600);
+}
+
+.feeAmount {
+  color: var(--md-error-600) !important;
+}
+
+.refundStatus {
+  color: var(--md-warning-600) !important;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--md-divider);
+}
+
+.paginationButton {
+  padding: 8px 16px;
+  background: var(--md-button-secondary);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.paginationButton:hover:not(:disabled) {
+  background: var(--md-button-secondary-hover);
+  border-color: var(--md-surface-300);
+}
+
+.paginationButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.paginationInfo {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section {
+    padding: 16px;
+  }
+
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .paymentMain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .paymentMeta {
+    flex-wrap: wrap;
+  }
+}
+

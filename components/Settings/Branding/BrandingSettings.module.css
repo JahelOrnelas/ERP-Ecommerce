@@ -1,0 +1,193 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-lg);
+  background: var(--md-background-primary);
+  border-radius: var(--md-radius-medium);
+}
+
+.header {
+  margin-bottom: var(--md-spacing-md);
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-md);
+}
+
+.headerContent h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+}
+
+.headerContent p {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  margin: 0;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-3xl);
+  gap: var(--md-spacing-md);
+  color: var(--md-text-secondary);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.alertError {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md);
+  background: var(--md-error-50);
+  color: var(--md-error-700);
+  border: 1px solid var(--md-error-200);
+  border-radius: var(--md-radius-small);
+}
+
+.alertSuccess {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md);
+  background: var(--md-success-50);
+  color: var(--md-success-700);
+  border: 1px solid var(--md-success-200);
+  border-radius: var(--md-radius-small);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xl);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-lg);
+  background: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+}
+
+.section h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+}
+
+.sectionDescription {
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.helpText {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  margin: 0;
+}
+
+/* Selector de Familias de Colores */
+.colorFamilySelector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-spacing-xs);
+  margin-bottom: var(--md-spacing-lg);
+  padding-bottom: var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-card-border);
+}
+
+.familyButton {
+  padding: var(--md-spacing-xs) var(--md-spacing-md);
+  background: var(--md-card-background);
+  border: 2px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: all var(--md-duration-short1) var(--md-transition-standard);
+  box-shadow: var(--md-elevation-1);
+}
+
+.familyButton:hover {
+  background: var(--md-card-hover);
+  border-color: var(--md-primary-500);
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-1px);
+}
+
+.familyButtonActive {
+  background: var(--md-primary-50);
+  border-color: var(--md-primary-600);
+  color: var(--md-primary-700);
+  box-shadow: 0 0 0 3px var(--md-primary-100), var(--md-elevation-2);
+}
+
+/* Grid de Presets de Colores */
+.colorPresetsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--md-spacing-md);
+  margin-top: var(--md-spacing-md);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--md-spacing-md);
+  padding-top: var(--md-spacing-md);
+  border-top: 1px solid var(--md-divider);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--md-spacing-md);
+  }
+
+  .colorPresetsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--md-spacing-sm);
+  }
+
+  .familyButton {
+    font-size: 0.8125rem;
+    padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  }
+}

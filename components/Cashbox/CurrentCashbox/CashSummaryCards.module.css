@@ -1,0 +1,109 @@
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--md-spacing-md);
+  margin-bottom: var(--md-spacing-2xl);
+}
+
+@media (max-width: 768px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--md-card-background);
+  border-radius: var(--md-radius-large);
+  padding: var(--md-spacing-lg);
+  border-top: 4px solid;
+  box-shadow: var(--md-elevation-1);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-md);
+  border: 1px solid var(--md-card-border);
+}
+
+.card:hover {
+  box-shadow: var(--md-elevation-3);
+  transform: translateY(-2px);
+}
+
+.card.highlight {
+  background: linear-gradient(135deg, var(--md-primary-500) 0%, var(--md-primary-700) 100%);
+  color: var(--md-text-on-primary);
+  border-top: none;
+  border: none;
+}
+
+.card.highlight .cardTitle {
+  color: var(--md-text-on-primary);
+  opacity: 0.9;
+}
+
+.card.highlight .cardValue {
+  color: var(--md-text-on-primary);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.iconContainer {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--md-radius-large);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.card.highlight .iconContainer {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: var(--md-text-on-primary) !important;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+}
+
+.cardTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-text-secondary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--md-text-primary);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .cardValue {
+    font-size: 1.25rem;
+  }
+  
+  .iconContainer {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .card {
+    padding: var(--md-spacing-md);
+  }
+}

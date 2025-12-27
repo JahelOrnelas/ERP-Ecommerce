@@ -1,0 +1,271 @@
+/* BranchesSettings.module.css */
+.container {
+  padding: var(--md-spacing-lg);
+  background-color: var(--md-content-background);
+  min-height: 100vh;
+}
+
+.errorContainer {
+  padding: var(--md-spacing-2xl);
+  text-align: center;
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-medium);
+  box-shadow: var(--md-elevation-2);
+  margin: var(--md-spacing-lg);
+}
+
+.errorTitle {
+  color: var(--md-error-500);
+  margin-bottom: var(--md-spacing-md);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.errorMessage {
+  color: var(--md-text-secondary);
+  margin-bottom: var(--md-spacing-md);
+  font-size: 0.875rem;
+}
+
+.retryButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  background-color: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: var(--md-radius-small);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.retryButton:hover {
+  background-color: var(--md-primary-600);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-2);
+}
+
+.retryButton:active {
+  transform: translateY(0);
+  box-shadow: var(--md-elevation-1);
+}
+
+/* Status badges */
+.statusBadge {
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border-radius: var(--md-radius-small);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.statusActive {
+  background-color: var(--md-success-50);
+  color: var(--md-success-700);
+  border: 1px solid var(--md-success-200);
+}
+
+.statusInactive {
+  background-color: var(--md-error-50);
+  color: var(--md-error-700);
+  border: 1px solid var(--md-error-200);
+}
+
+/* Branch item styles */
+.branchItem {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-md);
+  background-color: var(--md-card-background);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-medium);
+  margin-bottom: var(--md-spacing-sm);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  box-shadow: var(--md-elevation-1);
+}
+
+.branchItem:hover {
+  background-color: var(--md-card-hover);
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-1px);
+}
+
+.branchName {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.branchNameDefault {
+  font-weight: 600;
+  color: var(--md-primary-700);
+}
+
+.branchAddress {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.branchContact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  font-size: 0.875rem;
+  color: var(--md-text-secondary);
+}
+
+/* Action buttons */
+.actionsContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-sm);
+  border: 1px solid var(--md-card-border);
+  border-radius: var(--md-radius-small);
+  background-color: var(--md-card-background);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  font-size: 0.875rem;
+}
+
+.actionButton:hover {
+  background-color: var(--md-button-secondary-hover);
+  color: var(--md-text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-1);
+}
+
+.actionButton:disabled {
+  background-color: var(--md-surface-100);
+  color: var(--md-text-disabled);
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+.actionButton:disabled:hover {
+  background-color: var(--md-surface-100);
+  color: var(--md-text-disabled);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Star icon for default branch */
+.starIcon {
+  color: var(--md-warning-500);
+  flex-shrink: 0;
+}
+
+/* Map pin and contact icons */
+.icon {
+  color: var(--md-text-disabled);
+  flex-shrink: 0;
+}
+
+/* Access Denied Styles */
+.accessDeniedContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-spacing-2xl);
+  text-align: center;
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-large);
+  box-shadow: var(--md-elevation-4);
+  margin: var(--md-spacing-xl);
+  min-height: 400px;
+}
+
+.accessDeniedIcon {
+  color: var(--md-warning-500);
+  margin-bottom: var(--md-spacing-lg);
+}
+
+.accessDeniedContainer h2 {
+  color: var(--md-text-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 var(--md-spacing-md) 0;
+}
+
+.accessDeniedMessage {
+  color: var(--md-text-primary);
+  font-size: 1rem;
+  margin: 0 0 var(--md-spacing-sm) 0;
+  max-width: 500px;
+}
+
+.accessDeniedSubmessage {
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+  margin: 0 0 var(--md-spacing-lg) 0;
+  max-width: 500px;
+}
+
+.upgradeButton {
+  padding: var(--md-spacing-sm) var(--md-spacing-lg);
+  background: linear-gradient(135deg, var(--md-primary-500) 0%, var(--md-primary-600) 100%);
+  color: var(--md-text-on-primary);
+  border: none;
+  border-radius: var(--md-radius-medium);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  box-shadow: var(--md-elevation-2);
+}
+
+.upgradeButton:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--md-elevation-4);
+  background: linear-gradient(135deg, var(--md-primary-600) 0%, var(--md-primary-700) 100%);
+}
+
+.upgradeButton:active {
+  transform: translateY(0);
+  box-shadow: var(--md-elevation-2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--md-spacing-md);
+  }
+
+  .branchItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--md-spacing-sm);
+  }
+
+  .actionsContainer {
+    align-self: flex-end;
+  }
+
+  .accessDeniedContainer {
+    margin: var(--md-spacing-md);
+    padding: var(--md-spacing-lg);
+    min-height: 300px;
+  }
+}

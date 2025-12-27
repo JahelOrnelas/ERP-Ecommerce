@@ -1,0 +1,172 @@
+/* Base Skeleton Animation */
+@keyframes skeleton-pulse {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.5; 
+  }
+}
+
+/* Base Skeleton Class */
+.skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+  background: var(--md-surface-300, #e5e7eb);
+  border-radius: 4px;
+}
+
+/* Skeleton Line */
+.skeletonLine {
+  height: 12px;
+  background: var(--md-surface-300, #e5e7eb);
+  border-radius: 4px;
+  width: 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Skeleton Circle */
+.skeletonCircle {
+  background: var(--md-surface-300, #e5e7eb);
+  border-radius: 50%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* Skeleton Card */
+.skeletonCard {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-md, 16px);
+  padding: var(--md-spacing-lg, 20px);
+  background: var(--md-card-background, #ffffff);
+  border: 1px solid var(--md-card-border, #e5e7eb);
+  border-radius: var(--md-radius-medium, 8px);
+  box-shadow: var(--md-elevation-1, 0 1px 3px rgba(0, 0, 0, 0.1));
+}
+
+.skeletonCardContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs, 4px);
+}
+
+/* Skeleton Table */
+.skeletonTable {
+  width: 100%;
+  background: var(--md-card-background, #ffffff);
+  border: 1px solid var(--md-card-border, #e5e7eb);
+  border-radius: var(--md-radius-medium, 8px);
+  overflow: hidden;
+}
+
+.skeletonTableHeader {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--md-spacing-md, 16px);
+  padding: var(--md-spacing-md, 16px);
+  background: var(--md-surface-100, #f3f4f6);
+  border-bottom: 1px solid var(--md-card-border, #e5e7eb);
+}
+
+.skeletonTableHeaderCell {
+  display: flex;
+  align-items: center;
+}
+
+.skeletonTableBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeletonTableRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--md-spacing-md, 16px);
+  padding: var(--md-spacing-md, 16px);
+  border-bottom: 1px solid var(--md-card-border, #e5e7eb);
+}
+
+.skeletonTableRow:last-child {
+  border-bottom: none;
+}
+
+.skeletonTableCell {
+  display: flex;
+  align-items: center;
+}
+
+/* Skeleton Grid */
+.skeletonGrid {
+  display: grid;
+  gap: var(--md-spacing-md, 16px);
+  width: 100%;
+}
+
+.skeletonGridItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--md-spacing-md, 16px);
+  background: var(--md-card-background, #ffffff);
+  border: 1px solid var(--md-card-border, #e5e7eb);
+  border-radius: var(--md-radius-medium, 8px);
+  box-shadow: var(--md-elevation-1, 0 1px 3px rgba(0, 0, 0, 0.1));
+}
+
+/* Skeleton Box */
+.skeletonBox {
+  background: var(--md-surface-300, #e5e7eb);
+  border-radius: var(--md-radius-medium, 8px);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Dark Theme Support */
+[data-theme="dark"] .skeletonLine,
+[data-theme="dark"] .skeletonCircle,
+[data-theme="dark"] .skeletonBox {
+  background: var(--md-surface-300, #374151);
+}
+
+[data-theme="dark"] .skeletonCard {
+  background: var(--md-card-background, #1f2937);
+  border-color: var(--md-card-border, #374151);
+}
+
+[data-theme="dark"] .skeletonTable {
+  background: var(--md-card-background, #1f2937);
+  border-color: var(--md-card-border, #374151);
+}
+
+[data-theme="dark"] .skeletonTableHeader {
+  background: var(--md-surface-100, #111827);
+  border-color: var(--md-card-border, #374151);
+}
+
+[data-theme="dark"] .skeletonTableRow {
+  border-color: var(--md-card-border, #374151);
+}
+
+[data-theme="dark"] .skeletonGridItem {
+  background: var(--md-card-background, #1f2937);
+  border-color: var(--md-card-border, #374151);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skeletonTableHeader,
+  .skeletonTableRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .skeletonCard {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+

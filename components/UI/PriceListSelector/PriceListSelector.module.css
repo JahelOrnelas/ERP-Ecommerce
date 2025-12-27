@@ -1,0 +1,317 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.label {
+  font-weight: 500;
+  color: var(--md-text-primary);
+  font-size: 0.875rem;
+}
+
+.required {
+  color: var(--md-error-500);
+  margin-left: 2px;
+}
+
+.selector {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  background-color: var(--md-input-background);
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  font-size: 0.875rem;
+}
+
+.trigger:hover:not(.disabled) {
+  border-color: var(--md-primary-300);
+}
+
+.trigger:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 3px var(--md-primary-100);
+}
+
+.trigger.error {
+  border-color: var(--md-error-500);
+}
+
+.trigger.disabled {
+  background-color: var(--md-button-secondary);
+  color: var(--md-text-disabled);
+  cursor: not-allowed;
+}
+
+.triggerText {
+  flex: 1;
+  text-align: left;
+  color: var(--md-text-primary);
+}
+
+.trigger.disabled .triggerText {
+  color: var(--md-text-disabled);
+}
+
+.chevron {
+  color: var(--md-text-secondary);
+  transition: transform var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--md-dropdown-background);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  box-shadow: var(--md-elevation-4);
+  margin-top: var(--md-spacing-xs);
+  max-height: 300px;
+  overflow: hidden;
+}
+
+.searchContainer {
+  padding: var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  background-color: var(--md-input-background);
+  color: var(--md-text-primary);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+}
+
+.options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-spacing-md) var(--md-spacing-lg);
+  cursor: pointer;
+  transition: background-color var(--md-duration-medium1) var(--md-transition-standard);
+  border-bottom: 1px solid var(--md-divider);
+}
+
+.option:last-child {
+  border-bottom: none;
+}
+
+.option:hover {
+  background-color: var(--md-dropdown-hover);
+}
+
+.option.selected {
+  background-color: var(--md-primary-100);
+  color: var(--md-primary-700);
+}
+
+.optionContent {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.optionName {
+  font-weight: 500;
+}
+
+.defaultBadge {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--md-radius-small);
+  background-color: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.loading {
+  padding: var(--md-spacing-lg);
+  text-align: center;
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.noOptions {
+  padding: var(--md-spacing-lg);
+  text-align: center;
+  color: var(--md-text-secondary);
+  font-size: 0.875rem;
+}
+
+.selectedList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-sm);
+}
+
+.selectedItem {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-md);
+  padding: var(--md-spacing-md);
+  background-color: var(--md-card-background);
+  border-radius: var(--md-radius-medium);
+  border: 1px solid var(--md-input-border);
+}
+
+.selectedItemContent {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  flex: 1;
+}
+
+.selectedItemName {
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.priceInputContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.priceLabel {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  white-space: nowrap;
+}
+
+.priceInput {
+  width: 100px;
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  font-size: 0.875rem;
+  background-color: var(--md-input-background);
+  color: var(--md-text-primary);
+}
+
+.priceInput:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+}
+
+.marginInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  margin-top: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm);
+  background-color: var(--md-surface-100);
+  border-radius: var(--md-radius-small);
+  border: 1px solid var(--md-input-border);
+}
+
+.marginItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+}
+
+.marginLabel {
+  font-size: 0.75rem;
+  color: var(--md-text-secondary);
+  font-weight: 500;
+}
+
+.marginValue {
+  font-size: 0.75rem;
+  color: var(--md-text-primary);
+  font-weight: 600;
+}
+
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--md-error-100);
+  color: var(--md-error-500);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.removeButton:hover:not(:disabled) {
+  background-color: var(--md-error-500);
+  color: var(--md-text-on-primary);
+}
+
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.errorText {
+  color: var(--md-error-500);
+  font-size: 0.75rem;
+  margin-top: var(--md-spacing-xs);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .selectedItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .priceInputContainer {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .priceInput {
+    width: 120px;
+  }
+
+  .removeButton {
+    align-self: flex-end;
+  }
+}

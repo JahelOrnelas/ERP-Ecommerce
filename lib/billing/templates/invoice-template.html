@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factura CFDI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: {{fontFamily}};
+      font-size: {{fontSizeBody}}px;
+      color: #333;
+      line-height: 1.6;
+      padding-top: {{marginTop}}in;
+      padding-right: {{marginRight}}in;
+      padding-bottom: {{marginBottom}}in;
+      padding-left: {{marginLeft}}in;
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding-bottom: 20px;
+      border-bottom: 2px solid {{primaryColor}};
+      margin-bottom: 20px;
+    }
+
+    .logo-container {
+      flex-shrink: 0;
+    }
+
+    .logo {
+      max-width: 150px;
+      max-height: 80px;
+      object-fit: contain;
+    }
+
+    .emisor-data {
+      flex: 1;
+    }
+
+    .emisor-name {
+      font-size: {{fontSizeHeader}}px;
+      font-weight: 700;
+      color: {{primaryColor}};
+      margin: 0 0 8px 0;
+      text-align: {{textAlignment}};
+    }
+
+    .emisor-detail {
+      font-size: {{fontSizeBody}}px;
+      margin: 4px 0;
+      text-align: {{textAlignment}};
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: {{fontSizeHeader}}px;
+      font-weight: 600;
+      color: {{primaryColor}};
+      margin: 0 0 12px 0;
+      text-align: {{textAlignment}};
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+    }
+
+    .receptor-data,
+    .comprobante-data {
+      font-size: {{fontSizeBody}}px;
+      line-height: 1.6;
+    }
+
+    .receptor-data p,
+    .comprobante-row {
+      margin: 6px 0;
+      text-align: {{textAlignment}};
+    }
+
+    .comprobante-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .comprobante-row span:first-child {
+      font-weight: 500;
+    }
+
+    .conceptos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: {{fontSizeBody}}px;
+      margin-top: 12px;
+    }
+
+    .conceptos-table thead {
+      background-color: {{primaryColor}};
+      color: white;
+    }
+
+    .conceptos-table th {
+      padding: 8px;
+      text-align: left;
+      font-weight: 600;
+      font-size: {{fontSizeBody}}px;
+    }
+
+    .conceptos-table td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .conceptos-table tbody tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .totales-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid {{primaryColor}};
+      text-align: right;
+    }
+
+    .totales-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: {{fontSizeBody}}px;
+    }
+
+    .totales-row.total {
+      font-size: calc({{fontSizeBody}}px + 2px);
+      font-weight: 700;
+      color: {{primaryColor}};
+      border-top: 1px solid #ddd;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sello-section {
+      font-size: calc({{fontSizeBody}}px - 1px);
+    }
+
+    .sello-label {
+      font-weight: 600;
+      margin: 0 0 4px 0;
+      text-align: {{textAlignment}};
+    }
+
+    .sello-value {
+      word-break: break-all;
+      font-family: monospace;
+      font-size: calc({{fontSizeBody}}px - 2px);
+      color: #666;
+      margin: 0;
+      text-align: {{textAlignment}};
+    }
+
+    .qr-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .qr-placeholder {
+      width: 120px;
+      height: 120px;
+      border: 2px dashed #ccc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f9f9f9;
+      border-radius: 4px;
+    }
+
+    /* Layout variants */
+    .layout-centered {
+      text-align: center;
+    }
+
+    .layout-centered .header {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .layout-lateral {
+      display: grid;
+      grid-template-columns: 30% 70%;
+      gap: 20px;
+    }
+
+    .layout-lateral .sidebar {
+      border-right: 2px solid {{primaryColor}};
+      padding-right: 20px;
+    }
+  </style>
+</head>
+<body class="layout-{{layoutVariant}}">
+  <div class="header">
+    {{#if logoUrl}}
+    <div class="logo-container">
+      <img src="{{logoUrl}}" alt="Logo" class="logo" />
+    </div>
+    {{/if}}
+    <div class="emisor-data">
+      <h2 class="emisor-name">{{emisor.razonSocial}}</h2>
+      <p class="emisor-detail">RFC: {{emisor.rfc}}</p>
+      <p class="emisor-detail">{{emisor.regimenFiscal}}</p>
+      <p class="emisor-detail">{{emisor.domicilioFiscal}}</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Receptor</h3>
+    <div class="receptor-data">
+      <p><strong>RFC:</strong> {{receptor.rfc}}</p>
+      <p><strong>Nombre:</strong> {{receptor.nombre}}</p>
+      <p><strong>Domicilio:</strong> {{receptor.domicilioFiscal}}</p>
+      <p><strong>Régimen Fiscal:</strong> {{receptor.regimenFiscal}}</p>
+      <p><strong>Uso CFDI:</strong> {{receptor.usoCFDI}}</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Comprobante Fiscal Digital</h3>
+    <div class="comprobante-data">
+      <div class="comprobante-row">
+        <span><strong>Folio Fiscal (UUID):</strong></span>
+        <span>{{comprobante.uuid}}</span>
+      </div>
+      <div class="comprobante-row">
+        <span><strong>Serie y Folio:</strong></span>
+        <span>{{comprobante.serie}} - {{comprobante.folio}}</span>
+      </div>
+      <div class="comprobante-row">
+        <span><strong>Fecha de Emisión:</strong></span>
+        <span>{{comprobante.fecha}}</span>
+      </div>
+      <div class="comprobante-row">
+        <span><strong>Método de Pago:</strong></span>
+        <span>{{comprobante.metodoPago}}</span>
+      </div>
+      <div class="comprobante-row">
+        <span><strong>Forma de Pago:</strong></span>
+        <span>{{comprobante.formaPago}}</span>
+      </div>
+      <div class="comprobante-row">
+        <span><strong>Lugar de Expedición:</strong></span>
+        <span>{{comprobante.lugarExpedicion}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Conceptos</h3>
+    <table class="conceptos-table">
+      <thead>
+        <tr>
+          <th>Cantidad</th>
+          <th>Unidad</th>
+          <th>Descripción</th>
+          <th>Precio Unitario</th>
+          <th>Importe</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each conceptos}}
+        <tr>
+          <td>{{cantidad}}</td>
+          <td>{{unidad}}</td>
+          <td>{{descripcion}}</td>
+          <td>${{precioUnitario}}</td>
+          <td>${{importe}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="totales-section">
+    <div class="totales-row">
+      <span>Subtotal:</span>
+      <span>${{subtotal}}</span>
+    </div>
+    <div class="totales-row">
+      <span>IVA (16%):</span>
+      <span>${{iva}}</span>
+    </div>
+    <div class="totales-row total">
+      <span>Total:</span>
+      <span>${{total}}</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="sello-section">
+      <p class="sello-label">Sello Digital del CFDI:</p>
+      <p class="sello-value">{{selloDigital}}</p>
+    </div>
+    <div class="qr-section">
+      <div class="qr-placeholder">
+        <p>QR Code</p>
+        <p style="font-size: calc({{fontSizeBody}}px - 2px);">Código QR para verificación</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

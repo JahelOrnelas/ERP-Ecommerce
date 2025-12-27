@@ -1,0 +1,175 @@
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: var(--md-surface-50);
+  border-bottom: 1px solid var(--md-divider);
+  padding: var(--md-spacing-md);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--md-text-primary);
+  margin: 0;
+}
+
+.tableContainer {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background-color: var(--md-surface-100);
+  color: var(--md-text-secondary);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: var(--md-spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--md-divider);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table td {
+  padding: var(--md-spacing-md);
+  border-bottom: 1px solid var(--md-divider);
+  vertical-align: middle;
+}
+
+.table tr:hover {
+  background-color: var(--md-card-hover);
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+}
+
+.productName {
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.productSku {
+  font-size: 12px;
+  color: var(--md-text-secondary);
+}
+
+.priceSelect {
+  background-color: var(--md-input-background);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  font-size: 14px;
+  color: var(--md-text-primary);
+  cursor: pointer;
+  transition: border-color var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.priceSelect:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.quantityButton {
+  background-color: var(--md-button-secondary);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.quantityButton:hover {
+  background-color: var(--md-button-secondary-hover);
+  border-color: var(--md-primary-300);
+}
+
+.quantityButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.quantityInput {
+  background-color: var(--md-input-background);
+  border: 1px solid var(--md-input-border);
+  border-radius: var(--md-radius-small);
+  padding: var(--md-spacing-xs);
+  width: 60px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--md-text-primary);
+}
+
+.quantityInput:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.removeButton {
+  background-color: transparent;
+  border: 1px solid var(--md-error-300);
+  border-radius: var(--md-radius-small);
+  color: var(--md-error-500);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--md-duration-short2) var(--md-transition-standard);
+}
+
+.removeButton:hover {
+  background-color: var(--md-error-50);
+  border-color: var(--md-error-500);
+}
+
+.currency {
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--md-text-secondary);
+  gap: var(--md-spacing-md);
+}
+
+.emptyIcon {
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: 16px;
+  text-align: center;
+}

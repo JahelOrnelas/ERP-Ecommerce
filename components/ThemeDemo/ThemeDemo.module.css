@@ -1,0 +1,462 @@
+.demoContainer {
+    min-height: 100vh;
+    background-color: var(--md-background-primary);
+    color: var(--md-text-primary);
+    padding: 2rem;
+    transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background-color: var(--md-card-background);
+    border-radius: var(--md-radius-large);
+    border: 1px solid var(--md-card-border);
+    box-shadow: var(--md-elevation-2);
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--md-text-primary);
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--md-text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.themeName {
+    font-weight: 600;
+    color: var(--md-primary-500);
+}
+
+.demoToggle {
+    margin: 0 auto;
+}
+
+.sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.section {
+    background-color: var(--md-card-background);
+    border-radius: var(--md-radius-large);
+    border: 1px solid var(--md-card-border);
+    padding: 2rem;
+    box-shadow: var(--md-elevation-2);
+}
+
+.sectionTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--md-text-primary);
+    border-bottom: 2px solid var(--md-divider);
+    padding-bottom: 0.5rem;
+}
+
+/* Tonos Sutiles Demo */
+.subtleDemo {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.subtleGroup h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--md-text-primary);
+}
+
+.subtleGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.subtleItem {
+    padding: 1rem;
+    border-radius: var(--md-radius-medium);
+    border: 1px solid var(--md-card-border);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.subtleBox {
+    padding: 1rem;
+    border-radius: var(--md-radius-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    min-width: 120px;
+    border: 1px solid var(--md-card-border);
+    transition: all 0.2s ease;
+}
+
+.subtleBox:hover {
+    transform: scale(1.05);
+    box-shadow: var(--md-elevation-2);
+}
+
+.subtleBox span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-text-primary);
+}
+
+/* Layout Demo */
+.layoutDemo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.layoutRow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--md-radius-medium);
+    border: 1px solid var(--md-card-border);
+    background-color: var(--md-content-background);
+}
+
+.layoutLabel {
+    font-weight: 600;
+    color: var(--md-text-primary);
+    min-width: 120px;
+    font-size: 0.875rem;
+}
+
+.layoutBox {
+    flex: 1;
+    padding: 1rem;
+    border-radius: var(--md-radius-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    border: 1px solid var(--md-card-border);
+    transition: all 0.2s ease;
+}
+
+.layoutBox:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--md-elevation-2);
+}
+
+.layoutBox span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-text-primary);
+}
+
+/* Paleta de Colores */
+.colorGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.colorGroup h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--md-text-primary);
+}
+
+.colorSwatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+.colorSwatch {
+    aspect-ratio: 1;
+    border-radius: var(--md-radius-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid var(--md-card-border);
+    transition: transform 0.2s ease;
+}
+
+.colorSwatch:hover {
+    transform: scale(1.05);
+}
+
+.colorLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--md-text-on-primary);
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--md-radius-small);
+}
+
+/* Componentes */
+.componentsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.componentGroup h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--md-text-primary);
+}
+
+.card {
+    padding: 1rem;
+    border-radius: var(--md-radius-medium);
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--md-elevation-4);
+}
+
+.card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--md-text-primary);
+}
+
+.card p {
+    font-size: 0.875rem;
+    color: var(--md-text-secondary);
+    line-height: 1.5;
+}
+
+.buttonGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.primaryButton {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--md-primary-500);
+    color: var(--md-text-on-primary);
+    border: none;
+    border-radius: var(--md-radius-medium);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primaryButton:hover {
+    background-color: var(--md-primary-600);
+    transform: translateY(-1px);
+    box-shadow: var(--md-elevation-2);
+}
+
+.secondaryButton {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--md-button-secondary);
+    color: var(--md-text-primary);
+    border: 1px solid var(--md-card-border);
+    border-radius: var(--md-radius-medium);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.secondaryButton:hover {
+    background-color: var(--md-button-secondary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--md-elevation-2);
+}
+
+.textButton {
+    padding: 0.75rem 1.5rem;
+    background: none;
+    color: var(--md-primary-500);
+    border: none;
+    border-radius: var(--md-radius-medium);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.textButton:hover {
+    background-color: var(--md-primary-50);
+    transform: translateY(-1px);
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.input {
+    padding: 0.75rem;
+    border-radius: var(--md-radius-medium);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--md-primary-200);
+}
+
+.demoNav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.navLink {
+    padding: 0.75rem 1rem;
+    color: var(--md-text-primary);
+    text-decoration: none;
+    border-radius: var(--md-radius-medium);
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.navLink:hover {
+    background-color: var(--md-surface-100);
+    border-color: var(--md-card-border);
+}
+
+/* Jerarquía Visual */
+.hierarchyGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.hierarchyLevel h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--md-text-primary);
+}
+
+.hierarchyBox {
+    padding: 1.5rem;
+    border-radius: var(--md-radius-medium);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.hierarchyBox:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--md-elevation-4);
+}
+
+.hierarchyBox p {
+    font-size: 0.875rem;
+    color: var(--md-text-primary);
+    line-height: 1.4;
+}
+
+/* Tipografía */
+.typographyGrid {
+    display: grid;
+    gap: 1rem;
+}
+
+.textExample h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.textExample h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.textExample p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .demoContainer {
+        padding: 1rem;
+    }
+
+    .header {
+        padding: 1.5rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .section {
+        padding: 1.5rem;
+    }
+
+    .colorSwatches {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .componentsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .hierarchyGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .layoutRow {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .layoutLabel {
+        min-width: auto;
+        text-align: center;
+    }
+
+    .subtleGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .colorSwatches {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .buttonGroup {
+        gap: 0.5rem;
+    }
+
+    .primaryButton,
+    .secondaryButton,
+    .textButton {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}

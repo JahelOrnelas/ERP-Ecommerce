@@ -1,0 +1,56 @@
+.toggle {
+  display: inline-flex;
+  background: var(--md-card-background);
+  border-radius: var(--md-radius-large);
+  padding: var(--md-spacing-xs);
+  box-shadow: var(--md-elevation-1);
+  border: 1px solid var(--md-card-border);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-sm);
+  padding: var(--md-spacing-sm) var(--md-spacing-md);
+  border: none;
+  background: transparent;
+  color: var(--md-text-secondary);
+  border-radius: var(--md-radius-medium);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.button:hover {
+  background: var(--md-card-hover);
+  color: var(--md-text-primary);
+}
+
+.button.active {
+  background: var(--md-primary-500);
+  color: var(--md-text-on-primary);
+  box-shadow: var(--md-elevation-2);
+}
+
+.button.active:hover {
+  background: var(--md-primary-600);
+}
+
+.button span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .button span {
+    display: none;
+  }
+  
+  .button {
+    min-width: 48px;
+    padding: var(--md-spacing-sm);
+  }
+}

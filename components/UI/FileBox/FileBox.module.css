@@ -1,0 +1,348 @@
+.container {
+  margin-bottom: var(--md-spacing-md);
+  width: 100%;
+}
+
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  margin-bottom: var(--md-spacing-xs);
+  transition: color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.labelWithFile {
+  color: var(--md-primary-500);
+}
+
+.labelError {
+  color: var(--md-error-500);
+}
+
+.labelDisabled {
+  color: var(--md-text-disabled);
+}
+
+.required {
+  color: var(--md-error-500);
+}
+
+.fileBox {
+  position: relative;
+  min-height: 120px;
+  border: 2px dashed var(--md-input-border);
+  border-radius: var(--md-radius-medium);
+  background-color: var(--md-input-background);
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.fileBox:hover {
+  border-color: var(--md-primary-400);
+  background-color: var(--md-primary-50);
+}
+
+.fileBox:focus {
+  outline: none;
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.fileBox.focused {
+  border-color: var(--md-primary-500);
+  box-shadow: 0 0 0 2px var(--md-primary-100);
+}
+
+.fileBox.dragOver {
+  border-color: var(--md-primary-500);
+  background-color: var(--md-primary-100);
+  transform: scale(1.02);
+}
+
+.fileBox.hasFile {
+  border-style: solid;
+  border-color: var(--md-primary-300);
+  background-color: var(--md-card-background);
+}
+
+.fileBox.hasFile:hover {
+  border-color: var(--md-primary-500);
+  background-color: var(--md-card-hover);
+}
+
+.fileBox.error {
+  border-color: var(--md-error-500);
+}
+
+.fileBox.error:hover {
+  border-color: var(--md-error-600);
+  background-color: var(--md-error-50);
+}
+
+.fileBox.disabled {
+  background-color: var(--md-surface-100);
+  border-color: var(--md-surface-300);
+  cursor: not-allowed;
+}
+
+.fileBox.disabled:hover {
+  border-color: var(--md-surface-300);
+  background-color: var(--md-surface-100);
+  transform: none;
+}
+
+.containerError {
+  /* Estilos adicionales para container con error si son necesarios */
+}
+
+.containerDisabled {
+  opacity: 0.6;
+}
+
+.hiddenInput {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: -1;
+}
+
+/* Contenido cuando no hay archivo */
+.emptyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  padding: var(--md-spacing-md);
+  text-align: center;
+}
+
+.uploadIcon {
+  color: var(--md-text-secondary);
+  margin-bottom: var(--md-spacing-sm);
+  transition: color var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.fileBox:hover .uploadIcon {
+  color: var(--md-primary-500);
+}
+
+.uploadText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+}
+
+.primaryText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-text-primary);
+}
+
+.secondaryText {
+  font-size: 12px;
+  color: var(--md-text-secondary);
+}
+
+/* Contenido cuando hay archivo */
+.fileContent {
+  display: flex;
+  flex-direction: column;
+  padding: var(--md-spacing-md);
+  height: 100%;
+  min-height: 120px;
+}
+
+.imagePreview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  margin-bottom: var(--md-spacing-sm);
+  background-color: var(--md-surface-50);
+  border-radius: var(--md-radius-small);
+  overflow: hidden;
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+  border-radius: var(--md-radius-small);
+}
+
+.fileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-xs);
+  margin-bottom: var(--md-spacing-sm);
+}
+
+.fileHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+}
+
+.fileIcon {
+  color: var(--md-primary-500);
+  flex-shrink: 0;
+}
+
+.fileName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-text-primary);
+  word-break: break-all;
+  line-height: 1.3;
+}
+
+.fileSize {
+  font-size: 12px;
+  color: var(--md-text-secondary);
+}
+
+.fileActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--md-spacing-xs);
+  margin-top: auto;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--md-radius-small);
+  background-color: var(--md-surface-200);
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all var(--md-duration-medium1) var(--md-transition-standard);
+}
+
+.actionButton:hover {
+  background-color: var(--md-surface-300);
+  color: var(--md-text-primary);
+}
+
+.deleteButton {
+  background-color: var(--md-error-100);
+  color: var(--md-error-600);
+}
+
+.deleteButton:hover {
+  background-color: var(--md-error-200);
+  color: var(--md-error-700);
+}
+
+/* Recomendación de medidas */
+.recommendationBox {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-xs);
+  padding: var(--md-spacing-xs) var(--md-spacing-sm);
+  margin-top: var(--md-spacing-sm);
+  background-color: var(--md-info-50);
+  border-left: 3px solid var(--md-info-500);
+  border-radius: var(--md-radius-small);
+}
+
+.recommendationIcon {
+  color: var(--md-info-600);
+  flex-shrink: 0;
+}
+
+.recommendationText {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--md-text-secondary);
+}
+
+.recommendationText strong {
+  font-weight: 600;
+  color: var(--md-text-primary);
+}
+
+.helperText {
+  font-size: 12px;
+  color: var(--md-text-secondary);
+  margin-top: var(--md-spacing-xs);
+  padding-left: var(--md-spacing-sm);
+}
+
+.helperError {
+  color: var(--md-error-500);
+}
+
+/* Adaptaciones para diferentes tamaños */
+@media (max-width: 768px) {
+  .fileBox {
+    min-height: 100px;
+  }
+
+  .emptyContent {
+    height: 100px;
+    padding: var(--md-spacing-sm);
+  }
+
+  .uploadIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .primaryText {
+    font-size: 13px;
+  }
+
+  .secondaryText {
+    font-size: 11px;
+  }
+
+  .previewImage {
+    max-height: 60px;
+  }
+}
+
+/* Estados de tema oscuro específicos */
+[data-theme="dark"] .fileBox {
+  border-color: var(--md-surface-400);
+}
+
+[data-theme="dark"] .fileBox:hover {
+  background-color: var(--md-surface-200);
+}
+
+[data-theme="dark"] .fileBox.dragOver {
+  background-color: var(--md-surface-300);
+}
+
+[data-theme="dark"] .imagePreview {
+  background-color: var(--md-surface-200);
+}
+
+[data-theme="dark"] .recommendationBox {
+  background-color: var(--md-info-900);
+  border-left-color: var(--md-info-500);
+}
+
+[data-theme="dark"] .recommendationIcon {
+  color: var(--md-info-400);
+}
+
+[data-theme="dark"] .recommendationText {
+  color: var(--md-text-secondary);
+}
+
+[data-theme="dark"] .recommendationText strong {
+  color: var(--md-text-primary);
+}
+

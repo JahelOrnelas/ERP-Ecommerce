@@ -1,0 +1,414 @@
+{
+  "Comprobante": {
+    "Version": "4.0",
+    "Serie": "",
+    "Folio": "",
+    "Fecha": "",
+    "FormaPago": "",
+    "NoCertificado": "",
+    "CondicionesDePago": "",
+    "SubTotal": "",
+    "Descuento": "",
+    "Moneda": "",
+    "TipoCambio": "",
+    "Total": "",
+    "TipoDeComprobante": "",
+    "Exportacion": "",
+    "MetodoPago": "",
+    "LugarExpedicion": "",
+    "Confirmacion": "",
+    "InformacionGlobal": {
+      "Periodicidad": "",
+      "Meses": "",
+      "Año": ""
+    },
+    "CfdiRelacionados": {
+      "TipoRelacion": "",
+      "CfdiRelacionado": [
+        "UUID-1",
+        "UUID-2",
+        "UUID-N"
+      ]
+    },
+    "Emisor": {
+      "Rfc": "",
+      "Nombre": "",
+      "RegimenFiscal": "",
+      "FacAtrAdquirente": ""
+    },
+    "Receptor": {
+      "Rfc": "",
+      "Nombre": "",
+      "DomicilioFiscalReceptor": "",
+      "ResidenciaFiscal": "",
+      "NumRegIdTrib": "",
+      "RegimenFiscalReceptor": "",
+      "UsoCFDI": ""
+    },
+    "Conceptos": [
+      {
+        "ClaveProdServ": "",
+        "NoIdentificacion": "",
+        "Cantidad": "",
+        "ClaveUnidad": "",
+        "Unidad": "",
+        "Descripcion": "",
+        "ValorUnitario": "",
+        "Importe": "",
+        "Descuento": "",
+        "ObjetoImp": "",
+        "Impuestos": {
+          "Traslados": [
+            {
+              "Base": "",
+              "Impuesto": "",
+              "TipoFactor": "",
+              "TasaOCuota": "",
+              "Importe": ""
+            }
+          ],
+          "Retenciones": [
+            {
+              "Base": "",
+              "Impuesto": "",
+              "TipoFactor": "",
+              "TasaOCuota": "",
+              "Importe": ""
+            }
+          ]
+        },
+        "ACuentaTerceros": {
+          "RfcACuentaTerceros": "",
+          "NombreACuentaTerceros": "",
+          "RegimenFiscalACuentaTerceros": "",
+          "DomicilioFiscalACuentaTerceros": ""
+        },
+        "InformacionAduanera": [
+          "NumeroPedimento-1",
+          "NumeroPedimento-2",
+          "NumeroPedimento-N"
+        ],
+        "CuentaPredial": [
+          "Numero-1",
+          "Numero-2",
+          "Numero-N"
+        ],
+        "ComplementoConcepto": [
+          {}
+        ],
+        "Parte": [
+          {
+            "ClaveProdServ": "",
+            "NoIdentificacion": "",
+            "Cantidad": "",
+            "Unidad": "",
+            "Descripcion": "",
+            "ValorUnitario": "",
+            "Importe": "",
+            "InformacionAduanera": [
+              "NumeroPedimento-1",
+              "NumeroPedimento-2",
+              "NumeroPedimento-N"
+            ]
+          }
+        ]
+      }
+    ],
+    "Impuestos": {
+      "TotalImpuestosRetenidos": "",
+      "TotalImpuestosTrasladados": "",
+      "Retenciones": [
+        {
+          "Impuesto": "",
+          "Importe": ""
+        }
+      ],
+      "Traslados": [
+        {
+          "Base": "",
+          "Impuesto": "",
+          "TipoFactor": "",
+          "TasaOCuota": "",
+          "Importe": ""
+        }
+      ]
+    },
+    "Complemento": [
+      {
+        "CartaPorte": {
+          "Version": "",
+          "TranspInternac": "",
+          "EntradaSalidaMerc": "",
+          "ViaEntradaSalida": "",
+          "TotalDistRec": "",
+          "Ubicaciones": [
+            {
+              "TipoEstacion": "",
+              "DistanciaRecorrida": "",
+              "Origen": {
+                "IDOrigen": "",
+                "RFCRemitente": "",
+                "NombreRemitente": "",
+                "NumRegIdTrib": "",
+                "ResidenciaFiscal": "",
+                "NumEstacion": "",
+                "NombreEstacion": "",
+                "NavegacionTrafico": "",
+                "FechaHoraSalida": ""
+              },
+              "Destino": {
+                "IDDestino": "",
+                "RFCDestinatario": "",
+                "NombreDestinatario": "",
+                "NumRegIdTrib": "",
+                "ResidenciaFiscal": "",
+                "NumEstacion": "",
+                "NombreEstacion": "",
+                "NavegacionTrafico": "",
+                "FechaHoraProgLlegada": ""
+              },
+              "Domicilio": {
+                "Calle": "",
+                "NumeroExterior": "",
+                "NumeroInterior": "",
+                "Colonia": "",
+                "Localidad": "",
+                "Referencia": "",
+                "Municipio": "",
+                "Estado": "",
+                "Pais": "",
+                "CodigoPostal": ""
+              }
+            }
+          ],
+          "Mercancias": {
+            "PesoBrutoTotal": "",
+            "UnidadPeso": "",
+            "PesoNetoTotal": "",
+            "NumTotalMercancias": "",
+            "CargoPorTasacion": "",
+            "Mercancia": [
+              {
+                "BienesTransp": "",
+                "ClaveSTCC": "",
+                "Descripcion": "",
+                "Cantidad": "",
+                "ClaveUnidad": "",
+                "Unidad": "",
+                "Dimensiones": "",
+                "MaterialPeligroso": "",
+                "CveMaterialPeligroso": "",
+                "Embalaje": "",
+                "DescripEmbalaje": "",
+                "PesoEnKg": "",
+                "ValorMercancia": "",
+                "Moneda": "",
+                "FraccionArancelaria": "",
+                "UUIDComercioExt": "",
+                "CantidadTransporta": [
+                  {
+                    "Cantidad": "",
+                    "IDOrigen": "",
+                    "IDDestino": "",
+                    "CvesTransporte": ""
+                  }
+                ],
+                "DetalleMercancia": {
+                  "UnidadPeso": "",
+                  "PesoBruto": "",
+                  "PesoNeto": "",
+                  "PesoTara": "",
+                  "NumPiezas": ""
+                }
+              }
+            ],
+            "AutotransporteFederal": {
+              "PermSCT": "",
+              "NumPermisoSCT": "",
+              "NombreAseg": "",
+              "NumPolizaSeguro": "",
+              "IdentificacionVehicular": {
+                "ConfigVehicular": "",
+                "PlacaVM": "",
+                "AnioModeloVM": ""
+              },
+              "Remolques": [
+                {
+                  "SubTipoRem": "",
+                  "Placa": ""
+                }
+              ]
+            },
+            "TransporteMaritimo": {
+              "PermSCT": "",
+              "NumPermisoSCT": "",
+              "NombreAseg": "",
+              "NumPolizaSeguro": "",
+              "TipoEmbarcacion": "",
+              "Matricula": "",
+              "NumeroOMI": "",
+              "AnioEmbarcacion": "",
+              "NombreEmbarc": "",
+              "NacionalidadEmbarc": "",
+              "UnidadesDeArqBruto": "",
+              "TipoCarga": "",
+              "NumCertITC": "",
+              "Eslora": "",
+              "Manga": "",
+              "Calado": "",
+              "LineaNaviera": "",
+              "NombreAgenteNaviero": "",
+              "NumAutorizacionNaviero": "",
+              "NumViaje": "",
+              "NumConocEmbarc": "",
+              "Contenedor": [
+                {
+                  "MatriculaContenedor": "",
+                  "TipoContenedor": "",
+                  "NumPrecinto": ""
+                }
+              ]
+            },
+            "TransporteAereo": {
+              "PermSCT": "",
+              "NumPermisoSCT": "",
+              "MatriculaAeronave": "",
+              "NombreAseg": "",
+              "NumPolizaSeguro": "",
+              "NumeroGuia": "",
+              "LugarContrato": "",
+              "RFCTransportista": "",
+              "CodigoTransportista": "",
+              "NumRegIdTribTranspor": "",
+              "ResidenciaFiscalTranspor": "",
+              "NombreTransportista": "",
+              "RFCEmbarcador": "",
+              "NumRegIdTribEmbarc": "",
+              "ResidenciaFiscalEmbarc": "",
+              "NombreEmbarcador": ""
+            },
+            "TransporteFerroviario": {
+              "TipoDeServicio": "",
+              "NombreAseg": "",
+              "NumPolizaSeguro": "",
+              "Concesionario": "",
+              "DerechosDePaso": [
+                {
+                  "TipoDerechoDePaso": "",
+                  "KilometrajePagado": ""
+                }
+              ],
+              "Carro": [
+                {
+                  "TipoCarro": "",
+                  "MatriculaCarro": "",
+                  "GuiaCarro": "",
+                  "ToneladasNetasCarro": "",
+                  "Contenedor": [
+                    {
+                      "TipoContenedor": "",
+                      "PesoContenedorVacio": "",
+                      "PesoNetoMercancia": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "FiguraTransporte": {
+            "CveTransporte": "",
+            "Operadores": [
+              {
+                "Operador": [
+                  {
+                    "RFCOperador": "",
+                    "NumLicencia": "",
+                    "NombreOperador": "",
+                    "NumRegIdTribOperador": "",
+                    "ResidenciaFiscalOperador": "",
+                    "Domicilio": {
+                      "Calle": "",
+                      "NumeroExterior": "",
+                      "NumeroInterior": "",
+                      "Colonia": "",
+                      "Localidad": "",
+                      "Referencia": "",
+                      "Municipio": "",
+                      "Estado": "",
+                      "Pais": "",
+                      "CodigoPostal": ""
+                    }
+                  }
+                ]
+              }
+            ],
+            "Propietario": [
+              {
+                "RFCPropietario": "",
+                "NombrePropietario": "",
+                "NumRegIdTribPropietario": "",
+                "ResidenciaFiscalPropietario": "",
+                "Domicilio": {
+                  "Calle": "",
+                  "NumeroExterior": "",
+                  "NumeroInterior": "",
+                  "Colonia": "",
+                  "Localidad": "",
+                  "Referencia": "",
+                  "Municipio": "",
+                  "Estado": "",
+                  "Pais": "",
+                  "CodigoPostal": ""
+                }
+              }
+            ],
+            "Arrendatario": [
+              {
+                "RFCArrendatario": "",
+                "NombreArrendatario": "",
+                "NumRegIdTribArrendatario": "",
+                "ResidenciaFiscalArrendatario": "",
+                "Domicilio": {
+                  "Calle": "",
+                  "NumeroExterior": "",
+                  "NumeroInterior": "",
+                  "Colonia": "",
+                  "Localidad": "",
+                  "Referencia": "",
+                  "Municipio": "",
+                  "Estado": "",
+                  "Pais": "",
+                  "CodigoPostal": ""
+                }
+              }
+            ],
+            "Notificado": [
+              {
+                "RFCNotificado": "",
+                "NombreNotificado": "",
+                "NumRegIdTribNotificado": "",
+                "ResidenciaFiscalNotificado": "",
+                "Domicilio": {
+                  "Calle": "",
+                  "NumeroExterior": "",
+                  "NumeroInterior": "",
+                  "Colonia": "",
+                  "Localidad": "",
+                  "Referencia": "",
+                  "Municipio": "",
+                  "Estado": "",
+                  "Pais": "",
+                  "CodigoPostal": ""
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "CamposPDF": {
+    "tipoComprobante": "",
+    "Comentarios": ""
+  }
+}
